@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./print.css";
+
+@theme {
+  --color-village-green: #14532D;
+  --color-village-light: #DCEFE0;
+  --color-village-cream: #FBF7EC;
+  --color-village-gold: #B8892B;
+  --color-income: #15803D;
+  --color-expense: #B91C1C;
+  --color-ink: #1F2937;
+  --font-sans: "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+  --font-serif: "Noto Serif Tamil", Georgia, serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FBF7EC;
+    color: #1F2937;
+    font-family: "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Noto Serif Tamil", "Noto Sans Tamil", serif;
+    color: #1F2937;
+    overflow-wrap: break-word;
+  }
+
+  p,
+  span,
+  div {
+    overflow-wrap: break-word;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-size: 18px;
+  }
+}
+
+/* Thin gold kolam-inspired border divider */
+.kolam-divider {
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #B8892B 0px,
+    #B8892B 10px,
+    transparent 10px,
+    transparent 14px,
+    #B8892B 14px,
+    #B8892B 18px,
+    transparent 18px,
+    transparent 24px
+  );
+  opacity: 0.75;
+}
+
+.kolam-top-border {
+  border-top: 3px solid #B8892B;
+}

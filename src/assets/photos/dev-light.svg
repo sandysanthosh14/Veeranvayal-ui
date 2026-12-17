@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#DCEFE0" />
+  <rect y="580" width="1200" height="170" fill="#14532D" />
+  <circle cx="600" cy="210" r="140" fill="#FEF3C7" opacity="0.7" />
+  <rect x="586" y="200" width="28" height="380" fill="#14532D" />
+  <path d="M600 200 Q600 130 710 140" fill="none" stroke="#14532D" stroke-width="20" stroke-linecap="round" />
+  <rect x="690" y="128" width="90" height="28" rx="10" fill="#B8892B" />
+  <polygon points="695,156 775,156 840,560 630,560" fill="#FEF3C7" opacity="0.45" />
+  <text x="600" y="660" text-anchor="middle" font-family="Noto Sans Tamil, sans-serif" font-size="28" font-weight="bold" fill="#DCEFE0">தெரு விளக்கு • Street Light (Sample Illustration)</text>
+</svg>

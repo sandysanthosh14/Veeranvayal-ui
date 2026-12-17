@@ -1,0 +1,53 @@
+import { AlertTriangle, Check, X } from 'lucide-react';
+import Modal from './Modal';
+
+export default function ConfirmDialog({
+  open,
+  title = 'உறுதி செய்யவும் / Please Confirm',
+  message,
+  confirmLabel = 'நீக்கு / Yes, Delete',
+  cancelLabel = 'வேண்டாம் / No',
+  danger = true,
+  onConfirm,
+  onCancel,
+}) {
+  return (
+    <Modal open={open} onClose={onCancel} title={title} maxWidth="max-w-lg">
+      <div className="space-y-6">
+        <div className="flex items-start gap-4">
+          <div
+            className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 ${
+              danger ? 'bg-red-100 text-[#B91C1C]' : 'bg-amber-100 text-[#B8892B]'
+            }`}
+          >
+            <AlertTriangle className="w-7 h-7" />
+          </div>
+          <p className="text-lg font-medium text-[#1F2937] leading-relaxed">{message}</p>
+        </div>
+
+        <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="w-full sm:w-auto min-h-[52px] px-6 py-3 rounded-xl border-2 border-gray-300 bg-white text-[#1F2937] font-bold flex items-center justify-center gap-2 hover:bg-gray-100 cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+            <span>{cancelLabel}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            className={`w-full sm:w-auto min-h-[52px] px-6 py-3 rounded-xl text-white font-bold flex items-center justify-center gap-2 cursor-pointer ${
+              danger
+                ? 'bg-[#B91C1C] hover:bg-red-800'
+                : 'bg-[#14532D] hover:bg-[#15803D]'
+            }`}
+          >
+            <Check className="w-5 h-5" />
+            <span>{confirmLabel}</span>
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#DCEFE0" />
+  <rect y="560" width="1200" height="190" fill="#14532D" />
+  <path d="M180 260 L600 110 L1020 260 Z" fill="#14532D" stroke="#B8892B" stroke-width="8" />
+  <rect x="230" y="260" width="740" height="300" fill="#FBF7EC" stroke="#14532D" stroke-width="8" />
+  <rect x="280" y="280" width="44" height="280" fill="#DCEFE0" stroke="#14532D" stroke-width="4" />
+  <rect x="440" y="280" width="44" height="280" fill="#DCEFE0" stroke="#14532D" stroke-width="4" />
+  <rect x="716" y="280" width="44" height="280" fill="#DCEFE0" stroke="#14532D" stroke-width="4" />
+  <rect x="876" y="280" width="44" height="280" fill="#DCEFE0" stroke="#14532D" stroke-width="4" />
+  <rect x="530" y="370" width="140" height="190" rx="8" fill="#14532D" />
+  <rect x="410" y="200" width="380" height="44" rx="10" fill="#B8892B" />
+  <text x="600" y="230" text-anchor="middle" font-family="Noto Sans Tamil, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF">சமுதாய கூடம் • Community Hall</text>
+  <text x="600" y="650" text-anchor="middle" font-family="Noto Sans Tamil, sans-serif" font-size="28" font-weight="bold" fill="#DCEFE0">மாதிரி சித்திரம் / Sample Illustration (Replace with real photo)</text>
+</svg>
