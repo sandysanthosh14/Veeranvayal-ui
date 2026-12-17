@@ -26,7 +26,7 @@ export default function Modal({ open, onClose, title, subtitle, maxWidth = 'max-
         className={`w-full ${maxWidth} bg-white rounded-2xl shadow-2xl border-2 border-[#B8892B] my-auto overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#14532D] text-white px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div className="bg-[#14532D] text-white px-4 sm:px-5 py-3 flex flex-row items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="text-xl sm:text-2xl font-bold text-white leading-snug break-words">
               {title}
@@ -39,10 +39,10 @@ export default function Modal({ open, onClose, title, subtitle, maxWidth = 'max-
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-auto min-h-[52px] sm:min-h-[48px] px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+              className="min-h-[44px] sm:min-h-[48px] px-3 sm:px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
             >
               <X className="w-5 h-5" />
-              <span>மூடு / Close</span>
+              <span>மூடு<span className="hidden sm:inline"> / Close</span></span>
             </button>
           )}
         </div>

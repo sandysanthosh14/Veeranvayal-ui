@@ -5,12 +5,12 @@
   <text x="36" y="52" font-family="Noto Sans Tamil, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">TEMPLE BILL / கோவில் ரசீது</text>
   <text x="600" y="52" text-anchor="end" font-family="Noto Sans Tamil, sans-serif" font-size="16" font-weight="bold" fill="#FEF3C7">DEMO / மாதிரி</text>
 
-  <text x="36" y="112" font-family="Noto Sans Tamil, sans-serif" font-size="21" font-weight="bold" fill="#1F2937">விளக்கு எண்ணெய் & பூஜை பொருட்கள் / Pooja Items</text>
+  <text x="36" y="112" font-family="Noto Sans Tamil, sans-serif" font-size="21" font-weight="bold" fill="#1F2937">விளக்கு எண்ணெய் &amp; பூஜை பொருட்கள் / Pooja Items</text>
   <text x="36" y="144" font-family="Noto Sans Tamil, sans-serif" font-size="17" fill="#4B5563">பெயர் / Party: மாதிரி பூஜை கடை / Sample Pooja Store</text>
   <line x1="36" y1="164" x2="604" y2="164" stroke="#B8892B" stroke-width="2" stroke-dasharray="6 4" />
 
-  <text x="36" y="204" font-family="Noto Sans Tamil, sans-serif" font-size="18" fill="#1F2937">• நல்லெண்ணெய் & நெய் / Lamp Oil & Ghee: ₹2,200</text>
-  <text x="36" y="240" font-family="Noto Sans Tamil, sans-serif" font-size="18" fill="#1F2937">• கற்பூரம், ஊதுபத்தி & மாலை / Pooja Items: ₹1,200</text>
+  <text x="36" y="204" font-family="Noto Sans Tamil, sans-serif" font-size="18" fill="#1F2937">• நல்லெண்ணெய் &amp; நெய் / Lamp Oil &amp; Ghee: ₹2,200</text>
+  <text x="36" y="240" font-family="Noto Sans Tamil, sans-serif" font-size="18" fill="#1F2937">• கற்பூரம், ஊதுபத்தி &amp; மாலை / Pooja Items: ₹1,200</text>
 
   <rect x="36" y="274" width="568" height="66" rx="12" fill="#DCEFE0" stroke="#14532D" stroke-width="1.5" />
   <text x="56" y="315" font-family="Noto Sans Tamil, sans-serif" font-size="20" font-weight="bold" fill="#14532D">மொத்தத் தொகை / Total:</text>

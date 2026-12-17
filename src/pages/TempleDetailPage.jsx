@@ -27,6 +27,7 @@ import ImageUpload from '../components/ImageUpload';
 import ImageViewer from '../components/ImageViewer';
 import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
+import Bi from '../components/Bi';
 
 export default function TempleDetailPage() {
   const { id } = useParams();
@@ -222,9 +223,9 @@ export default function TempleDetailPage() {
         {entry.description && <div className="text-base text-gray-600">{entry.description}</div>}
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full sm:w-auto">
+      <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
         <span
-          className={`text-xl font-bold sm:mr-2 ${
+          className={`text-xl font-bold sm:mr-2 w-full sm:w-auto ${
             entry.type === 'income' ? 'text-[#15803D]' : 'text-[#B91C1C]'
           }`}
         >
@@ -241,7 +242,7 @@ export default function TempleDetailPage() {
                 title: `${entry.person} – ${formatMoney(entry.amount)}`,
               })
             }
-            className="w-full sm:w-auto min-h-[52px] sm:min-h-[44px] px-3 py-1.5 rounded-xl border border-[#14532D] bg-[#DCEFE0]/50 text-[#14532D] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 sm:flex-none min-h-[44px] px-3 py-1.5 rounded-xl border border-[#14532D] bg-[#DCEFE0]/50 text-[#14532D] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <ImageIcon className="w-4 h-4" />
             <span>பில் / Bill</span>
@@ -261,7 +262,7 @@ export default function TempleDetailPage() {
                   item: entry,
                 })
               }
-              className="min-h-[52px] sm:min-h-[44px] px-3 py-1.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Pencil className="w-4 h-4" />
               <span>திருத்து</span>
@@ -269,7 +270,7 @@ export default function TempleDetailPage() {
             <button
               type="button"
               onClick={() => setDeleteEntryTarget(entry)}
-              className="min-h-[52px] sm:min-h-[44px] px-3 py-1.5 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Trash2 className="w-4 h-4" />
               <span>நீக்கு</span>
@@ -308,7 +309,7 @@ export default function TempleDetailPage() {
           <div className="inline-block bg-amber-100 text-[#1F2937] text-xs font-bold px-3 py-1 rounded-full">
             மாதிரி தகவல் / Sample text
           </div>
-          <h1 className="text-3xl font-bold text-[#14532D]">{temple.name}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text={temple.name} /></h1>
           <p className="text-lg text-gray-700 leading-relaxed">{temple.description}</p>
           <div className="p-4 rounded-xl bg-[#FBF7EC] border border-[#B8892B]/50 flex items-center gap-3">
             <Clock className="w-6 h-6 text-[#14532D] shrink-0" />
@@ -323,21 +324,19 @@ export default function TempleDetailPage() {
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-2xl font-bold text-[#14532D]">
-              கோவில் வரவு செலவு / Temple Accounts
-            </h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="கோவில் வரவு செலவு / Temple Accounts" /></h2>
             <p className="text-base text-gray-600">
               கோவில் உண்டியல் & தினசரி பூஜை கணக்குகள் (திருவிழா கணக்கு கீழே தனியாக உள்ளது)
             </p>
           </div>
           {isAdmin && (
-            <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
+            <div className="grid grid-cols-2 sm:flex gap-2.5">
               <button
                 type="button"
                 onClick={() =>
                   setEntryModal({ open: true, mode: 'add', type: 'income', festivalId: null, item: null })
                 }
-                className="w-full sm:w-auto min-h-[52px] px-5 py-2.5 rounded-xl bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+                className=" min-h-[52px] px-3 sm:px-5 py-2.5 rounded-xl bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <PlusCircle className="w-5 h-5" />
                 <span>+ வரவு / Add Income</span>
@@ -347,7 +346,7 @@ export default function TempleDetailPage() {
                 onClick={() =>
                   setEntryModal({ open: true, mode: 'add', type: 'expense', festivalId: null, item: null })
                 }
-                className="w-full sm:w-auto min-h-[52px] px-5 py-2.5 rounded-xl bg-[#B91C1C] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+                className=" min-h-[52px] px-3 sm:px-5 py-2.5 rounded-xl bg-[#B91C1C] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <MinusCircle className="w-5 h-5" />
                 <span>+ செலவு / Add Expense</span>
@@ -395,9 +394,7 @@ export default function TempleDetailPage() {
       <section className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-2xl font-bold text-[#14532D]">
-              திருவிழாக்கள் & கணக்குகள் / Festivals & Accounts
-            </h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="திருவிழாக்கள் & கணக்குகள் / Festivals & Accounts" /></h2>
             <p className="text-base text-gray-600">
               ஒவ்வொரு திருவிழாவின் வரவு, செலவு மற்றும் மீதம் தனியாகக் கணக்கிடப்படும்
             </p>
@@ -435,7 +432,7 @@ export default function TempleDetailPage() {
                         <Sparkles className="w-4 h-4" />
                         <span>திருவிழா / Festival</span>
                       </div>
-                      <h3 className="text-2xl font-bold text-[#14532D]">{fest.name}</h3>
+                      <h3 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text={fest.name} /></h3>
                       <div className="inline-flex items-center gap-1.5 text-base font-semibold text-gray-700 mt-1">
                         <Calendar className="w-4 h-4" />
                         <span>{formatDate(fest.date)}</span>

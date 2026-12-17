@@ -8,6 +8,7 @@ import MeetingFormModal from '../components/MeetingFormModal';
 import ConfirmDialog from '../components/ConfirmDialog';
 import ImageViewer from '../components/ImageViewer';
 import EmptyState from '../components/EmptyState';
+import Bi from '../components/Bi';
 
 export default function MeetingsPage() {
   const { isAdmin } = useAuth();
@@ -73,7 +74,7 @@ export default function MeetingsPage() {
         </div>
 
         <div>
-          <h3 className="text-2xl font-bold text-[#1F2937]">{meeting.name}</h3>
+          <h3 className="text-xl sm:text-2xl font-bold text-[#1F2937]"><Bi text={meeting.name} /></h3>
           <div className="flex items-center gap-1.5 text-base font-semibold text-gray-600 mt-1">
             <MapPin className="w-4 h-4 text-[#B8892B]" />
             <span>{meeting.place}</span>
@@ -120,11 +121,11 @@ export default function MeetingsPage() {
         )}
 
         {isAdmin && (
-          <div className="pt-3 border-t border-gray-100 flex flex-col sm:flex-row gap-2">
+          <div className="pt-3 border-t border-gray-100 flex flex-row gap-2">
             <button
               type="button"
               onClick={() => setModal({ open: true, mode: 'edit', item: meeting })}
-              className="w-full sm:w-auto min-h-[52px] px-4 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
+              className="flex-1 min-h-[48px] px-4 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
             >
               <Pencil className="w-4 h-4" />
               <span>திருத்து / Edit</span>
@@ -132,7 +133,7 @@ export default function MeetingsPage() {
             <button
               type="button"
               onClick={() => setDeleteTarget(meeting)}
-              className="w-full sm:w-auto min-h-[52px] px-4 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#B91C1C] hover:text-white cursor-pointer"
+              className="flex-1 min-h-[48px] px-4 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#B91C1C] hover:text-white cursor-pointer"
             >
               <Trash2 className="w-4 h-4" />
               <span>நீக்கு / Delete</span>
@@ -147,10 +148,8 @@ export default function MeetingsPage() {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[#14532D]">
-            கூட்டங்கள் / Meetings
-          </h1>
-          <p className="text-base text-gray-700 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="கூட்டங்கள் / Meetings" /></h1>
+          <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
             கிராம சபை மற்றும் ஊர் கூட்ட விவரங்கள் • Village meeting schedule & decisions
           </p>
         </div>
@@ -168,8 +167,8 @@ export default function MeetingsPage() {
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-[#14532D]">
-          எதிர்வரும் கூட்டங்கள் / Upcoming Meetings ({upcoming.length})
+        <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]">
+          <Bi text={`எதிர்வரும் கூட்டங்கள் (${upcoming.length}) / Upcoming Meetings`} />
         </h2>
         {upcoming.length === 0 ? (
           <EmptyState title="எதிர்வரும் கூட்டங்கள் இல்லை / No upcoming meetings" />
@@ -183,8 +182,8 @@ export default function MeetingsPage() {
       <div className="kolam-divider" />
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-[#1F2937]">
-          நடந்த கூட்டங்கள் / Previous Meetings ({previous.length})
+        <h2 className="text-xl sm:text-2xl font-bold text-[#1F2937]">
+          <Bi text={`நடந்த கூட்டங்கள் (${previous.length}) / Previous Meetings`} />
         </h2>
         {previous.length === 0 ? (
           <EmptyState title="முந்தைய கூட்டங்கள் இல்லை / No previous meetings" />

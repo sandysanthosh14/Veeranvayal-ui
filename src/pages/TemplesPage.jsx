@@ -11,6 +11,7 @@ import FormField, { inputClass, textareaClass } from '../components/FormField';
 import ImageUpload from '../components/ImageUpload';
 import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
+import Bi from '../components/Bi';
 
 export default function TemplesPage() {
   const { isAdmin } = useAuth();
@@ -81,10 +82,8 @@ export default function TemplesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[#14532D]">
-            கோவில் & திருவிழா / Temple & Festival
-          </h1>
-          <p className="text-base text-gray-700 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="கோவில் & திருவிழா / Temple & Festival" /></h1>
+          <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
             கோவில் கணக்குகள் தனியாகப் பராமரிக்கப்படுகின்றன • Temple & festival accounts are separate from village balance
           </p>
         </div>
@@ -128,9 +127,7 @@ export default function TemplesPage() {
                     <span>மாதிரி தகவல் / Sample text • {festCount} திருவிழா / Festivals</span>
                   </div>
 
-                  <h2 className="text-2xl font-bold text-[#14532D] leading-snug">
-                    {temple.name}
-                  </h2>
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#14532D] leading-snug"><Bi text={temple.name} /></h2>
 
                   <p className="text-base text-gray-700 line-clamp-3">{temple.description}</p>
 

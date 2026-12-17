@@ -23,6 +23,7 @@ import ImageViewer from '../components/ImageViewer';
 import Modal from '../components/Modal';
 import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
+import Bi from '../components/Bi';
 
 export default function LeasePage() {
   const { isAdmin } = useAuth();
@@ -164,10 +165,8 @@ export default function LeasePage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[#14532D]">
-            குத்தகை / Village Leases
-          </h1>
-          <p className="text-base text-gray-700 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="குத்தகை / Village Leases" /></h1>
+          <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
             குளம், கடைகள் மற்றும் பொது நில குத்தகை விவரங்கள் • Property lease records
           </p>
         </div>
@@ -215,9 +214,7 @@ export default function LeasePage() {
                     </span>
                   </div>
 
-                  <h2 className="text-2xl font-bold text-[#14532D]">
-                    {group.propertyName}
-                  </h2>
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text={group.propertyName} /></h2>
 
                   <div className="space-y-1 text-base text-gray-700">
                     <div className="flex items-center gap-2">

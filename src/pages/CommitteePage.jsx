@@ -9,6 +9,7 @@ import FormField, { inputClass } from '../components/FormField';
 import ImageUpload from '../components/ImageUpload';
 import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
+import Bi from '../components/Bi';
 
 export default function CommitteePage() {
   const { isAdmin } = useAuth();
@@ -84,10 +85,8 @@ export default function CommitteePage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[#14532D]">
-            நிர்வாகிகள் / Village Committee
-          </h1>
-          <p className="text-base text-gray-700 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="நிர்வாகிகள் / Village Committee" /></h1>
+          <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
             ஊர் நிர்வாக குழு உறுப்பினர்கள் (மாதிரி பெயர்கள்) • Sample committee members
           </p>
         </div>
@@ -123,9 +122,7 @@ export default function CommitteePage() {
                   <span className="inline-block bg-[#DCEFE0] text-[#14532D] text-xs font-bold px-2.5 py-1 rounded-full">
                     {getPositionLabel(member.position)}
                   </span>
-                  <h2 className="text-xl font-bold text-[#1F2937] break-words">
-                    {member.name}
-                  </h2>
+                  <h2 className="text-xl font-bold text-[#1F2937] break-words"><Bi text={member.name} /></h2>
                   <div className="flex items-center gap-1.5 text-base font-semibold text-gray-700">
                     <Phone className="w-4 h-4 text-[#14532D] shrink-0" />
                     <span>{member.phone}</span>
@@ -134,11 +131,11 @@ export default function CommitteePage() {
               </div>
 
               {isAdmin && (
-                <div className="mt-auto px-4 sm:px-5 pb-4 pt-3 border-t border-gray-100 flex flex-col sm:flex-row gap-2">
+                <div className="mt-auto px-4 sm:px-5 pb-4 pt-3 border-t border-gray-100 flex flex-row gap-2">
                   <button
                     type="button"
                     onClick={() => setModal({ open: true, mode: 'edit', item: member })}
-                    className="w-full sm:flex-1 min-h-[52px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
+                    className="flex-1 min-h-[48px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
                   >
                     <Pencil className="w-4 h-4" />
                     <span>திருத்து / Edit</span>
@@ -146,7 +143,7 @@ export default function CommitteePage() {
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(member)}
-                    className="w-full sm:flex-1 min-h-[52px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 hover:bg-[#B91C1C] hover:text-white cursor-pointer"
+                    className="flex-1 min-h-[48px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 hover:bg-[#B91C1C] hover:text-white cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span>நீக்கு / Delete</span>

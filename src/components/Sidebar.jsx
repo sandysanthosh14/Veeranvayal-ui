@@ -29,20 +29,20 @@ export const MODULE_LINKS = [
 ];
 
 export default function Sidebar({ open, onClose }) {
-  const { user, isAdmin, logout } = useAuth();
+  const { isAdmin, logout } = useAuth();
 
   const navContent = (
     <div className="flex flex-col h-full bg-[#14532D] text-white">
-      <div className="p-4 border-b border-white/15 flex items-center justify-between gap-2">
-        <Link to="/" onClick={onClose} className="flex items-center gap-3 min-w-0">
+      <div className="px-3 py-2.5 border-b border-white/15 flex items-center justify-between gap-2">
+        <Link to="/" onClick={onClose} className="flex items-center gap-2.5 min-w-0">
           <img
             src={logoUrl}
             alt="வீரன் வயல் சின்னம் / Logo"
-            className="w-12 h-12 rounded-full bg-[#FBF7EC] p-0.5 shrink-0"
+            className="w-10 h-10 rounded-full bg-[#FBF7EC] p-0.5 shrink-0"
           />
           <div className="min-w-0">
-            <div className="font-bold text-xl leading-tight truncate">வீரன் வயல்</div>
-            <div className="text-sm text-[#DCEFE0] truncate">Veeran Vayal</div>
+            <div className="font-bold text-lg leading-tight truncate">வீரன் வயல்</div>
+            <div className="text-xs text-[#DCEFE0] truncate">Veeran Vayal</div>
           </div>
         </Link>
 
@@ -50,27 +50,24 @@ export default function Sidebar({ open, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="lg:hidden min-h-[48px] px-3 py-2 rounded-xl bg-white/15 text-white font-bold flex items-center gap-1.5 cursor-pointer"
+            aria-label="மூடு / Close"
+            className="lg:hidden w-11 h-11 rounded-xl bg-white/15 text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
-            <X className="w-5 h-5" />
-            <span>மூடு / Close</span>
+            <X className="w-6 h-6" />
           </button>
         )}
       </div>
 
-      <div className="px-4 py-3 bg-black/15 border-b border-white/15 space-y-1.5">
-        <div className="inline-block bg-amber-100 text-[#1F2937] text-xs font-bold px-2.5 py-0.5 rounded-full">
-          DEMO – மாதிரி தகவல்
-        </div>
-        <div className="text-sm text-[#DCEFE0] font-semibold">
-          {isAdmin ? 'தலைவர் (Admin) – முழு அனுமதி' : 'ஊர் மக்கள் – பார்வை மட்டும்'}
-        </div>
-        <div className="text-xs text-white/80">
-          {user?.label}
-        </div>
+      <div className="px-3 py-2 bg-black/15 border-b border-white/15 flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="inline-block bg-amber-100 text-[#1F2937] text-xs font-bold px-2.5 py-0.5 rounded-full">
+          DEMO – மாதிரி
+        </span>
+        <span className="text-sm text-[#DCEFE0] font-semibold">
+          {isAdmin ? 'தலைவர் – முழு அனுமதி' : 'ஊர் மக்கள் – பார்வை மட்டும்'}
+        </span>
       </div>
 
-      <nav className="flex-1 overflow-y-auto p-3 space-y-1.5" aria-label="Module Navigation">
+      <nav className="flex-1 overflow-y-auto p-2.5 space-y-1" aria-label="Module Navigation">
         {MODULE_LINKS.map((item) => {
           const Icon = item.icon;
           return (
@@ -79,7 +76,7 @@ export default function Sidebar({ open, onClose }) {
               to={item.to}
               onClick={onClose}
               className={({ isActive }) =>
-                `min-h-[52px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 transition-colors ${
+                `min-h-[48px] px-3 py-1.5 rounded-xl flex items-center gap-3 transition-colors ${
                   isActive
                     ? 'bg-[#DCEFE0] text-[#14532D] font-bold shadow-sm'
                     : 'text-white hover:bg-white/10'
@@ -96,14 +93,14 @@ export default function Sidebar({ open, onClose }) {
         })}
       </nav>
 
-      <div className="p-3 border-t border-white/15 space-y-2">
+      <div className="p-2.5 border-t border-white/15 grid grid-cols-2 gap-2">
         <Link
           to="/"
           onClick={onClose}
-          className="min-h-[48px] px-3.5 py-2 rounded-xl border border-white/30 text-white font-semibold flex items-center justify-center gap-2 hover:bg-white/10 transition-colors"
+          className="min-h-[48px] px-2 py-1.5 rounded-xl border border-white/30 text-white font-semibold flex items-center justify-center gap-1.5 hover:bg-white/10 transition-colors text-center leading-tight"
         >
-          <ExternalLink className="w-5 h-5 shrink-0" />
-          <span>பொதுப் பக்கம் / Public Page</span>
+          <ExternalLink className="w-4 h-4 shrink-0" />
+          <span className="text-sm">பொதுப் பக்கம்</span>
         </Link>
         <button
           type="button"
@@ -111,10 +108,10 @@ export default function Sidebar({ open, onClose }) {
             if (onClose) onClose();
             logout();
           }}
-          className="w-full min-h-[52px] px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          className="min-h-[48px] px-2 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
         >
-          <LogOut className="w-5 h-5 shrink-0" />
-          <span>வெளியேறு / Logout</span>
+          <LogOut className="w-4 h-4 shrink-0" />
+          <span className="text-sm">வெளியேறு</span>
         </button>
       </div>
     </div>

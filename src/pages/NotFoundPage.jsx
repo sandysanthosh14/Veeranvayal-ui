@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Home, AlertTriangle } from 'lucide-react';
+import Bi from '../components/Bi';
 
 export default function NotFoundPage() {
   return (
@@ -8,7 +9,7 @@ export default function NotFoundPage() {
         <div className="w-16 h-16 rounded-full bg-[#DCEFE0] text-[#14532D] flex items-center justify-center mx-auto">
           <AlertTriangle className="w-9 h-9" />
         </div>
-        <h1 className="text-3xl font-bold text-[#14532D]">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]">
           பக்கம் கிடைக்கவில்லை
         </h1>
         <p className="text-lg text-[#1F2937]">

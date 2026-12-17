@@ -9,6 +9,7 @@ import NoticeFormModal from '../components/NoticeFormModal';
 import ConfirmDialog from '../components/ConfirmDialog';
 import ImageViewer from '../components/ImageViewer';
 import EmptyState from '../components/EmptyState';
+import Bi from '../components/Bi';
 
 export default function NoticesPage() {
   const { isAdmin } = useAuth();
@@ -40,10 +41,8 @@ export default function NoticesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[#14532D]">
-            அறிவிப்புகள் / Notice Board
-          </h1>
-          <p className="text-base text-gray-700 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="அறிவிப்புகள் / Notice Board" /></h1>
+          <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
             ஊர் முக்கிய அறிவிப்புகள் மற்றும் செய்திகள் • Village notices & announcements
           </p>
         </div>
@@ -61,11 +60,11 @@ export default function NoticesPage() {
       </div>
 
       {/* Type filter */}
-      <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setTypeFilter('all')}
-          className={`w-full sm:w-auto min-h-[52px] px-4 py-2 rounded-xl font-bold border-2 cursor-pointer ${
+          className={`w-full sm:w-auto min-h-[48px] px-2 sm:px-4 py-2 rounded-xl font-bold border-2 cursor-pointer ${
             typeFilter === 'all'
               ? 'bg-[#14532D] border-[#14532D] text-white'
               : 'bg-white border-gray-300 text-[#1F2937] hover:bg-[#DCEFE0]/50'
@@ -78,7 +77,7 @@ export default function NoticesPage() {
             key={t.value}
             type="button"
             onClick={() => setTypeFilter(t.value)}
-            className={`w-full sm:w-auto min-h-[52px] px-4 py-2 rounded-xl font-bold border-2 cursor-pointer ${
+            className={`w-full sm:w-auto min-h-[48px] px-2 sm:px-4 py-2 rounded-xl font-bold border-2 cursor-pointer ${
               typeFilter === t.value
                 ? 'bg-[#14532D] border-[#14532D] text-white'
                 : 'bg-white border-gray-300 text-[#1F2937] hover:bg-[#DCEFE0]/50'
@@ -109,7 +108,7 @@ export default function NoticesPage() {
                 </span>
               </div>
 
-              <h2 className="text-2xl font-bold text-[#1F2937]">{item.title}</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1F2937]"><Bi text={item.title} /></h2>
               <p className="text-lg text-gray-700 whitespace-pre-line leading-relaxed">
                 {item.description}
               </p>
@@ -138,11 +137,11 @@ export default function NoticesPage() {
               )}
 
               {isAdmin && (
-                <div className="pt-3 border-t border-gray-100 flex flex-col sm:flex-row gap-2">
+                <div className="pt-3 border-t border-gray-100 flex flex-row gap-2">
                   <button
                     type="button"
                     onClick={() => setModal({ open: true, mode: 'edit', item })}
-                    className="w-full sm:w-auto min-h-[52px] px-4 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
+                    className="flex-1 min-h-[48px] px-4 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
                   >
                     <Pencil className="w-4 h-4" />
                     <span>திருத்து / Edit</span>
@@ -150,7 +149,7 @@ export default function NoticesPage() {
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(item)}
-                    className="w-full sm:w-auto min-h-[52px] px-4 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#B91C1C] hover:text-white cursor-pointer"
+                    className="flex-1 min-h-[48px] px-4 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#B91C1C] hover:text-white cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span>நீக்கு / Delete</span>

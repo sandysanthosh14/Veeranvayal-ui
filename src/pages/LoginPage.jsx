@@ -3,6 +3,7 @@ import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { ShieldCheck, Users, LogIn, Sparkles, ArrowLeft, AlertTriangle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { inputClass } from '../components/FormField';
+import Bi from '../components/Bi';
 
 export default function LoginPage({ mode = 'village' }) {
   const isAdminMode = mode === 'admin';
@@ -60,11 +61,7 @@ export default function LoginPage({ mode = 'village' }) {
             {isAdminMode ? <ShieldCheck className="w-8 h-8" /> : <Users className="w-8 h-8" />}
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
-              {isAdminMode
-                ? 'தலைவர் உள்நுழைவு / Admin Login'
-                : 'ஊர் மக்கள் உள்நுழைவு / Village Login'}
-            </h1>
+            <h1 className="text-xl sm:text-3xl font-bold text-white leading-tight"><Bi text={isAdminMode ? 'தலைவர் உள்நுழைவு / Admin Login' : 'ஊர் மக்கள் உள்நுழைவு / Village Login'} /></h1>
             <p className="text-[#DCEFE0] text-base mt-1">
               {isAdminMode
                 ? 'வரவு செலவு சேர்க்க, திருத்த மற்றும் பார்க்க / View, add, edit and delete'

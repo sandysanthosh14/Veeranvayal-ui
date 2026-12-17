@@ -9,7 +9,7 @@
   <text x="36" y="144" font-family="Noto Sans Tamil, sans-serif" font-size="17" fill="#4B5563">பெயர் / Party: மாதிரி குழாய் வேலை / Sample Plumbing Works</text>
   <line x1="36" y1="164" x2="604" y2="164" stroke="#B8892B" stroke-width="2" stroke-dasharray="6 4" />
 
-  <text x="36" y="204" font-family="Noto Sans Tamil, sans-serif" font-size="18" fill="#1F2937">• PVC குழாய் & வால்வுகள் / Pipes & Valves: ₹3,200</text>
+  <text x="36" y="204" font-family="Noto Sans Tamil, sans-serif" font-size="18" fill="#1F2937">• PVC குழாய் &amp; வால்வுகள் / Pipes &amp; Valves: ₹3,200</text>
   <text x="36" y="240" font-family="Noto Sans Tamil, sans-serif" font-size="18" fill="#1F2937">• பழுது பார்க்கும் கூலி / Labour: ₹1,300</text>
 
   <rect x="36" y="274" width="568" height="66" rx="12" fill="#DCEFE0" stroke="#14532D" stroke-width="1.5" />

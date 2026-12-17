@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   PlusCircle,
   MinusCircle,
@@ -29,6 +29,7 @@ import ConfirmDialog from '../components/ConfirmDialog';
 import Modal from '../components/Modal';
 import ImageViewer from '../components/ImageViewer';
 import EntryFormModal from '../components/EntryFormModal';
+import Bi from '../components/Bi';
 
 export default function AccountsPage() {
   const { isAdmin } = useAuth();
@@ -37,6 +38,8 @@ export default function AccountsPage() {
   const [search, setSearch] = useState('');
   const [yearFilter, setYearFilter] = useState('all');
   const [typeFilter, setTypeFilter] = useState('all');
+  const [visible, setVisible] = useState(15);
+  useEffect(() => setVisible(15), [search, yearFilter, typeFilter]);
 
   const [formModal, setFormModal] = useState({ open: false, mode: 'add', type: 'income', entry: null });
   const [viewEntry, setViewEntry] = useState(null);
@@ -200,35 +203,33 @@ export default function AccountsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[#14532D]">
-            வரவு செலவு / Income & Expense
-          </h1>
-          <p className="text-base text-gray-700 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="வரவு செலவு / Income & Expense" /></h1>
+          <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
             ஊர் பொது வரவு செலவு கணக்குகள் • Village public accounts
           </p>
         </div>
 
         {isAdmin && (
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="grid grid-cols-2 sm:flex gap-2.5">
             <button
               type="button"
               onClick={() =>
                 setFormModal({ open: true, mode: 'add', type: 'income', entry: null })
               }
-              className="min-h-[56px] px-6 py-3 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+              className="min-h-[60px] px-2 sm:px-6 py-3 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
-              <PlusCircle className="w-6 h-6 shrink-0" />
-              <span>+ வரவு சேர் / Add Income</span>
+              <PlusCircle className="hidden sm:block w-6 h-6 shrink-0" />
+              <Bi text="+ வரவு சேர் / Add Income" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
             </button>
             <button
               type="button"
               onClick={() =>
                 setFormModal({ open: true, mode: 'add', type: 'expense', entry: null })
               }
-              className="min-h-[56px] px-6 py-3 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+              className="min-h-[60px] px-2 sm:px-6 py-3 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
-              <MinusCircle className="w-6 h-6 shrink-0" />
-              <span>+ செலவு சேர் / Add Expense</span>
+              <MinusCircle className="hidden sm:block w-6 h-6 shrink-0" />
+              <Bi text="+ செலவு சேர் / Add Expense" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
             </button>
           </div>
         )}
@@ -237,9 +238,7 @@ export default function AccountsPage() {
       {/* Notice: records only */}
       <div className="p-4 rounded-xl bg-[#DCEFE0]/70 border border-[#14532D]/30 flex items-center gap-3">
         <Info className="w-6 h-6 text-[#14532D] shrink-0" />
-        <p className="text-base font-semibold text-[#14532D]">
-          இந்த இணையதளம் கணக்குகளைப் பதிவு செய்ய மட்டுமே. இதன் வழியாக பணம் வசூலிக்கவோ அனுப்பவோ முடியாது. / This website only records accounts. It does not collect or send money.
-        </p>
+        <p className="text-[15px] font-semibold text-[#14532D] leading-snug"><Bi text="இந்த இணையதளம் கணக்குகளைப் பதிவு செய்ய மட்டுமே. இதன் வழியாக பணம் வசூலிக்கவோ அனுப்பவோ முடியாது. / This website only records accounts. It does not collect or send money." size="0.9em" /></p>
       </div>
 
       {/* Summary Cards */}
@@ -275,7 +274,7 @@ export default function AccountsPage() {
       </div>
 
       {/* Filters (only search, Year, All / Income / Expense) */}
-      <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-200 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+      <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
         <SearchBar
           value={search}
           onChange={setSearch}
@@ -302,7 +301,7 @@ export default function AccountsPage() {
           </select>
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-1 md:col-span-2">
           <span className="block text-sm font-bold text-[#1F2937]">
             வகை / Show
           </span>
@@ -338,7 +337,7 @@ export default function AccountsPage() {
       ) : (
         <DataTable
           columns={columns}
-          rows={filteredEntries}
+          rows={filteredEntries.slice(0, visible)}
           renderMobileCard={(row) => (
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-2">
@@ -353,7 +352,7 @@ export default function AccountsPage() {
                     {row.type === 'income' ? 'வரவு / Income' : 'செலவு / Expense'}
                   </span>
                   <div className="text-lg font-bold text-[#1F2937] mt-1">
-                    {getCategoryLabel(row.category)}
+                    <Bi text={getCategoryLabel(row.category)} size="0.7em" />
                   </div>
                 </div>
                 <div
@@ -365,24 +364,21 @@ export default function AccountsPage() {
                 </div>
               </div>
 
-              <div className="text-base text-gray-700 space-y-1">
-                <div>
-                  <span className="font-bold">தேதி / Date:</span> {formatDate(row.date)}
+              <div className="space-y-0.5">
+                <div className="text-base font-bold text-[#1F2937]">{row.person}</div>
+                <div className="text-sm text-gray-600">
+                  {row.type === 'income' ? 'பெற்றது' : 'கொடுத்தது'} • {formatDate(row.date)}
                 </div>
-                <div>
-                  <span className="font-bold">
-                    {row.type === 'income' ? 'பெற்றது / From:' : 'கொடுத்தது / To:'}
-                  </span>{' '}
-                  {row.person}
-                </div>
-                {row.description && <div className="text-gray-600">{row.description}</div>}
+                {row.description && (
+                  <div className="text-sm text-gray-600 line-clamp-2">{row.description}</div>
+                )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-gray-100">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-100">
                 <button
                   type="button"
                   onClick={() => setViewEntry(row)}
-                  className="w-full min-h-[52px] px-3 py-2 rounded-xl border border-gray-300 bg-white font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl border border-gray-300 bg-white font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Eye className="w-4 h-4" />
                   <span>பார் / View</span>
@@ -397,7 +393,7 @@ export default function AccountsPage() {
                         title: `${row.type === 'income' ? 'ரசீது / Receipt' : 'பில் / Bill'} – ${formatMoney(row.amount)}`,
                       })
                     }
-                    className="w-full min-h-[52px] px-3 py-2 rounded-xl border border-[#14532D] bg-[#DCEFE0]/50 text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl border border-[#14532D] bg-[#DCEFE0]/50 text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <ImageIcon className="w-4 h-4" />
                     <span>பில் படம் / Bill</span>
@@ -410,7 +406,7 @@ export default function AccountsPage() {
                       onClick={() =>
                         setFormModal({ open: true, mode: 'edit', type: row.type, entry: row })
                       }
-                      className="w-full min-h-[52px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Pencil className="w-4 h-4" />
                       <span>திருத்து / Edit</span>
@@ -418,7 +414,7 @@ export default function AccountsPage() {
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(row)}
-                      className="w-full min-h-[52px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                       <span>நீக்கு / Delete</span>
@@ -429,6 +425,16 @@ export default function AccountsPage() {
             </div>
           )}
         />
+      )}
+
+      {filteredEntries.length > visible && (
+        <button
+          type="button"
+          onClick={() => setVisible((v) => v + 15)}
+          className="w-full min-h-[56px] px-5 py-3 rounded-xl border-2 border-[#14532D] bg-white hover:bg-[#DCEFE0] text-[#14532D] font-bold cursor-pointer"
+        >
+          மேலும் காட்டு / Show more ({filteredEntries.length - visible})
+        </button>
       )}
 
       {/* Add / Edit Entry Modal */}

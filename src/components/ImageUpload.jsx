@@ -54,7 +54,7 @@ export default function ImageUpload({ value, onChange, label = 'படம் ச
             alt="முன்னோட்டம் / Preview"
             className="w-full max-h-64 object-contain rounded-lg bg-white border border-gray-200"
           />
-          <div className="flex flex-col sm:flex-row gap-2.5">
+          <div className="flex flex-row gap-2">
             <button
               type="button"
               onClick={() => inputRef.current?.click()}

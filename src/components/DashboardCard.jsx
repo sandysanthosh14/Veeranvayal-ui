@@ -31,7 +31,7 @@ export default function DashboardCard({
   const s = styles[tone] || styles.neutral;
 
   return (
-    <div className={`print-card rounded-2xl p-5 shadow-sm ${s.card}`}>
+    <div className={`print-card rounded-2xl p-4 sm:p-5 shadow-sm ${s.card}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="text-lg font-bold text-[#1F2937] leading-snug">{titleTa}</div>
@@ -43,7 +43,7 @@ export default function DashboardCard({
           </div>
         )}
       </div>
-      <div className={`mt-3 text-[32px] leading-tight font-bold break-words ${s.value}`}>
+      <div className={`mt-2 sm:mt-3 text-[28px] sm:text-[32px] leading-tight font-bold break-words ${s.value}`}>
         {value}
       </div>
     </div>

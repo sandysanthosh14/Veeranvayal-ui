@@ -15,6 +15,7 @@ import ImageUpload from '../components/ImageUpload';
 import ImageViewer from '../components/ImageViewer';
 import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
+import Bi from '../components/Bi';
 
 export default function GalleryPage() {
   const { isAdmin } = useAuth();
@@ -146,10 +147,8 @@ export default function GalleryPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[#14532D]">
-            படங்கள் & வரைபடம் / Gallery & Map
-          </h1>
-          <p className="text-base text-gray-700 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="படங்கள் & வரைபடம் / Gallery & Map" /></h1>
+          <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
             மாதிரி படங்கள் / Sample photos • ஊர் முக்கிய இடங்கள்
           </p>
         </div>
@@ -203,11 +202,11 @@ export default function GalleryPage() {
       {tab === 'photos' ? (
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
-            <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setCatFilter('all')}
-                className={`w-full sm:w-auto min-h-[52px] px-4 py-2 rounded-xl font-bold border-2 cursor-pointer ${
+                className={`w-full sm:w-auto min-h-[48px] px-2 sm:px-4 py-2 rounded-xl font-bold border-2 cursor-pointer ${
                   catFilter === 'all'
                     ? 'bg-[#14532D] border-[#14532D] text-white'
                     : 'bg-white border-gray-300 text-[#1F2937]'
@@ -220,7 +219,7 @@ export default function GalleryPage() {
                   key={c.value}
                   type="button"
                   onClick={() => setCatFilter(c.value)}
-                  className={`w-full sm:w-auto min-h-[52px] px-4 py-2 rounded-xl font-bold border-2 cursor-pointer ${
+                  className={`w-full sm:w-auto min-h-[48px] px-2 sm:px-4 py-2 rounded-xl font-bold border-2 cursor-pointer ${
                     catFilter === c.value
                       ? 'bg-[#14532D] border-[#14532D] text-white'
                       : 'bg-white border-gray-300 text-[#1F2937]'
@@ -240,8 +239,8 @@ export default function GalleryPage() {
           ) : (
             photosByYear.map(([yr, items]) => (
               <section key={yr} className="space-y-4">
-                <h2 className="text-2xl font-bold text-[#14532D] border-b-2 border-[#B8892B]/50 pb-2">
-                  ஆண்டு / Year: {yr} ({items.length})
+                <h2 className="text-xl sm:text-2xl font-bold text-[#14532D] border-b-2 border-[#B8892B]/50 pb-2">
+                  <Bi text={`ஆண்டு ${yr} / Year ${yr} (${items.length})`} />
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {items.map((item) => (
@@ -274,7 +273,7 @@ export default function GalleryPage() {
                         <span className="self-start text-xs font-bold bg-[#DCEFE0] text-[#14532D] px-2.5 py-0.5 rounded-full">
                           {getPhotoCategoryLabel(item.category)}
                         </span>
-                        <h3 className="text-lg font-bold text-[#1F2937]">{item.title}</h3>
+                        <h3 className="text-lg font-bold text-[#1F2937]"><Bi text={item.title} /></h3>
                         {item.event && (
                           <p className="text-sm text-gray-600">{item.event}</p>
                         )}
@@ -337,7 +336,7 @@ export default function GalleryPage() {
                     <span className="self-start text-xs font-bold bg-[#DCEFE0] text-[#14532D] px-2.5 py-1 rounded-full">
                       {getPlaceTypeLabel(place.type)}
                     </span>
-                    <h2 className="text-xl font-bold text-[#1F2937]">{place.name}</h2>
+                    <h2 className="text-xl font-bold text-[#1F2937]"><Bi text={place.name} /></h2>
 
                     <div className="mt-auto pt-2 space-y-2">
                       <a

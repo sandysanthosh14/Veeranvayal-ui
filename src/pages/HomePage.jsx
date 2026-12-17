@@ -29,6 +29,7 @@ import FormModal from '../components/FormModal';
 import FormField, { inputClass, textareaClass } from '../components/FormField';
 import ConfirmDialog from '../components/ConfirmDialog';
 import ImageViewer from '../components/ImageViewer';
+import Bi from '../components/Bi';
 
 export default function HomePage() {
   const { isAdmin } = useAuth();
@@ -120,10 +121,10 @@ export default function HomePage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-[#14532D]">
-          முகப்பு / Home – {data.villageInfo.name}
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]">
+          <Bi text="முகப்பு / Home" />
         </h1>
-        <p className="text-base text-gray-700 mt-1">
+        <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
           {data.villageInfo.tagline}
         </p>
       </div>
@@ -137,48 +138,44 @@ export default function HomePage() {
               <div className="font-bold">
                 மாதிரி சேமிப்பு குறிப்பு / Demo Storage Note:
               </div>
-              <div className="text-sm sm:text-base">
-                Demo: information is saved only in this browser on this device. Others cannot see your changes, and clearing the browser erases them. (தகவல்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும்.)
-              </div>
+              <details><summary className="cursor-pointer text-sm font-semibold text-[#14532D] underline">மேலும் படிக்க / Read more</summary><div className="text-sm mt-1">Demo: information is saved only in this browser on this device. Others cannot see your changes, and clearing the browser erases them. (தகவல்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும்.)</div></details>
             </div>
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-[#14532D] mb-3">
-              விரைவுச் செயல்கள் / Quick Actions
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+            <h2 className="text-xl font-bold text-[#14532D] mb-3"><Bi text="விரைவுச் செயல்கள் / Quick Actions" /></h2>
+            <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
               <button
                 type="button"
                 onClick={() => setEntryModal({ open: true, type: 'income' })}
-                className="min-h-[60px] px-4 py-3 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[64px] px-3 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <PlusCircle className="w-6 h-6 shrink-0" />
-                <span>+ வரவு சேர் / Add Income</span>
+                <PlusCircle className="hidden sm:block w-6 h-6 shrink-0" />
+                <Bi text="வரவு சேர் / Add Income" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
               </button>
               <button
                 type="button"
                 onClick={() => setEntryModal({ open: true, type: 'expense' })}
-                className="min-h-[60px] px-4 py-3 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[64px] px-3 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <MinusCircle className="w-6 h-6 shrink-0" />
-                <span>+ செலவு சேர் / Add Expense</span>
+                <MinusCircle className="hidden sm:block w-6 h-6 shrink-0" />
+                <Bi text="செலவு சேர் / Add Expense" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
               </button>
               <button
                 type="button"
                 onClick={() => setNoticeModal(true)}
-                className="min-h-[60px] px-4 py-3 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[64px] px-3 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <Megaphone className="w-6 h-6 shrink-0" />
-                <span>+ அறிவிப்பு சேர் / Add Notice</span>
+                <Megaphone className="hidden sm:block w-6 h-6 shrink-0" />
+                <Bi text="அறிவிப்பு சேர் / Add Notice" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
               </button>
               <button
                 type="button"
                 onClick={() => setMeetingModal(true)}
-                className="min-h-[60px] px-4 py-3 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[64px] px-3 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <CalendarDays className="w-6 h-6 shrink-0" />
-                <span>+ கூட்டம் சேர் / Add Meeting</span>
+                <CalendarDays className="hidden sm:block w-6 h-6 shrink-0" />
+                <Bi text="கூட்டம் சேர் / Add Meeting" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
               </button>
             </div>
           </div>
@@ -186,9 +183,7 @@ export default function HomePage() {
           {/* Last 5 entries */}
           <div className="space-y-3 pt-2 border-t border-gray-200">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-xl font-bold text-[#1F2937]">
-                சமீபத்திய 5 பதிவுகள் / Last 5 Entries
-              </h3>
+              <h3 className="text-xl font-bold text-[#1F2937]"><Bi text="சமீபத்திய 5 பதிவுகள் / Last 5 Entries" /></h3>
               <Link
                 to="/app/accounts"
                 className="min-h-[44px] px-4 py-1.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center gap-1.5 hover:bg-[#14532D] hover:text-white"
@@ -260,7 +255,7 @@ export default function HomePage() {
               className="w-full sm:w-auto min-h-[52px] px-5 py-2.5 rounded-xl border-2 border-[#14532D] bg-[#DCEFE0]/60 hover:bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <Pencil className="w-5 h-5 shrink-0" />
-              <span>அறிமுகம், வரலாறு & ஆரம்ப இருப்பு திருத்து / Edit Intro & Opening Balance</span>
+              <Bi text="அறிமுகம், வரலாறு & ஆரம்ப இருப்பு திருத்து / Edit Intro & Opening Balance" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
             </button>
             <button
               type="button"
@@ -268,7 +263,7 @@ export default function HomePage() {
               className="w-full sm:w-auto min-h-[52px] px-5 py-2.5 rounded-xl border-2 border-[#B91C1C] bg-red-50 hover:bg-[#B91C1C] hover:text-white text-[#B91C1C] font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <RotateCcw className="w-5 h-5 shrink-0" />
-              <span>மாதிரி தகவல்களை மீட்டமை / Reset Demo Data</span>
+              <Bi text="மாதிரி தகவல்களை மீட்டமை / Reset Demo Data" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
             </button>
           </div>
         </section>
@@ -302,10 +297,8 @@ export default function HomePage() {
       {/* Upcoming events & Latest notices */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section className="bg-white rounded-2xl p-5 shadow-sm border border-gray-200 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-2xl font-bold text-[#14532D]">
-              எதிர்வரும் நிகழ்வுகள் / Upcoming Events
-            </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="எதிர்வரும் நிகழ்வுகள் / Upcoming Events" /></h2>
           </div>
 
           {upcomingFestivals.length === 0 && upcomingMeetings.length === 0 ? (
@@ -324,7 +317,7 @@ export default function HomePage() {
                     <Sparkles className="w-4 h-4" />
                     <span>திருவிழா / Festival • {formatDate(f.date)}</span>
                   </div>
-                  <div className="text-lg font-bold text-[#14532D] mt-1">{f.name}</div>
+                  <div className="text-lg font-bold text-[#14532D] mt-1"><Bi text={f.name} /></div>
                 </Link>
               ))}
               {upcomingMeetings.map((m) => (
@@ -337,7 +330,7 @@ export default function HomePage() {
                     <CalendarDays className="w-4 h-4" />
                     <span>கூட்டம் / Meeting • {formatDate(m.date)}</span>
                   </div>
-                  <div className="text-lg font-bold text-[#1F2937] mt-1">{m.name}</div>
+                  <div className="text-lg font-bold text-[#1F2937] mt-1"><Bi text={m.name} /></div>
                   <div className="text-sm text-gray-600">{m.place}</div>
                 </Link>
               ))}
@@ -346,10 +339,8 @@ export default function HomePage() {
         </section>
 
         <section className="bg-white rounded-2xl p-5 shadow-sm border border-gray-200 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-2xl font-bold text-[#14532D]">
-              சமீபத்திய அறிவிப்புகள் / Latest Notices
-            </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="சமீபத்திய அறிவிப்புகள் / Latest Notices" /></h2>
             <Link
               to="/app/notices"
               className="text-base font-bold text-[#14532D] hover:underline inline-flex items-center gap-1"
@@ -370,7 +361,7 @@ export default function HomePage() {
                   </span>
                   <span className="text-gray-600">{formatDate(n.date)}</span>
                 </div>
-                <div className="text-lg font-bold text-[#1F2937]">{n.title}</div>
+                <div className="text-lg font-bold text-[#1F2937]"><Bi text={n.title} /></div>
                 <p className="text-base text-gray-700 line-clamp-2">{n.description}</p>
               </div>
             ))}
@@ -381,9 +372,7 @@ export default function HomePage() {
       {/* Introduction & History */}
       <section className="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-2xl font-bold text-[#14532D]">
-            ஊர் அறிமுகம் மற்றும் வரலாறு / Introduction & History
-          </h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="ஊர் அறிமுகம் மற்றும் வரலாறு / Introduction & History" /></h2>
           <span className="bg-amber-100 text-[#1F2937] text-xs font-bold px-3 py-1 rounded-full">
             மாதிரி தகவல் / Sample text
           </span>
@@ -391,13 +380,13 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <h3 className="text-xl font-bold text-[#1F2937]">அறிமுகம் / Introduction</h3>
+            <h3 className="text-xl font-bold text-[#1F2937]"><Bi text="அறிமுகம் / Introduction" /></h3>
             <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
               {data.villageInfo.introduction}
             </p>
           </div>
           <div className="space-y-2">
-            <h3 className="text-xl font-bold text-[#1F2937]">வரலாறு / History</h3>
+            <h3 className="text-xl font-bold text-[#1F2937]"><Bi text="வரலாறு / History" /></h3>
             <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
               {data.villageInfo.history}
             </p>
@@ -409,9 +398,7 @@ export default function HomePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-bold text-[#14532D]">
-              ஊர் படங்கள் / Village Photos
-            </h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="ஊர் படங்கள் / Village Photos" /></h2>
             <p className="text-sm font-bold text-gray-600">மாதிரி படங்கள் / Sample photos</p>
           </div>
           <Link
