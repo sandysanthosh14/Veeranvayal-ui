@@ -8,7 +8,7 @@ export default function Notification({ notice, onDismiss }) {
     <div
       role="status"
       aria-live="polite"
-      className="no-print fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-md z-50"
+      className="no-print fixed bottom-24 lg:bottom-5 right-3 left-3 sm:left-auto sm:right-5 sm:max-w-md z-50"
     >
       <div
         className={`rounded-xl shadow-xl border px-5 py-4 flex items-center justify-between gap-3 ${
@@ -31,7 +31,7 @@ export default function Notification({ notice, onDismiss }) {
           className="min-h-[44px] px-3 py-1.5 rounded-xl bg-white/80 text-[#1F2937] font-bold flex items-center gap-1 shrink-0 cursor-pointer"
         >
           <X className="w-4 h-4" />
-          <span>மூடு</span>
+          <span>மூடு / Close</span>
         </button>
       </div>
     </div>

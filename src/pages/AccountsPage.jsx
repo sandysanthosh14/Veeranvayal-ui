@@ -217,9 +217,9 @@ export default function AccountsPage() {
               onClick={() =>
                 setFormModal({ open: true, mode: 'add', type: 'income', entry: null })
               }
-              className="min-h-[44px] px-2 sm:px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+              className="min-h-[52px] px-3 sm:px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
-              <PlusCircle className="hidden sm:block w-5 h-5 shrink-0" />
+              <PlusCircle className="w-5 h-5 shrink-0" />
               <Bi text="+ வரவு சேர் / Add Income" className="text-center sm:text-left sm:whitespace-nowrap" />
             </button>
             <button
@@ -227,9 +227,9 @@ export default function AccountsPage() {
               onClick={() =>
                 setFormModal({ open: true, mode: 'add', type: 'expense', entry: null })
               }
-              className="min-h-[44px] px-2 sm:px-4 py-2 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+              className="min-h-[52px] px-3 sm:px-5 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
-              <MinusCircle className="hidden sm:block w-5 h-5 shrink-0" />
+              <MinusCircle className="w-5 h-5 shrink-0" />
               <Bi text="+ செலவு சேர் / Add Expense" className="text-center sm:text-left sm:whitespace-nowrap" />
             </button>
           </div>
@@ -237,19 +237,26 @@ export default function AccountsPage() {
       </div>
 
       {/* Notice: records only */}
-      <div className="p-4 rounded-xl bg-[#DCEFE0]/70 border border-[#14532D]/30 flex items-center gap-3">
+      <div className="p-3.5 sm:p-4 rounded-xl bg-[#DCEFE0]/70 border border-[#14532D]/30 flex items-center gap-3">
         <Info className="w-5 h-5 text-[#14532D] shrink-0" />
         <p className="text-sm font-semibold text-[#14532D] leading-snug"><Bi text="இந்த இணையதளம் கணக்குகளைப் பதிவு செய்ய மட்டுமே. இதன் வழியாக பணம் வசூலிக்கவோ அனுப்பவோ முடியாது. / This website only records accounts. It does not collect or send money." /></p>
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <DashboardCard
           titleTa={yearFilter === 'all' ? 'ஆரம்ப இருப்பு' : `${yearFilter} ஆரம்ப இருப்பு`}
           titleEn="Opening Balance"
           value={formatMoney(summary.openingBalance)}
           icon={Wallet}
           tone="neutral"
+        />
+        <DashboardCard
+          titleTa="தற்போதைய கையிருப்பு"
+          titleEn="Current Balance"
+          value={formatMoney(summary.closingBalance)}
+          icon={Wallet}
+          tone="balance"
         />
         <DashboardCard
           titleTa="மொத்த வரவு"
@@ -265,17 +272,10 @@ export default function AccountsPage() {
           icon={TrendingDown}
           tone="expense"
         />
-        <DashboardCard
-          titleTa="தற்போதைய கையிருப்பு"
-          titleEn="Current Balance"
-          value={formatMoney(summary.closingBalance)}
-          icon={Wallet}
-          tone="balance"
-        />
       </div>
 
       {/* Filters (only search, Year, All / Income / Expense) */}
-      <div className="bg-white rounded-xl p-4 sm:p-4 shadow-sm border border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+      <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-3.5 items-end">
         <SearchBar
           value={search}
           onChange={setSearch}
@@ -291,7 +291,7 @@ export default function AccountsPage() {
             id="accounts-year"
             value={yearFilter}
             onChange={(e) => setYearFilter(e.target.value)}
-            className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-[#1F2937] text-base font-semibold focus:outline-none focus:border-[#14532D]"
+            className="w-full min-h-[50px] px-4 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-[#1F2937] text-base font-semibold focus:outline-none focus:border-[#14532D]"
           >
             <option value="all">அனைத்து ஆண்டுகள் / All Years</option>
             {years.map((y) => (
@@ -306,7 +306,7 @@ export default function AccountsPage() {
           <span className="block text-sm font-bold text-[#1F2937]">
             வகை / Show
           </span>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             {[
               { id: 'all', label: 'அனைத்தும் / All' },
               { id: 'income', label: 'வரவு / Income' },
@@ -316,7 +316,7 @@ export default function AccountsPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setTypeFilter(tab.id)}
-                className={`min-h-[44px] px-3 py-2 rounded-xl font-bold text-base border transition-colors cursor-pointer ${
+                className={`min-h-[48px] px-2 sm:px-3 py-2 rounded-xl font-bold text-sm sm:text-base border-2 transition-colors cursor-pointer ${
                   typeFilter === tab.id
                     ? 'bg-[#14532D] border-[#14532D] text-white'
                     : 'bg-white border-gray-300 text-[#1F2937] hover:bg-[#DCEFE0]/50'
@@ -379,7 +379,7 @@ export default function AccountsPage() {
                 <button
                   type="button"
                   onClick={() => setViewEntry(row)}
-                  className="flex-1 basis-[calc(50%-0.25rem)] min-h-[44px] px-3 py-2 rounded-xl border border-gray-300 bg-white font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl border border-gray-300 bg-white font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Eye className="w-4 h-4" />
                   <span>பார் / View</span>
@@ -394,7 +394,7 @@ export default function AccountsPage() {
                         title: `${row.type === 'income' ? 'ரசீது / Receipt' : 'பில் / Bill'} – ${formatMoney(row.amount)}`,
                       })
                     }
-                    className="flex-1 basis-[calc(50%-0.25rem)] min-h-[44px] px-3 py-2 rounded-xl border border-[#14532D] bg-[#DCEFE0]/50 text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl border border-[#14532D] bg-[#DCEFE0]/50 text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <ImageIcon className="w-4 h-4" />
                     <span>பில் படம் / Bill</span>
@@ -407,7 +407,7 @@ export default function AccountsPage() {
                       onClick={() =>
                         setFormModal({ open: true, mode: 'edit', type: row.type, entry: row })
                       }
-                      className="flex-1 basis-[calc(50%-0.25rem)] min-h-[44px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Pencil className="w-4 h-4" />
                       <span>திருத்து / Edit</span>
@@ -415,7 +415,7 @@ export default function AccountsPage() {
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(row)}
-                      className="flex-1 basis-[calc(50%-0.25rem)] min-h-[44px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                       <span>நீக்கு / Delete</span>

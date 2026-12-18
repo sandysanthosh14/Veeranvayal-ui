@@ -139,7 +139,7 @@ export default function TempleDetailPage() {
     if (!eDate) next.date = 'தேதியைத் தேர்வு செய்யவும் / Select date';
     const num = Number(eAmount);
     if (!eAmount || Number.isNaN(num) || num <= 0) {
-      next.amount = 'தொகையை எழுதவும் (0-க்கு மேல்) / Enter amount > 0';
+      next.amount = 'தொகையை எழுதவும் (0-க்கு மேல்) || Enter amount > 0';
     }
     if (!ePerson.trim()) {
       next.person =
@@ -356,7 +356,7 @@ export default function TempleDetailPage() {
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
           <DashboardCard
             titleTa="கோவில் வரவு"
             titleEn="Temple Income"
@@ -371,13 +371,15 @@ export default function TempleDetailPage() {
             icon={TrendingDown}
             tone="expense"
           />
-          <DashboardCard
-            titleTa="கோவில் இருப்பு"
-            titleEn="Temple Balance"
-            value={formatMoney(templeSummary.templeBalance)}
-            icon={Wallet}
-            tone="balance"
-          />
+          <div className="col-span-2 sm:col-span-1 order-first sm:order-last">
+            <DashboardCard
+              titleTa="கோவில் இருப்பு"
+              titleEn="Temple Balance"
+              value={formatMoney(templeSummary.templeBalance)}
+              icon={Wallet}
+              tone="balance"
+            />
+          </div>
         </div>
 
         {templeOwnEntries.length === 0 ? (
@@ -574,7 +576,7 @@ export default function TempleDetailPage() {
           />
         </FormField>
 
-        <FormField label="தொகை (₹) / Amount (₹)" required error={eErrors.amount} htmlFor="te-amt">
+        <FormField label="தொகை (₹) || Amount (₹)" required error={eErrors.amount} htmlFor="te-amt">
           <input
             id="te-amt"
             type="number"
@@ -582,7 +584,7 @@ export default function TempleDetailPage() {
             step="1"
             value={eAmount}
             onChange={(e) => setEAmount(e.target.value)}
-            placeholder="உதா: 2500"
+            placeholder="உதா: 2500 || e.g. 2500"
             className={inputClass}
           />
         </FormField>
@@ -590,8 +592,8 @@ export default function TempleDetailPage() {
         <FormField
           label={
             entryModal.type === 'income'
-              ? 'பெற்றது (யாரிடம்) / Received From'
-              : 'கொடுத்தது (யாருக்கு) / Paid To'
+              ? 'பெற்றது (யாரிடம்) || Received From'
+              : 'கொடுத்தது (யாருக்கு) || Paid To'
           }
           required
           error={eErrors.person}
@@ -637,7 +639,7 @@ export default function TempleDetailPage() {
             type="text"
             value={fName}
             onChange={(e) => setFName(e.target.value)}
-            placeholder="உதா: ஆடித் திருவிழா / Aadi Festival"
+            placeholder="உதா: ஆடித் திருவிழா || e.g. Aadi Festival"
             className={inputClass}
           />
         </FormField>

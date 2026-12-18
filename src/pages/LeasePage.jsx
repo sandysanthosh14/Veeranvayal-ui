@@ -121,7 +121,7 @@ export default function LeasePage() {
     const lAmt = Number(leaseAmount);
     const pAmt = Number(paidAmount || 0);
     if (!leaseAmount || Number.isNaN(lAmt) || lAmt <= 0) {
-      next.leaseAmount = 'குத்தகைத் தொகையை எழுதவும் (0-க்கு மேல்) / Enter lease amount > 0';
+      next.leaseAmount = 'குத்தகைத் தொகையை எழுதவும் (0-க்கு மேல்) || Enter lease amount > 0';
     }
     if (Number.isNaN(pAmt) || pAmt < 0) {
       next.paidAmount = 'செலுத்திய தொகை தவறு / Invalid paid amount';
@@ -232,22 +232,22 @@ export default function LeasePage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-                    <div className="p-3 rounded-xl bg-[#FBF7EC] border border-[#B8892B]/40 flex sm:block items-center justify-between">
-                      <div className="text-sm sm:text-xs font-bold text-gray-600">மொத்தம் / Total</div>
-                      <div className="text-base font-bold text-[#1F2937]">
+                  <div className="grid grid-cols-3 gap-2 pt-2">
+                    <div className="p-2.5 sm:p-3 rounded-xl bg-[#FBF7EC] border border-[#B8892B]/40">
+                      <div className="text-xs font-bold text-gray-600">மொத்தம் / Total</div>
+                      <div className="text-sm sm:text-base font-bold text-[#1F2937]">
                         {formatMoney(lease.leaseAmount)}
                       </div>
                     </div>
-                    <div className="p-3 rounded-xl bg-[#DCEFE0]/60 border border-[#15803D]/30 flex sm:block items-center justify-between">
-                      <div className="text-sm sm:text-xs font-bold text-[#15803D]">செலுத்தியது / Paid</div>
-                      <div className="text-base font-bold text-[#15803D]">
+                    <div className="p-2.5 sm:p-3 rounded-xl bg-[#DCEFE0]/60 border border-[#15803D]/30">
+                      <div className="text-xs font-bold text-[#15803D]">செலுத்தியது / Paid</div>
+                      <div className="text-sm sm:text-base font-bold text-[#15803D]">
                         {formatMoney(lease.paidAmount)}
                       </div>
                     </div>
-                    <div className="p-3 rounded-xl bg-red-50 border border-[#B91C1C]/30 flex sm:block items-center justify-between">
-                      <div className="text-sm sm:text-xs font-bold text-[#B91C1C]">பாக்கி / Pending</div>
-                      <div className="text-base font-bold text-[#B91C1C]">
+                    <div className="p-2.5 sm:p-3 rounded-xl bg-red-50 border border-[#B91C1C]/30">
+                      <div className="text-xs font-bold text-[#B91C1C]">பாக்கி / Pending</div>
+                      <div className="text-sm sm:text-base font-bold text-[#B91C1C]">
                         {formatMoney(pending)}
                       </div>
                     </div>
@@ -258,7 +258,7 @@ export default function LeasePage() {
                   <button
                     type="button"
                     onClick={() => setSelectedProperty(group.propertyName)}
-                    className="w-full sm:flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full sm:flex-1 min-h-[48px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Eye className="w-5 h-5" />
                     <span>
@@ -421,7 +421,7 @@ export default function LeasePage() {
             type="text"
             value={propertyName}
             onChange={(e) => setPropertyName(e.target.value)}
-            placeholder="உதா: பெரிய குளம் / Big Pond"
+            placeholder="உதா: பெரிய குளம் || e.g. Big Pond"
             className={inputClass}
           />
         </FormField>
@@ -443,7 +443,7 @@ export default function LeasePage() {
         </FormField>
 
         <FormField
-          label="குத்தகைத் தொகை (₹) / Lease Amount (₹)"
+          label="குத்தகைத் தொகை (₹) || Lease Amount (₹)"
           required
           error={errors.leaseAmount}
           htmlFor="lease-amt"
@@ -455,13 +455,13 @@ export default function LeasePage() {
             step="1"
             value={leaseAmount}
             onChange={(e) => setLeaseAmount(e.target.value)}
-            placeholder="உதா: 45000"
+            placeholder="உதா: 45000 || e.g. 45000"
             className={inputClass}
           />
         </FormField>
 
         <FormField
-          label="செலுத்திய தொகை (₹) / Paid Amount (₹)"
+          label="செலுத்திய தொகை (₹) || Paid Amount (₹)"
           error={errors.paidAmount}
           htmlFor="lease-paid"
         >
@@ -479,7 +479,7 @@ export default function LeasePage() {
 
         <div className="p-3.5 rounded-xl bg-[#DCEFE0]/70 border border-[#14532D]/30 flex items-center justify-between">
           <span className="font-bold text-[#14532D]">
-            பாக்கித் தொகை (தானாக கணக்கிடப்படும்) / Pending Amount:
+            பாக்கித் தொகை (தானாக கணக்கிடப்படும்) || Pending Amount:
           </span>
           <span className="text-lg font-bold text-[#B91C1C]">
             {formatMoney(computedPreviewPending)}

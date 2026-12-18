@@ -63,7 +63,7 @@ export default function EntryFormModal({
     if (!category) next.category = 'வகையைத் தேர்வு செய்யவும் / Please choose a category';
     const numAmt = Number(amount);
     if (!amount || Number.isNaN(numAmt) || numAmt <= 0) {
-      next.amount = 'தொகையை எழுதவும் (0-க்கு மேல்) / Please enter an amount greater than 0';
+      next.amount = 'தொகையை எழுதவும் (0-க்கு மேல்) || Please enter an amount greater than 0';
     }
     if (!person.trim()) {
       next.person = isIncome
@@ -138,7 +138,7 @@ export default function EntryFormModal({
       </FormField>
 
       <FormField
-        label="தொகை (₹) / Amount (₹)"
+        label="தொகை (₹) || Amount (₹)"
         required
         error={errors.amount}
         htmlFor="entry-amount"
@@ -151,7 +151,7 @@ export default function EntryFormModal({
           inputMode="numeric"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          placeholder="உதா: 5000"
+          placeholder="உதா: 5000 || e.g. 5000"
           className={inputClass}
         />
       </FormField>
@@ -159,8 +159,8 @@ export default function EntryFormModal({
       <FormField
         label={
           isIncome
-            ? 'பெற்றது (யாரிடம்) / Received From'
-            : 'கொடுத்தது (யாருக்கு) / Paid To'
+            ? 'பெற்றது (யாரிடம்) || Received From'
+            : 'கொடுத்தது (யாருக்கு) || Paid To'
         }
         required
         error={errors.person}

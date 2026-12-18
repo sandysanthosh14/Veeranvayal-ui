@@ -44,18 +44,18 @@ export default function FormModal({
 
           {children}
 
-          <div className="pt-3 border-t border-gray-200 flex flex-row sm:justify-end gap-3">
+          <div className="sticky bottom-0 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-white border-t border-gray-200 flex flex-row sm:justify-end gap-3">
             <button
               type="button"
               onClick={handleRequestClose}
-              className="flex-1 sm:flex-none min-h-[44px] px-3 sm:px-4 py-2 rounded-xl border border-gray-300 bg-white text-[#1F2937] font-bold flex items-center justify-center gap-2 hover:bg-gray-100 cursor-pointer"
+              className="flex-1 sm:flex-none min-h-[50px] px-4 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-[#1F2937] font-bold flex items-center justify-center gap-2 hover:bg-gray-100 cursor-pointer"
             >
               <X className="w-5 h-5" />
               <span>{cancelLabel}</span>
             </button>
             <button
               type="submit"
-              className="flex-1 sm:flex-none min-h-[44px] px-3 sm:px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 sm:flex-none min-h-[50px] px-5 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
             >
               <Save className="w-5 h-5" />
               <span>{saveLabel}</span>

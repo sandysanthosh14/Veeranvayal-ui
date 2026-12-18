@@ -71,34 +71,34 @@ export default function LandingPage() {
   return (
     <div className="landing">
       {/* 2. Hero photo with village name and tagline */}
-      <section className="relative bg-[#14532D] text-white overflow-hidden min-h-[460px] sm:min-h-[540px] flex items-end">
+      <section className="relative bg-[#14532D] text-white overflow-hidden min-h-[380px] sm:min-h-[480px] flex items-end">
         <img
           src={resolveMedia('hero')}
           alt="வீரன் வயல் பசுமை வயல்வெளி / Paddy fields"
           className="absolute inset-0 w-full h-full object-cover opacity-80"
         />
-        <div className="relative z-10 w-full bg-gradient-to-t from-[#0B3A1E] via-[#0B3A1E]/70 to-transparent">
-          <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:py-12 space-y-3">
+        <div className="relative z-10 w-full bg-gradient-to-t from-[#0B3A1E] via-[#0B3A1E]/75 to-transparent">
+          <div className="max-w-7xl mx-auto w-full px-4 py-7 sm:py-12 space-y-3">
             <span className="inline-block bg-amber-100 text-[#1F2937] text-sm font-bold px-3 py-1 rounded-full">
               DEMO – மாதிரி தகவல் • Sample Village Portal
             </span>
-            <h1 className="font-serif text-4xl sm:text-6xl font-bold text-white leading-tight drop-shadow-lg"><Bi text={data.villageInfo.name} /></h1>
+            <h1 className="font-serif text-3xl sm:text-6xl font-bold text-white leading-tight drop-shadow-lg"><Bi text={data.villageInfo.name} /></h1>
             <p className="text-lg sm:text-2xl text-[#F3DFA2] font-serif font-semibold">
               {data.villageInfo.tagline}
             </p>
             <div className="pt-2 grid grid-cols-2 sm:flex gap-2.5">
               <Link
                 to="/login/village"
-                className="min-h-[46px] px-3 sm:px-6 py-2.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-2 hover:bg-white"
+                className="min-h-[50px] px-3 sm:px-6 py-2.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-2 hover:bg-white"
               >
-                <Users className="hidden sm:block w-5 h-5" />
+                <Users className="w-5 h-5 shrink-0" />
                 <Bi text="ஊர் கணக்கு / Village View" className="text-center sm:text-left" />
               </Link>
               <Link
                 to="/login/admin"
-                className="min-h-[46px] px-3 sm:px-6 py-2.5 rounded-xl border border-[#B8892B] bg-[#14532D]/90 text-white font-bold inline-flex items-center justify-center gap-2 hover:bg-[#15803D]"
+                className="min-h-[50px] px-3 sm:px-6 py-2.5 rounded-xl border border-[#B8892B] bg-[#14532D]/90 text-white font-bold inline-flex items-center justify-center gap-2 hover:bg-[#15803D]"
               >
-                <ShieldCheck className="hidden sm:block w-5 h-5" />
+                <ShieldCheck className="w-5 h-5 shrink-0" />
                 <Bi text="தலைவர் உள்நுழைவு / Admin Login" className="text-center sm:text-left" />
               </Link>
             </div>
@@ -117,7 +117,7 @@ export default function LandingPage() {
               (ஆரம்ப இருப்பு {formatMoney(data.villageInfo.openingBalance)} உட்பட / incl. opening balance {formatMoney(data.villageInfo.openingBalance)})
             </span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
             <DashboardCard
               titleTa="மொத்த வரவு"
               titleEn="Total Income"
@@ -132,13 +132,15 @@ export default function LandingPage() {
               icon={TrendingDown}
               tone="expense"
             />
-            <DashboardCard
-              titleTa="தற்போதைய கையிருப்பு"
-              titleEn="Available Balance"
-              value={formatMoney(summary.closingBalance)}
-              icon={Wallet}
-              tone="balance"
-            />
+            <div className="col-span-2 md:col-span-1 order-first md:order-last">
+              <DashboardCard
+                titleTa="தற்போதைய கையிருப்பு"
+                titleEn="Available Balance"
+                value={formatMoney(summary.closingBalance)}
+                icon={Wallet}
+                tone="balance"
+              />
+            </div>
           </div>
         </section>
 
@@ -280,10 +282,13 @@ export default function LandingPage() {
                   <div className="font-bold text-base text-[#1F2937] truncate mt-0.5">
                     {m.name}
                   </div>
-                  <div className="text-sm text-gray-600 flex items-center gap-1">
-                    <Phone className="w-3.5 h-3.5" />
+                  <a
+                    href={`tel:${(m.phone || '').replace(/\s+/g, '')}`}
+                    className="text-sm text-[#14532D] font-semibold inline-flex items-center gap-1.5 min-h-[36px] hover:underline"
+                  >
+                    <Phone className="w-3.5 h-3.5 shrink-0" />
                     <span>{m.phone}</span>
-                  </div>
+                  </a>
                 </div>
               </div>
             ))}

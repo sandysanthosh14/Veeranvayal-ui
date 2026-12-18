@@ -130,53 +130,70 @@ export default function HomePage() {
         </p>
       </div>
 
+      {/* Three totals */}
+      <section className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+        <DashboardCard
+          titleTa="மொத்த வரவு"
+          titleEn="Total Income"
+          value={`+ ${formatMoney(summary.totalIncome)}`}
+          icon={TrendingUp}
+          tone="income"
+        />
+        <DashboardCard
+          titleTa="மொத்த செலவு"
+          titleEn="Total Expenses"
+          value={`− ${formatMoney(summary.totalExpense)}`}
+          icon={TrendingDown}
+          tone="expense"
+        />
+        <div className="col-span-2 md:col-span-1 order-first md:order-last">
+          <DashboardCard
+            titleTa="தற்போதைய கையிருப்பு"
+            titleEn="Current Balance"
+            value={formatMoney(summary.closingBalance)}
+            icon={Wallet}
+            tone="balance"
+          />
+        </div>
+      </section>
+
       {/* Admin Section at the top */}
       {isAdmin && (
         <section className="space-y-5 bg-white rounded-xl p-4 sm:p-5 shadow-sm border border-[#B8892B]">
-          <div className="p-3.5 rounded-xl bg-amber-50 border border-[#B8892B] flex items-start gap-3 text-base text-[#1F2937]">
-            <Info className="w-5 h-5 text-[#B8892B] shrink-0 mt-0.5" />
-            <div>
-              <div className="font-bold">
-                மாதிரி சேமிப்பு குறிப்பு / Demo Storage Note:
-              </div>
-              <details><summary className="cursor-pointer text-sm font-semibold text-[#14532D] underline">மேலும் படிக்க / Read more</summary><div className="text-sm mt-1">தகவல்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். மற்றவர்களுக்குத் தெரியாது; உலாவி தரவை அழித்தால் நீங்கிவிடும். || Information is saved only in this browser on this device. Others cannot see your changes, and clearing the browser erases them.</div></details>
-            </div>
-          </div>
-
           <div>
-            <h2 className="text-lg font-bold text-[#14532D] mb-3"><Bi text="விரைவுச் செயல்கள் / Quick Actions" /></h2>
-            <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+            <h2 className="text-lg font-bold text-[#14532D] mb-3"><Bi text="என்ன செய்ய வேண்டும்? / What do you want to do?" /></h2>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <button
                 type="button"
                 onClick={() => setEntryModal({ open: true, type: 'income' })}
-                className="min-h-[50px] px-3 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[92px] px-3 py-3 rounded-2xl flex-col bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <PlusCircle className="hidden sm:block w-5 h-5 shrink-0" />
-                <Bi text="வரவு சேர் / Add Income" className="text-center sm:text-left sm:whitespace-nowrap" />
+                <PlusCircle className="w-8 h-8 shrink-0" />
+                <Bi text="வரவு எழுது / Add Income" className="text-center text-base" />
               </button>
               <button
                 type="button"
                 onClick={() => setEntryModal({ open: true, type: 'expense' })}
-                className="min-h-[50px] px-3 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[92px] px-3 py-3 rounded-2xl flex-col bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <MinusCircle className="hidden sm:block w-5 h-5 shrink-0" />
-                <Bi text="செலவு சேர் / Add Expense" className="text-center sm:text-left sm:whitespace-nowrap" />
+                <MinusCircle className="w-8 h-8 shrink-0" />
+                <Bi text="செலவு எழுது / Add Expense" className="text-center text-base" />
               </button>
               <button
                 type="button"
                 onClick={() => setNoticeModal(true)}
-                className="min-h-[50px] px-3 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[92px] px-3 py-3 rounded-2xl flex-col bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <Megaphone className="hidden sm:block w-5 h-5 shrink-0" />
-                <Bi text="அறிவிப்பு சேர் / Add Notice" className="text-center sm:text-left sm:whitespace-nowrap" />
+                <Megaphone className="w-8 h-8 shrink-0" />
+                <Bi text="அறிவிப்பு சேர் / Add Notice" className="text-center text-base" />
               </button>
               <button
                 type="button"
                 onClick={() => setMeetingModal(true)}
-                className="min-h-[50px] px-3 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[92px] px-3 py-3 rounded-2xl flex-col bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <CalendarDays className="hidden sm:block w-5 h-5 shrink-0" />
-                <Bi text="கூட்டம் சேர் / Add Meeting" className="text-center sm:text-left sm:whitespace-nowrap" />
+                <CalendarDays className="w-8 h-8 shrink-0" />
+                <Bi text="கூட்டம் சேர் / Add Meeting" className="text-center text-base" />
               </button>
             </div>
           </div>
@@ -230,7 +247,7 @@ export default function HomePage() {
                             title: `${getCategoryLabel(e.category)} – ${formatMoney(e.amount)}`,
                           })
                         }
-                        className="min-h-[40px] px-3 py-1 rounded-lg border border-[#14532D] text-[#14532D] font-bold text-sm inline-flex items-center gap-1 cursor-pointer"
+                        className="min-h-[44px] px-3 py-1.5 rounded-xl border border-[#14532D] bg-[#DCEFE0]/40 text-[#14532D] font-bold text-sm inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <ImageIcon className="w-4 h-4" />
                         <span>பில் / Bill</span>
@@ -249,7 +266,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="pt-2 border-t border-gray-200 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+          <details className="pt-2 border-t border-gray-200"><summary className="cursor-pointer min-h-[44px] flex items-center font-bold text-[#14532D]">மேலும் விருப்பங்கள் / More options</summary>
+          <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap gap-3">
             <button
               type="button"
               onClick={() => setInfoModal(true)}
@@ -267,33 +285,9 @@ export default function HomePage() {
               <Bi text="மாதிரி தகவல்களை மீட்டமை / Reset Demo Data" className="text-center sm:text-left sm:whitespace-nowrap" />
             </button>
           </div>
+          </details>
         </section>
       )}
-
-      {/* Three totals */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <DashboardCard
-          titleTa="மொத்த வரவு"
-          titleEn="Total Income"
-          value={`+ ${formatMoney(summary.totalIncome)}`}
-          icon={TrendingUp}
-          tone="income"
-        />
-        <DashboardCard
-          titleTa="மொத்த செலவு"
-          titleEn="Total Expenses"
-          value={`− ${formatMoney(summary.totalExpense)}`}
-          icon={TrendingDown}
-          tone="expense"
-        />
-        <DashboardCard
-          titleTa="தற்போதைய கையிருப்பு"
-          titleEn="Current Balance"
-          value={formatMoney(summary.closingBalance)}
-          icon={Wallet}
-          tone="balance"
-        />
-      </section>
 
       {/* Upcoming events & Latest notices */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -481,7 +475,7 @@ export default function HomePage() {
         onClose={() => setInfoModal(false)}
       >
         <FormField
-          label="ஆரம்ப இருப்பு (₹) / Opening Balance (₹)"
+          label="ஆரம்ப இருப்பு (₹) || Opening Balance (₹)"
           required
           error={infoErrors.openingBalance}
           htmlFor="vi-open"

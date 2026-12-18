@@ -42,7 +42,7 @@ export default function ImageUpload({ value, onChange, label = 'படம் ச
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={busy}
-          className="w-full min-h-[44px] px-5 py-3 rounded-xl border border-dashed border-[#14532D] bg-[#DCEFE0]/50 hover:bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-3 cursor-pointer"
+          className="w-full min-h-[56px] px-5 py-3 rounded-xl border-2 border-dashed border-[#14532D] bg-[#DCEFE0]/50 hover:bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-3 cursor-pointer"
         >
           <Camera className="w-5 h-5 shrink-0" />
           <span>{busy ? 'படம் தயாராகிறது... / Preparing photo...' : label}</span>
@@ -59,7 +59,7 @@ export default function ImageUpload({ value, onChange, label = 'படம் ச
               type="button"
               onClick={() => inputRef.current?.click()}
               disabled={busy}
-              className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 min-h-[50px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
             >
               <RefreshCw className="w-5 h-5" />
               <span>மாற்று / Change</span>
@@ -70,7 +70,7 @@ export default function ImageUpload({ value, onChange, label = 'படம் ச
                 setError('');
                 onChange('');
               }}
-              className="flex-1 min-h-[44px] px-4 py-2 rounded-xl border border-[#B91C1C] bg-white text-[#B91C1C] hover:bg-red-50 font-bold flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 min-h-[50px] px-4 py-2 rounded-xl border-2 border-[#B91C1C] bg-white text-[#B91C1C] hover:bg-red-50 font-bold flex items-center justify-center gap-2 cursor-pointer"
             >
               <Trash2 className="w-5 h-5" />
               <span>நீக்கு / Remove</span>

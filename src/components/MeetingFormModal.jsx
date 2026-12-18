@@ -99,7 +99,7 @@ export default function MeetingFormModal({
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="உதா: கிராம சபை கூட்டம் / Gram Sabha Meeting"
+          placeholder="உதா: கிராம சபை கூட்டம் || e.g. Gram Sabha Meeting"
           className={inputClass}
         />
       </FormField>
@@ -143,7 +143,7 @@ export default function MeetingFormModal({
           id="meet-dec"
           value={decisions}
           onChange={(e) => setDecisions(e.target.value)}
-          placeholder="முடிவு 1&#10;முடிவு 2"
+          placeholder="முடிவு 1&#10;முடிவு 2 || Decision 1&#10;Decision 2"
           className={textareaClass}
         />
       </FormField>

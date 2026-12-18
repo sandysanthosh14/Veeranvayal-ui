@@ -52,7 +52,7 @@ export default function NoticesPage() {
           <button
             type="button"
             onClick={() => setModal({ open: true, mode: 'add', item: null })}
-            className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto min-h-[50px] px-4 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
             <Plus className="w-5 h-5" />
             <span>புதிதாக சேர் / Add Notice</span>
@@ -61,11 +61,11 @@ export default function NoticesPage() {
       </div>
 
       {/* Type filter */}
-      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+      <div className="flex overflow-x-auto sm:flex-wrap gap-2 pb-1 no-scrollbar">
         <button
           type="button"
           onClick={() => setTypeFilter('all')}
-          className={`w-full sm:w-auto min-h-[44px] px-2 sm:px-4 py-2 rounded-xl font-bold border cursor-pointer ${
+          className={`shrink-0 min-h-[46px] px-4 py-2 rounded-full sm:rounded-xl font-bold border-2 cursor-pointer ${
             typeFilter === 'all'
               ? 'bg-[#14532D] border-[#14532D] text-white'
               : 'bg-white border-gray-300 text-[#1F2937] hover:bg-[#DCEFE0]/50'
@@ -78,7 +78,7 @@ export default function NoticesPage() {
             key={t.value}
             type="button"
             onClick={() => setTypeFilter(t.value)}
-            className={`w-full sm:w-auto min-h-[44px] px-2 sm:px-4 py-2 rounded-xl font-bold border cursor-pointer ${
+            className={`shrink-0 min-h-[46px] px-4 py-2 rounded-full sm:rounded-xl font-bold border-2 cursor-pointer ${
               typeFilter === t.value
                 ? 'bg-[#14532D] border-[#14532D] text-white'
                 : 'bg-white border-gray-300 text-[#1F2937] hover:bg-[#DCEFE0]/50'

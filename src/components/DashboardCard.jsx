@@ -34,20 +34,20 @@ export default function DashboardCard({
   const s = styles[tone] || styles.neutral;
 
   return (
-    <div className={`print-card rounded-xl p-4 sm:p-4 shadow-sm ${s.card}`}>
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <div className="text-sm font-semibold text-gray-600 leading-snug">
+    <div className={`print-card rounded-xl p-3.5 sm:p-4 shadow-sm ${s.card}`}>
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <div className="text-sm font-bold text-gray-700 leading-snug">
             {lang === 'ta' ? titleTa : titleEn}
           </div>
         </div>
         {Icon && (
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${s.iconWrap}`}>
+          <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${s.iconWrap}`}>
             <Icon className="w-5 h-5" />
           </div>
         )}
       </div>
-      <div className={`mt-2 sm:mt-3 text-[22px] sm:text-[26px] leading-tight font-bold break-words ${s.value}`}>
+      <div className={`mt-2 text-2xl sm:text-[28px] leading-tight font-bold break-words ${s.value}`}>
         {value}
       </div>
     </div>

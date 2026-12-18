@@ -116,17 +116,17 @@ export default function ReportsPage() {
           <button
             type="button"
             onClick={handlePrint}
-            className="min-h-[44px] px-3 sm:px-4 py-2 rounded-xl border border-[#14532D] bg-white hover:bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-2 cursor-pointer"
+            className="min-h-[50px] px-3 sm:px-4 py-2 rounded-xl border-2 border-[#14532D] bg-white hover:bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Printer className="hidden sm:block w-5 h-5" />
+            <Printer className="w-5 h-5 shrink-0" />
             <Bi text="அச்சிடு / Print" className="text-center sm:text-left sm:whitespace-nowrap" />
           </button>
           <button
             type="button"
             onClick={handleDownloadPdf}
-            className="min-h-[44px] px-3 sm:px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+            className="min-h-[50px] px-3 sm:px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
-            <FileDown className="hidden sm:block w-5 h-5" />
+            <FileDown className="w-5 h-5 shrink-0" />
             <Bi text="PDF பதிவிறக்கு / Download PDF" className="text-center sm:text-left sm:whitespace-nowrap" />
           </button>
         </div>
@@ -162,7 +162,7 @@ export default function ReportsPage() {
       </div>
 
       {/* Selected Period Summary */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="print-card bg-white rounded-xl p-4 border border-[#B8892B]/50">
           <div className="text-sm font-bold text-gray-600">ஆரம்ப இருப்பு / Opening Balance</div>
           <div className="text-xl font-bold text-[#1F2937] mt-1">

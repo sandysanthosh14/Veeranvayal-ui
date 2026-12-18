@@ -31,7 +31,7 @@ export default function FormField({
 }
 
 export const inputClass =
-  'w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-gray-300 bg-white text-[#1F2937] text-base focus:outline-none focus:border-[#14532D]';
+  'w-full min-h-[50px] px-3.5 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-[#1F2937] text-base focus:outline-none focus:border-[#14532D]';
 
 export const textareaClass =
-  'w-full min-h-[96px] px-4 py-3 rounded-xl border border-gray-300 bg-white text-[#1F2937] text-base focus:outline-none focus:border-[#14532D]';
+  'w-full min-h-[104px] px-4 py-3 rounded-xl border-2 border-gray-300 bg-white text-[#1F2937] text-base focus:outline-none focus:border-[#14532D]';

@@ -124,10 +124,13 @@ export default function CommitteePage() {
                     {getPositionLabel(member.position)}
                   </span>
                   <h2 className="text-lg font-bold text-[#1F2937] break-words"><Bi text={member.name} /></h2>
-                  <div className="flex items-center gap-1.5 text-base font-semibold text-gray-700">
-                    <Phone className="w-4 h-4 text-[#14532D] shrink-0" />
+                  <a
+                    href={`tel:${(member.phone || '').replace(/\s+/g, '')}`}
+                    className="inline-flex items-center gap-1.5 text-base font-bold text-[#14532D] min-h-[40px] hover:underline"
+                  >
+                    <Phone className="w-4 h-4 shrink-0" />
                     <span>{member.phone}</span>
-                  </div>
+                  </a>
                 </div>
               </div>
 
@@ -136,7 +139,7 @@ export default function CommitteePage() {
                   <button
                     type="button"
                     onClick={() => setModal({ open: true, mode: 'edit', item: member })}
-                    className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
+                    className="flex-1 min-h-[48px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
                   >
                     <Pencil className="w-4 h-4" />
                     <span>திருத்து / Edit</span>
@@ -144,7 +147,7 @@ export default function CommitteePage() {
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(member)}
-                    className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 hover:bg-[#B91C1C] hover:text-white cursor-pointer"
+                    className="flex-1 min-h-[48px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 hover:bg-[#B91C1C] hover:text-white cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span>நீக்கு / Delete</span>

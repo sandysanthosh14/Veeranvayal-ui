@@ -173,41 +173,41 @@ export default function GalleryPage() {
       </div>
 
       {/* Two large tabs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={() => setTab('photos')}
-          className={`min-h-[46px] px-4 py-3 rounded-xl font-bold text-base border flex items-center justify-center gap-2 cursor-pointer ${
+          className={`min-h-[50px] px-3 sm:px-4 py-2.5 rounded-xl font-bold text-base border-2 flex items-center justify-center gap-2 cursor-pointer ${
             tab === 'photos'
               ? 'bg-[#14532D] border-[#14532D] text-white shadow-sm'
               : 'bg-white border-gray-300 text-[#1F2937] hover:bg-[#DCEFE0]/50'
           }`}
         >
-          <Images className="w-5 h-5" />
+          <Images className="w-5 h-5 shrink-0" />
           <span>படங்கள் / Photos</span>
         </button>
         <button
           type="button"
           onClick={() => setTab('map')}
-          className={`min-h-[46px] px-4 py-3 rounded-xl font-bold text-base border flex items-center justify-center gap-2 cursor-pointer ${
+          className={`min-h-[50px] px-3 sm:px-4 py-2.5 rounded-xl font-bold text-base border-2 flex items-center justify-center gap-2 cursor-pointer ${
             tab === 'map'
               ? 'bg-[#14532D] border-[#14532D] text-white shadow-sm'
               : 'bg-white border-gray-300 text-[#1F2937] hover:bg-[#DCEFE0]/50'
           }`}
         >
-          <MapPin className="w-5 h-5" />
+          <MapPin className="w-5 h-5 shrink-0" />
           <span>வரைபடம் / Map</span>
         </button>
       </div>
 
       {tab === 'photos' ? (
-        <div className="space-y-6">
+        <div className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
+            <div className="flex overflow-x-auto sm:flex-wrap gap-2 pb-1 no-scrollbar w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setCatFilter('all')}
-                className={`w-full sm:w-auto min-h-[44px] px-2 sm:px-4 py-2 rounded-xl font-bold border cursor-pointer ${
+                className={`shrink-0 min-h-[46px] px-4 py-2 rounded-full sm:rounded-xl font-bold border-2 cursor-pointer ${
                   catFilter === 'all'
                     ? 'bg-[#14532D] border-[#14532D] text-white'
                     : 'bg-white border-gray-300 text-[#1F2937]'
@@ -220,7 +220,7 @@ export default function GalleryPage() {
                   key={c.value}
                   type="button"
                   onClick={() => setCatFilter(c.value)}
-                  className={`w-full sm:w-auto min-h-[44px] px-2 sm:px-4 py-2 rounded-xl font-bold border cursor-pointer ${
+                  className={`shrink-0 min-h-[46px] px-4 py-2 rounded-full sm:rounded-xl font-bold border-2 cursor-pointer ${
                     catFilter === c.value
                       ? 'bg-[#14532D] border-[#14532D] text-white'
                       : 'bg-white border-gray-300 text-[#1F2937]'
@@ -430,7 +430,7 @@ export default function GalleryPage() {
             type="text"
             value={pEvent}
             onChange={(e) => setPEvent(e.target.value)}
-            placeholder="உதா: பொங்கல் விழா / Pongal"
+            placeholder="உதா: பொங்கல் விழா || e.g. Pongal Festival"
             className={inputClass}
           />
         </FormField>
@@ -451,7 +451,7 @@ export default function GalleryPage() {
             type="text"
             value={plName}
             onChange={(e) => setPlName(e.target.value)}
-            placeholder="உதா: ஊராட்சி பள்ளி / Village School"
+            placeholder="உதா: ஊராட்சி பள்ளி || e.g. Village School"
             className={inputClass}
           />
         </FormField>

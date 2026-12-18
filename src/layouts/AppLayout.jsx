@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Outlet, Navigate } from 'react-router-dom';
-import { Menu, LogOut } from 'lucide-react';
+import { Outlet, Navigate, Link } from 'react-router-dom';
+import { LogOut } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
+import MobileBottomNav from '../components/MobileBottomNav';
 import LangToggle from '../components/LangToggle';
+import Bi from '../components/Bi';
 import logoUrl from '../assets/logo.svg';
 import { useAuth } from '../context/AuthContext';
 
@@ -19,23 +21,19 @@ export default function AppLayout() {
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top bar (mobile menu + always visible demo badge & logout) */}
+        {/* Top bar (mobile brand + lang toggle + clear logout) */}
         <header className="no-print sticky top-0 z-30 bg-[#14532D] lg:bg-white text-white lg:text-[#1F2937] border-b-2 border-[#B8892B] px-3 sm:px-4 py-2 flex items-center justify-between gap-2 shadow-sm">
-          <div className="flex items-center gap-2 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              className="lg:hidden min-h-[44px] px-3.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center gap-2 shrink-0 cursor-pointer"
-            >
-              <Menu className="w-5 h-5 shrink-0" />
-              <span>பட்டியல் / Menu</span>
-            </button>
-
-            <img
-              src={logoUrl}
-              alt="வீரன் வயல்"
-              className="hidden w-10 h-10 rounded-full bg-[#FBF7EC] p-0.5 shrink-0"
-            />
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Link to="/app/home" className="lg:hidden flex items-center gap-2 min-w-0">
+              <img
+                src={logoUrl}
+                alt="வீரன் வயல்"
+                className="w-9 h-9 rounded-full bg-[#FBF7EC] p-0.5 shrink-0"
+              />
+              <span className="font-bold text-base text-white truncate">
+                <Bi text="வீரன் வயல் / Veeran Vayal" />
+              </span>
+            </Link>
 
             <div className="hidden lg:flex items-center gap-3">
               <span className="bg-amber-100 text-[#1F2937] border border-[#B8892B] text-sm font-bold px-3 py-1 rounded-full">
@@ -50,16 +48,16 @@ export default function AppLayout() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-          <div className="hidden lg:block"><LangToggle /></div>
-          <div className="lg:hidden"><LangToggle dark /></div>
-          <button
-            type="button"
-            onClick={logout}
-            className="min-h-[44px] px-3.5 sm:px-4 rounded-xl border border-[#B91C1C] bg-white text-[#B91C1C] hover:bg-red-50 font-bold flex items-center justify-center gap-2 shrink-0 cursor-pointer"
-          >
-            <LogOut className="w-5 h-5 shrink-0" />
-            <span className="hidden sm:inline">வெளியேறு / Logout</span>
-          </button>
+            <div className="hidden lg:block"><LangToggle /></div>
+            <div className="lg:hidden"><LangToggle dark /></div>
+            <button
+              type="button"
+              onClick={logout}
+              className="min-h-[44px] sm:min-h-[48px] px-3 sm:px-4 rounded-xl border border-[#B91C1C] bg-white text-[#B91C1C] hover:bg-red-50 font-bold flex items-center justify-center gap-1.5 shrink-0 cursor-pointer text-sm sm:text-base"
+            >
+              <LogOut className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+              <span>வெளியேறு / Logout</span>
+            </button>
           </div>
         </header>
 
@@ -67,10 +65,12 @@ export default function AppLayout() {
           {isAdmin ? 'DEMO – மாதிரி தகவல் • தலைவர் || Demo data • Admin' : 'DEMO – மாதிரி தகவல் • பார்வை மட்டும் || Demo data • View only'}
         </div>
 
-        <main className="flex-1 min-w-0 p-4 sm:p-5 lg:p-8 max-w-6xl w-full mx-auto">
+        <main className="flex-1 min-w-0 p-3.5 sm:p-5 lg:p-8 pb-24 lg:pb-8 max-w-6xl w-full mx-auto">
           <Outlet />
         </main>
       </div>
+
+      <MobileBottomNav onOpenMenu={() => setMenuOpen(true)} />
     </div>
   );
 }

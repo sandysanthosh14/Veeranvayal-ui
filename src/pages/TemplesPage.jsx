@@ -192,7 +192,7 @@ export default function TemplesPage() {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="உதா: ஸ்ரீ மாரியம்மன் கோவில்"
+            placeholder="உதா: ஸ்ரீ மாரியம்மன் கோவில் || e.g. Sri Mariamman Temple"
             className={inputClass}
           />
         </FormField>
@@ -203,7 +203,7 @@ export default function TemplesPage() {
             type="text"
             value={poojaTimings}
             onChange={(e) => setPoojaTimings(e.target.value)}
-            placeholder="காலை 6:30 – 9:30, மாலை 5:30 – 8:00"
+            placeholder="காலை 6:30 – 9:30, மாலை 5:30 – 8:00 || Morning 6:30 – 9:30, Evening 5:30 – 8:00"
             className={inputClass}
           />
         </FormField>
@@ -213,7 +213,7 @@ export default function TemplesPage() {
             id="t-desc"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="கோவில் பற்றிய குறிப்பு..."
+            placeholder="கோவில் பற்றிய குறிப்பு... || About the temple..."
             className={textareaClass}
           />
         </FormField>

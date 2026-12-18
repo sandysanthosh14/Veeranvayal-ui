@@ -29,7 +29,7 @@ export default function ConfirmDialog({
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 sm:flex-none min-h-[44px] px-3 sm:px-4 py-2 rounded-xl border border-gray-300 bg-white text-[#1F2937] font-bold flex items-center justify-center gap-2 hover:bg-gray-100 cursor-pointer"
+            className="flex-1 sm:flex-none min-h-[50px] px-4 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-[#1F2937] font-bold flex items-center justify-center gap-2 hover:bg-gray-100 cursor-pointer"
           >
             <X className="w-5 h-5" />
             <span>{cancelLabel}</span>
@@ -37,7 +37,7 @@ export default function ConfirmDialog({
           <button
             type="button"
             onClick={onConfirm}
-            className={`flex-1 sm:flex-none min-h-[44px] px-3 sm:px-4 py-2 rounded-xl text-white font-bold flex items-center justify-center gap-2 cursor-pointer ${
+            className={`flex-1 sm:flex-none min-h-[50px] px-4 py-2.5 rounded-xl text-white font-bold flex items-center justify-center gap-2 cursor-pointer ${
               danger
                 ? 'bg-[#B91C1C] hover:bg-red-800'
                 : 'bg-[#14532D] hover:bg-[#15803D]'
