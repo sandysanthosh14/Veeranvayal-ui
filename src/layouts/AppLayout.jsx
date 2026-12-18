@@ -34,7 +34,7 @@ export default function AppLayout() {
             <img
               src={logoUrl}
               alt="வீரன் வயல்"
-              className="lg:hidden hidden min-[380px]:block w-10 h-10 rounded-full bg-[#FBF7EC] p-0.5 shrink-0"
+              className="hidden w-10 h-10 rounded-full bg-[#FBF7EC] p-0.5 shrink-0"
             />
 
             <div className="hidden lg:flex items-center gap-3">
@@ -50,8 +50,8 @@ export default function AppLayout() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-          <LangToggle className="hidden lg:inline-flex" />
-          <LangToggle dark className="lg:hidden" />
+          <div className="hidden lg:block"><LangToggle /></div>
+          <div className="lg:hidden"><LangToggle dark /></div>
           <button
             type="button"
             onClick={logout}
