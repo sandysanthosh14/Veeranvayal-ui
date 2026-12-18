@@ -39,6 +39,7 @@ export default function Modal({ open, onClose, title, subtitle, maxWidth = 'max-
             <button
               type="button"
               onClick={onClose}
+              data-tour="modal-close"
               className="min-h-[48px] px-3.5 sm:px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
             >
               <X className="w-5 h-5" />

@@ -179,7 +179,7 @@ export default function LeasePage() {
             className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
             <Plus className="w-5 h-5" />
-            <span>புதிதாக சேர் / Add Lease</span>
+            <span>குத்தகை சேர் / Add Lease</span>
           </button>
         )}
       </div>

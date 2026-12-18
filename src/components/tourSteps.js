@@ -85,7 +85,10 @@ export const TOUR_STEPS = [
   },
   {
     route: '/app/home',
-    find: [{ sel: '[data-tour="textsize"]' }, { sel: '[data-tour="menu"]' }],
+    group: 'drawer',
+    open: [{ sel: '[data-tour="menu"]' }],
+    close: [{ sel: '[data-tour="drawer-close"]' }],
+    find: [{ sel: '[data-tour="textsize"]' }],
     ta: {
       title: 'எழுத்து அளவு',
       text: 'எழுத்து சின்னதாகத் தெரிந்தால், பட்டியலில் உள்ள "எழுத்து அளவு" பகுதியில் "அ பிளஸ் பிளஸ்" அழுத்தவும். முழு இணையதளமும் பெரிய எழுத்தில் தெரியும்.',
@@ -127,11 +130,123 @@ export const TOUR_STEPS = [
     find: [{ sel: B, text: ['வரவு எழுது', 'Add Income'] }],
     ta: {
       title: 'வரவு எழுது – பணம் வந்தால்',
-      text: 'ஊருக்கு பணம் வந்தால் இந்த பச்சை பொத்தானை அழுத்தவும். ஒரு படிவம் திறக்கும். முதலில் பணம் எதற்காக வந்தது என்று படத்துடன் உள்ள பெட்டியைத் தொடவும். பிறகு தொகையை எழுதவும், யாரிடம் பெற்றது என்று பெயர் எழுதவும். தேதி தானாக இன்றைய தேதியாக வரும். ரசீது படம் இருந்தால் சேர்க்கலாம். கடைசியில் "சேமி" அழுத்தவும்.',
+      text: 'ஊருக்கு பணம் வந்தால் இந்த பச்சை பொத்தானை அழுத்தவும். இப்போது நானே இதை அழுத்தி, திறக்கும் படிவத்தை ஒவ்வொன்றாகக் காட்டுகிறேன்.',
     },
     en: {
       title: 'Add Income – when money comes in',
-      text: 'When money comes in to the village, press this green button. A form opens. First tap the picture box that says what the money is for. Then type the amount and the name of the person it came from. The date is filled with today automatically. You can add a receipt photo if you have one. Finally press Save.',
+      text: 'When money comes in to the village, press this green button. I will now press it for you and show the form that opens, one part at a time.',
+    },
+  },
+  {
+    route: '/app/home',
+    admin: true,
+    group: 'income-form',
+    open: [{ sel: B, text: ['வரவு எழுது', 'Add Income'] }],
+    close: [{ sel: '[data-tour="modal-close"]' }],
+    find: [{ sel: '[role="radiogroup"]', closest: '.space-y-1\\.5' }],
+    ta: {
+      title: 'படி 1 – பணம் எதற்காக?',
+      text: 'இதுதான் வரவு படிவம். முதலில் பணம் எதற்காக வந்தது என்று தேர்வு செய்யவும். குடும்ப வரி, நன்கொடை, குத்தகை வருமானம், கோவில் வரவு என்று படத்துடன் பெட்டிகள் உள்ளன. சரியான பெட்டியைத் தொட்டால் அதில் சரி குறி வரும்.',
+    },
+    en: {
+      title: 'Step 1 – What is it for?',
+      text: 'This is the income form. First choose what the money is for. There are picture boxes for family tax, donations, lease income and temple income. Tap the right box and a tick mark appears on it.',
+    },
+  },
+  {
+    route: '/app/home',
+    admin: true,
+    group: 'income-form',
+    open: [{ sel: B, text: ['வரவு எழுது', 'Add Income'] }],
+    close: [{ sel: '[data-tour="modal-close"]' }],
+    find: [{ sel: '#entry-amount', closest: '.space-y-1\\.5' }],
+    ta: {
+      title: 'படி 2 – தொகை',
+      text: 'இங்கே வந்த பணத்தின் தொகையை எண்ணில் எழுதவும். உதாரணமாக ஐந்தாயிரம் என்றால் 5000 என்று எழுதவும். கீழே ரூபாய் குறியுடன் சரியாகக் காட்டும்.',
+    },
+    en: {
+      title: 'Step 2 – Amount',
+      text: 'Type the amount received here in numbers. For example, for five thousand type 5000. It is shown below with the rupee sign so you can check it.',
+    },
+  },
+  {
+    route: '/app/home',
+    admin: true,
+    group: 'income-form',
+    open: [{ sel: B, text: ['வரவு எழுது', 'Add Income'] }],
+    close: [{ sel: '[data-tour="modal-close"]' }],
+    find: [{ sel: '#entry-person', closest: '.space-y-1\\.5' }],
+    ta: {
+      title: 'படி 3 – யாரிடம் பெற்றது?',
+      text: 'பணம் யாரிடமிருந்து வந்தது என்று பெயர் எழுதவும். உதாரணமாக குடும்பத் தலைவர் பெயர் அல்லது குத்தகைதாரர் பெயர்.',
+    },
+    en: {
+      title: 'Step 3 – Received from',
+      text: 'Write the name of the person the money came from, for example the family head or the lessee.',
+    },
+  },
+  {
+    route: '/app/home',
+    admin: true,
+    group: 'income-form',
+    open: [{ sel: B, text: ['வரவு எழுது', 'Add Income'] }],
+    close: [{ sel: '[data-tour="modal-close"]' }],
+    find: [{ sel: '#entry-date', closest: '.space-y-1\\.5' }],
+    ta: {
+      title: 'படி 4 – தேதி',
+      text: 'தேதி தானாக இன்றைய தேதியாக வரும். பழைய நாளில் வந்த பணம் என்றால் மட்டும் இதை அழுத்தி தேதியை மாற்றவும்.',
+    },
+    en: {
+      title: 'Step 4 – Date',
+      text: 'The date is filled with today automatically. Only if the money came on an earlier day, press it and change the date.',
+    },
+  },
+  {
+    route: '/app/home',
+    admin: true,
+    group: 'income-form',
+    open: [{ sel: B, text: ['வரவு எழுது', 'Add Income'] }],
+    close: [{ sel: '[data-tour="modal-close"]' }],
+    find: [{ sel: '#entry-desc', closest: '.space-y-1\\.5' }],
+    ta: {
+      title: 'படி 5 – விவரம் (விருப்பம்)',
+      text: 'ஏதாவது குறிப்பு இருந்தால் இங்கே எழுதலாம். இது கட்டாயம் இல்லை, காலியாகவும் விடலாம்.',
+    },
+    en: {
+      title: 'Step 5 – Note (optional)',
+      text: 'You can write a short note here if needed. It is not required and can be left empty.',
+    },
+  },
+  {
+    route: '/app/home',
+    admin: true,
+    group: 'income-form',
+    open: [{ sel: B, text: ['வரவு எழுது', 'Add Income'] }],
+    close: [{ sel: '[data-tour="modal-close"]' }],
+    find: [{ sel: '[role="dialog"] button', text: ['படம் சேர்', 'Add Photo'] }],
+    ta: {
+      title: 'படி 6 – ரசீது படம் (விருப்பம்)',
+      text: 'ரசீது இருந்தால் "படம் சேர்" அழுத்தவும். கைபேசியில் கேமரா திறக்கும், படம் எடுக்கலாம். அல்லது முன்பே எடுத்த படத்தைத் தேர்வு செய்யலாம்.',
+    },
+    en: {
+      title: 'Step 6 – Receipt photo (optional)',
+      text: 'If you have a receipt, press Add Photo. On a phone the camera opens so you can take a picture, or you can choose a photo you already took.',
+    },
+  },
+  {
+    route: '/app/home',
+    admin: true,
+    group: 'income-form',
+    open: [{ sel: B, text: ['வரவு எழுது', 'Add Income'] }],
+    close: [{ sel: '[data-tour="modal-close"]' }],
+    find: [{ sel: '[role="dialog"] button[type="submit"]' }],
+    ta: {
+      title: 'படி 7 – சேமி',
+      text: 'எல்லாம் எழுதிய பிறகு இந்த "சேமி" பொத்தானை அழுத்தவும். "சரியாக உள்ளதா?" என்று சுருக்கமாகக் காட்டும். சரி என்றால் "ஆம், சேமி" அழுத்தவும். உடனே கையிருப்பு தானாக மாறும். வேண்டாம் என்றால் "வேண்டாம்" அழுத்தி படிவத்தை மூடலாம்.',
+    },
+    en: {
+      title: 'Step 7 – Save',
+      text: 'After filling everything, press this Save button. It shows a short summary and asks "Is this correct?". If it is right, press "Yes, Save" and the balance updates immediately. Press Cancel to close the form without saving.',
     },
   },
   {
@@ -140,11 +255,11 @@ export const TOUR_STEPS = [
     find: [{ sel: B, text: ['செலவு எழுது', 'Add Expense'] }],
     ta: {
       title: 'செலவு எழுது – பணம் செலவானால்',
-      text: 'பணம் செலவானால் இந்த சிவப்பு பொத்தானை அழுத்தவும். குடிநீர், தெரு விளக்கு, சாலை என்று செலவு வகையைத் தொடவும். தொகை, யாருக்குக் கொடுத்தது என்று எழுதவும். பில் படம் எடுத்துச் சேர்க்கலாம். "சேமி" அழுத்தியதும் "சரியாக உள்ளதா?" என்று கேட்கும். எல்லாம் சரி என்றால் "ஆம், சேமி" அழுத்தவும். தவறு இருந்தால் "திருத்து" அழுத்தி மாற்றலாம்.',
+      text: 'பணம் செலவானால் இந்த சிவப்பு பொத்தானை அழுத்தவும். இப்போது பார்த்த அதே படிவம் தான் திறக்கும். குடிநீர், தெரு விளக்கு, சாலை என்று செலவு வகையைத் தொட்டு, தொகையும் யாருக்குக் கொடுத்தது என்றும் எழுதவும். பில் படத்தையும் சேர்க்கலாம். தவறு இருந்தால் "திருத்து" அழுத்தி மாற்றலாம்.',
     },
     en: {
       title: 'Add Expense – when money is spent',
-      text: 'When money is spent, press this red button. Tap the type of expense, such as drinking water, street lights or road. Type the amount and who it was paid to. You can take a photo of the bill and add it. After you press Save, it asks "Is this correct?". If everything is right press "Yes, Save". If something is wrong, press Change and correct it.',
+      text: 'When money is spent, press this red button. The same form you just saw opens. Tap the type of expense, such as drinking water, street lights or road, then type the amount and who it was paid to. You can add the bill photo too. If something is wrong, press Change and correct it.',
     },
   },
   {
@@ -189,7 +304,10 @@ export const TOUR_STEPS = [
   {
     route: '/app/home',
     admin: true,
-    find: [{ sel: 'summary', text: ['மேலும் விருப்பங்கள்', 'More options'] }],
+    group: 'more',
+    open: [{ sel: 'summary', text: ['மேலும் விருப்பங்கள்', 'More options'] }],
+    close: [{ sel: 'details[open] > summary' }],
+    find: [{ sel: 'details[open]' }],
     ta: {
       title: 'மேலும் விருப்பங்கள்',
       text: 'இதைத் திறந்தால் இரண்டு பொத்தான்கள் வரும். ஒன்று, ஊர் அறிமுகம், வரலாறு, ஆரம்ப இருப்பு ஆகியவற்றைத் திருத்த. இரண்டு, மாதிரி தகவல்களை மீண்டும் பழைய நிலைக்குக் கொண்டு வர. இவை அடிக்கடி தேவைப்படாது.',
@@ -354,7 +472,7 @@ export const TOUR_STEPS = [
   },
   {
     route: '/app/temples',
-    find: [{ sel: 'main a', text: ['கோவில் & திருவிழா பார்', 'View Temple'] }],
+    find: [{ sel: 'main a', text: ['பார் & கணக்குகள்', 'View Temple'] }],
     ta: {
       title: 'கோவிலைத் திற',
       text: 'ஒரு கோவிலின் கணக்கையும் திருவிழாக்களையும் பார்க்க இதை அழுத்தவும்.',
@@ -366,10 +484,10 @@ export const TOUR_STEPS = [
   },
   {
     route: '/app/temples/temple-1',
-    find: [{ sel: H, text: ['கோவில் கணக்கு', 'Temple Accounts'], closest: 'section' }],
+    find: [{ sel: H, text: ['கோவில் வரவு செலவு', 'Temple Accounts'] }],
     ta: {
       title: 'கோவில் கணக்கு',
-      text: 'இங்கே கோவிலின் உண்டியல் வரவு, பூஜை செலவு போன்றவற்றை "வரவு சேர்", "செலவு சேர்" அழுத்தி எழுதலாம். கோவில் கையிருப்பும் தானாகக் கணக்கிடப்படும்.',
+      text: 'இங்கே கோவிலின் உண்டியல் வரவு, பூஜை செலவு போன்றவற்றை "பிளஸ் வரவு", "பிளஸ் செலவு" பொத்தான்களை அழுத்தி எழுதலாம். கோவில் கையிருப்பும் தானாகக் கணக்கிடப்படும்.',
     },
     en: {
       title: 'Temple accounts',
@@ -538,10 +656,13 @@ export const TOUR_STEPS = [
   // ---------- End ----------
   {
     route: '/app/home',
-    find: [{ sel: '[data-tour="logout"]' }, { sel: '[data-tour="menu"]' }],
+    group: 'drawer',
+    open: [{ sel: '[data-tour="menu"]' }],
+    close: [{ sel: '[data-tour="drawer-close"]' }],
+    find: [{ sel: '[data-tour="logout"]' }],
     ta: {
       title: 'வெளியேறு – டெமோ முடிந்தது',
-      text: 'வேலை முடிந்ததும் "வெளியேறு" அழுத்தவும். கைபேசியில் இது "பட்டியல்" உள்ளே கீழே இருக்கும். டெமோ முடிந்தது. நன்றி! சந்தேகம் வந்தால் "உதவி" அல்லது "டெமோ" பொத்தானை அழுத்தவும்.',
+      text: 'வேலை முடிந்ததும் "வெளியேறு" அழுத்தவும். கைபேசியில் இது "பட்டியல்" உள்ளே கீழே இருக்கும், அதை இப்போது திறந்து காட்டுகிறேன். டெமோ முடிந்தது. நன்றி! சந்தேகம் வந்தால் "உதவி" அல்லது "டெமோ" பொத்தானை அழுத்தவும்.',
     },
     en: {
       title: 'Logout – Demo finished',

@@ -16,6 +16,7 @@ export default function MobileBottomNav({ onOpenMenu }) {
 
   return (
     <nav
+      data-tour="nav"
       aria-label="Mobile quick navigation"
       className="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t-2 border-[#B8892B] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] pb-[env(safe-area-inset-bottom)]"
     >
@@ -45,6 +46,7 @@ export default function MobileBottomNav({ onOpenMenu }) {
         <button
           type="button"
           onClick={onOpenMenu}
+          data-tour="menu"
           className={`min-h-[58px] px-1 py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 font-bold cursor-pointer ${
             isMoreRoute
               ? 'bg-[#DCEFE0] text-[#14532D]'

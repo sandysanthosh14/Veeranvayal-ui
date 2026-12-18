@@ -54,6 +54,7 @@ export default function Sidebar({ open, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="மூடு / Close"
+            data-tour="drawer-close"
             className="lg:hidden w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -68,10 +69,9 @@ export default function Sidebar({ open, onClose }) {
         <span className="text-sm text-[#DCEFE0] font-semibold">
           {isAdmin ? 'தலைவர் – முழு அனுமதி / Admin – Full access' : 'ஊர் மக்கள் – பார்வை மட்டும் / Villager – View only'}
         </span>
-        <TextSizeToggle className="w-full justify-between pt-1" />
       </div>
 
-      <nav className="flex-1 overflow-y-auto p-2.5 space-y-1" aria-label="Module Navigation">
+      <nav data-tour="nav" className="flex-1 overflow-y-auto p-2.5 space-y-1" aria-label="Module Navigation">
         {MODULE_LINKS.map((item) => {
           const Icon = item.icon;
           return (
@@ -97,7 +97,7 @@ export default function Sidebar({ open, onClose }) {
       </nav>
 
       <div className="p-3 border-t border-white/15 space-y-2">
-        <TextSizeToggle className="justify-between px-1 pb-1" />
+        <div data-tour="textsize"><TextSizeToggle className="justify-between px-1 pb-1" /></div>
         <div className="grid grid-cols-1 gap-1.5">
         <Link
           to="/"
@@ -113,6 +113,7 @@ export default function Sidebar({ open, onClose }) {
             if (onClose) onClose();
             logout();
           }}
+          data-tour="logout"
           className="min-h-[46px] px-3 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
           <LogOut className="w-4 h-4 shrink-0" />

@@ -2,6 +2,7 @@ import { useMemo, useState, useEffect } from 'react';
 import { t } from '../i18n';
 import { Link } from 'react-router-dom';
 import {
+  PlayCircle,
   PlusCircle,
   MinusCircle,
   Megaphone,
@@ -37,6 +38,7 @@ import FormField, { inputClass, textareaClass } from '../components/FormField';
 import ConfirmDialog from '../components/ConfirmDialog';
 import ImageViewer from '../components/ImageViewer';
 import Bi from '../components/Bi';
+import { startTour } from '../components/DemoTour';
 
 export default function HomePage() {
   const { isAdmin } = useAuth();
@@ -162,6 +164,21 @@ export default function HomePage() {
           />
         </div>
       </section>
+
+      {/* Demo tour banner */}
+      <button
+        type="button"
+        onClick={startTour}
+        className="no-print w-full text-left p-4 rounded-xl bg-gradient-to-r from-[#14532D] to-[#15803D] text-white shadow-sm flex items-center gap-4 cursor-pointer hover:brightness-110"
+      >
+        <span className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+          <PlayCircle className="w-8 h-8" />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-lg font-bold leading-snug">டெமோ பார்க்க இங்கே அழுத்தவும் / Watch the demo</span>
+          <span className="block text-sm text-[#DCEFE0] leading-snug">ஒவ்வொரு பொத்தானையும் குரலில் விளக்கும் / Every button explained with voice</span>
+        </span>
+      </button>
 
       {/* Admin Section at the top */}
       {isAdmin && (

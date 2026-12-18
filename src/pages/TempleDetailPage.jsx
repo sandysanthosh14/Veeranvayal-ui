@@ -458,7 +458,7 @@ export default function TempleDetailPage() {
                           className="min-h-[44px] px-4 py-2 rounded-xl bg-[#15803D] text-white font-bold flex items-center gap-1.5 cursor-pointer"
                         >
                           <PlusCircle className="w-4 h-4" />
-                          <span>+ வரவு</span>
+                          <span>+ வரவு / + Income</span>
                         </button>
                         <button
                           type="button"
@@ -474,7 +474,7 @@ export default function TempleDetailPage() {
                           className="min-h-[44px] px-4 py-2 rounded-xl bg-[#B91C1C] text-white font-bold flex items-center gap-1.5 cursor-pointer"
                         >
                           <MinusCircle className="w-4 h-4" />
-                          <span>+ செலவு</span>
+                          <span>+ செலவு / + Expense</span>
                         </button>
                         <button
                           type="button"
