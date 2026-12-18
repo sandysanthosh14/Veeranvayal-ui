@@ -1,8 +1,10 @@
+import Bi from './Bi';
+
 export default function DataTable({ columns, rows, renderMobileCard, keyField = 'id' }) {
   return (
     <>
       {/* Desktop Table */}
-      <div className="hidden md:block bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="hidden md:block bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -12,7 +14,7 @@ export default function DataTable({ columns, rows, renderMobileCard, keyField = 
                     key={col.key}
                     className={`px-4 py-3.5 text-base font-bold ${col.headerClassName || ''}`}
                   >
-                    {col.label}
+                    <Bi text={col.label} />
                   </th>
                 ))}
               </tr>
@@ -37,7 +39,7 @@ export default function DataTable({ columns, rows, renderMobileCard, keyField = 
         {rows.map((row, idx) => (
           <div
             key={row[keyField] || idx}
-            className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4"
+            className="bg-white rounded-xl shadow-sm border border-gray-200 p-4"
           >
             {renderMobileCard ? (
               renderMobileCard(row)

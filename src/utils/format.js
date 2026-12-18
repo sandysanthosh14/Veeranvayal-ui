@@ -17,6 +17,10 @@ const MONTHS_SHORT = [
   'Dec',
 ];
 
+import { getLang } from '../i18n';
+
+const MONTHS_TA = ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக', 'செப்', 'அக்', 'நவ', 'டிச'];
+
 export function formatMoney(amount) {
   const num = Math.round(Number(amount) || 0);
   if (num < 0) {
@@ -41,7 +45,7 @@ export function formatDate(dateStr) {
   const monthIdx = Number(m) - 1;
   const dayNum = Number(d);
   if (monthIdx < 0 || monthIdx > 11 || !dayNum) return dateStr;
-  return `${dayNum} ${MONTHS_SHORT[monthIdx]} ${y}`;
+  return `${dayNum} ${(getLang() === 'ta' ? MONTHS_TA : MONTHS_SHORT)[monthIdx]} ${y}`;
 }
 
 export function getTodayISO() {

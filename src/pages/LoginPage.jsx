@@ -48,20 +48,20 @@ export default function LoginPage({ mode = 'village' }) {
       <div className="mb-5">
         <Link
           to="/"
-          className="min-h-[48px] px-4 py-2 rounded-xl border-2 border-[#14532D] text-[#14532D] bg-white font-bold inline-flex items-center gap-2 hover:bg-[#DCEFE0]"
+          className="min-h-[44px] px-4 py-2 rounded-xl border border-[#14532D] text-[#14532D] bg-white font-bold inline-flex items-center gap-2 hover:bg-[#DCEFE0]"
         >
           <ArrowLeft className="w-5 h-5" />
           <span>பொதுப் பக்கம் / Back to Home</span>
         </Link>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-lg border-2 border-[#B8892B] overflow-hidden">
-        <div className="bg-[#14532D] text-white p-6 flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#DCEFE0] text-[#14532D] flex items-center justify-center shrink-0">
-            {isAdminMode ? <ShieldCheck className="w-8 h-8" /> : <Users className="w-8 h-8" />}
+      <div className="bg-white rounded-xl shadow-lg border border-[#B8892B] overflow-hidden">
+        <div className="bg-[#14532D] text-white p-5 flex items-center gap-4">
+          <div className="w-14 h-14 rounded-xl bg-[#DCEFE0] text-[#14532D] flex items-center justify-center shrink-0">
+            {isAdminMode ? <ShieldCheck className="w-6 h-6" /> : <Users className="w-6 h-6" />}
           </div>
           <div>
-            <h1 className="text-xl sm:text-3xl font-bold text-white leading-tight"><Bi text={isAdminMode ? 'தலைவர் உள்நுழைவு / Admin Login' : 'ஊர் மக்கள் உள்நுழைவு / Village Login'} /></h1>
+            <h1 className="text-lg sm:text-2xl font-bold text-white leading-tight"><Bi text={isAdminMode ? 'தலைவர் உள்நுழைவு / Admin Login' : 'ஊர் மக்கள் உள்நுழைவு / Village Login'} /></h1>
             <p className="text-[#DCEFE0] text-base mt-1">
               {isAdminMode
                 ? 'வரவு செலவு சேர்க்க, திருத்த மற்றும் பார்க்க / View, add, edit and delete'
@@ -70,16 +70,16 @@ export default function LoginPage({ mode = 'village' }) {
           </div>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-5 space-y-6">
           {/* Demo Warning Notice */}
-          <div className="p-4 rounded-xl bg-amber-50 border-2 border-[#B8892B] flex items-start gap-3">
-            <AlertTriangle className="w-6 h-6 text-[#B8892B] shrink-0 mt-0.5" />
+          <div className="p-4 rounded-xl bg-amber-50 border border-[#B8892B] flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-[#B8892B] shrink-0 mt-0.5" />
             <div className="text-base text-[#1F2937]">
               <div className="font-bold">
-                Demo login only. Not secure. Do not use for real data.
+                மாதிரி உள்நுழைவு மட்டும். பாதுகாப்பானது அல்ல / Demo login only. Not secure.
               </div>
               <div className="text-sm text-gray-700 mt-0.5">
-                இது மாதிரி உள்நுழைவு மட்டுமே. உண்மையான தகவல்களை இதில் சேர்க்க வேண்டாம்.
+                உண்மையான தகவல்களை இதில் சேர்க்க வேண்டாம். || Do not enter any real data here.
               </div>
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function LoginPage({ mode = 'village' }) {
             <button
               type="button"
               onClick={handleFill}
-              className="w-full sm:w-auto min-h-[52px] px-5 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shrink-0 cursor-pointer"
             >
               <Sparkles className="w-5 h-5" />
               <span>எனக்காக நிரப்பு / Fill for me</span>
@@ -109,13 +109,13 @@ export default function LoginPage({ mode = 'village' }) {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             {error && (
-              <div className="p-3.5 rounded-xl bg-red-50 border-2 border-[#B91C1C] text-[#B91C1C] font-bold text-base">
+              <div className="p-3.5 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold text-base">
                 {error}
               </div>
             )}
 
             <div className="space-y-1.5">
-              <label htmlFor="login-username" className="block text-lg font-bold text-[#1F2937]">
+              <label htmlFor="login-username" className="block text-base font-bold text-[#1F2937]">
                 பயனர்பெயர் / Username
               </label>
               <input
@@ -130,7 +130,7 @@ export default function LoginPage({ mode = 'village' }) {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="login-password" className="block text-lg font-bold text-[#1F2937]">
+              <label htmlFor="login-password" className="block text-base font-bold text-[#1F2937]">
                 கடவுச்சொல் / Password
               </label>
               <input
@@ -146,9 +146,9 @@ export default function LoginPage({ mode = 'village' }) {
 
             <button
               type="submit"
-              className="w-full min-h-[56px] px-6 py-3 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white text-xl font-bold flex items-center justify-center gap-2.5 cursor-pointer"
+              className="w-full min-h-[46px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white text-lg font-bold flex items-center justify-center gap-2.5 cursor-pointer"
             >
-              <LogIn className="w-6 h-6" />
+              <LogIn className="w-5 h-5" />
               <span>உள்ளே செல் / Login</span>
             </button>
           </form>
@@ -157,7 +157,7 @@ export default function LoginPage({ mode = 'village' }) {
             {isAdminMode ? (
               <Link
                 to="/login/village"
-                className="min-h-[48px] px-4 py-2 rounded-xl text-[#14532D] font-bold inline-flex items-center gap-2 hover:bg-[#DCEFE0]"
+                className="min-h-[44px] px-4 py-2 rounded-xl text-[#14532D] font-bold inline-flex items-center gap-2 hover:bg-[#DCEFE0]"
               >
                 <Users className="w-5 h-5" />
                 <span>ஊர் மக்கள் உள்நுழைவுக்கு செல் / Switch to Village Login</span>
@@ -165,7 +165,7 @@ export default function LoginPage({ mode = 'village' }) {
             ) : (
               <Link
                 to="/login/admin"
-                className="min-h-[48px] px-4 py-2 rounded-xl text-[#14532D] font-bold inline-flex items-center gap-2 hover:bg-[#DCEFE0]"
+                className="min-h-[44px] px-4 py-2 rounded-xl text-[#14532D] font-bold inline-flex items-center gap-2 hover:bg-[#DCEFE0]"
               >
                 <ShieldCheck className="w-5 h-5" />
                 <span>தலைவர் உள்நுழைவுக்கு செல் / Switch to Admin Login</span>

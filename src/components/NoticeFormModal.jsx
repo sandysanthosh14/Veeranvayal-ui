@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { t } from '../i18n';
 import FormModal from './FormModal';
 import FormField, { inputClass, textareaClass } from './FormField';
 import ImageUpload from './ImageUpload';
@@ -23,10 +24,10 @@ export default function NoticeFormModal({
   useEffect(() => {
     if (!open) return;
     if (initialNotice) {
-      setTitle(initialNotice.title || '');
+      setTitle(t(initialNotice.title || ''));
       setType(initialNotice.type || NOTICE_TYPES[0].value);
       setDate(initialNotice.date || getTodayISO());
-      setDescription(initialNotice.description || '');
+      setDescription(t(initialNotice.description || ''));
       setImage(initialNotice.image || '');
     } else {
       setTitle('');
@@ -40,10 +41,10 @@ export default function NoticeFormModal({
   }, [open, initialNotice]);
 
   const isDirty = initialNotice
-    ? title !== (initialNotice.title || '') ||
+    ? title !== (t(initialNotice.title || '')) ||
       type !== (initialNotice.type || '') ||
       date !== (initialNotice.date || '') ||
-      description !== (initialNotice.description || '') ||
+      description !== (t(initialNotice.description || '')) ||
       image !== (initialNotice.image || '')
     : Boolean(title || description || image);
 

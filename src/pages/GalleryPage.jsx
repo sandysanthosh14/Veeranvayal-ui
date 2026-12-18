@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from 'react';
+import { t } from '../i18n';
 import { Images, MapPin, Plus, Pencil, Trash2, ExternalLink } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
@@ -49,7 +50,7 @@ export default function GalleryPage() {
   useEffect(() => {
     if (!photoModal.open) return;
     if (photoModal.item) {
-      setPTitle(photoModal.item.title || '');
+      setPTitle(t(photoModal.item.title || ''));
       setPCat(photoModal.item.category || PHOTO_CATEGORIES[0].value);
       setPYear(String(photoModal.item.year || new Date().getFullYear()));
       setPEvent(photoModal.item.event || '');
@@ -68,7 +69,7 @@ export default function GalleryPage() {
   useEffect(() => {
     if (!placeModal.open) return;
     if (placeModal.item) {
-      setPlName(placeModal.item.name || '');
+      setPlName(t(placeModal.item.name || ''));
       setPlType(placeModal.item.type || PLACE_TYPES[0].value);
       setPlPhoto(placeModal.item.photo || '');
       setPlMapUrl(placeModal.item.mapUrl || '');
@@ -147,9 +148,9 @@ export default function GalleryPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="படங்கள் & வரைபடம் / Gallery & Map" /></h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="படங்கள் & வரைபடம் / Gallery & Map" /></h1>
           <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
-            மாதிரி படங்கள் / Sample photos • ஊர் முக்கிய இடங்கள்
+            மாதிரி படங்கள் • ஊர் முக்கிய இடங்கள் || Sample photos • Important village places
           </p>
         </div>
 
@@ -161,7 +162,7 @@ export default function GalleryPage() {
                 ? setPhotoModal({ open: true, mode: 'add', item: null })
                 : setPlaceModal({ open: true, mode: 'add', item: null })
             }
-            className="w-full sm:w-auto min-h-[52px] px-6 py-3 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
             <Plus className="w-5 h-5" />
             <span>
@@ -176,25 +177,25 @@ export default function GalleryPage() {
         <button
           type="button"
           onClick={() => setTab('photos')}
-          className={`min-h-[56px] px-4 py-3 rounded-2xl font-bold text-lg border-2 flex items-center justify-center gap-2 cursor-pointer ${
+          className={`min-h-[46px] px-4 py-3 rounded-xl font-bold text-base border flex items-center justify-center gap-2 cursor-pointer ${
             tab === 'photos'
               ? 'bg-[#14532D] border-[#14532D] text-white shadow-sm'
               : 'bg-white border-gray-300 text-[#1F2937] hover:bg-[#DCEFE0]/50'
           }`}
         >
-          <Images className="w-6 h-6" />
+          <Images className="w-5 h-5" />
           <span>படங்கள் / Photos</span>
         </button>
         <button
           type="button"
           onClick={() => setTab('map')}
-          className={`min-h-[56px] px-4 py-3 rounded-2xl font-bold text-lg border-2 flex items-center justify-center gap-2 cursor-pointer ${
+          className={`min-h-[46px] px-4 py-3 rounded-xl font-bold text-base border flex items-center justify-center gap-2 cursor-pointer ${
             tab === 'map'
               ? 'bg-[#14532D] border-[#14532D] text-white shadow-sm'
               : 'bg-white border-gray-300 text-[#1F2937] hover:bg-[#DCEFE0]/50'
           }`}
         >
-          <MapPin className="w-6 h-6" />
+          <MapPin className="w-5 h-5" />
           <span>வரைபடம் / Map</span>
         </button>
       </div>
@@ -206,7 +207,7 @@ export default function GalleryPage() {
               <button
                 type="button"
                 onClick={() => setCatFilter('all')}
-                className={`w-full sm:w-auto min-h-[48px] px-2 sm:px-4 py-2 rounded-xl font-bold border-2 cursor-pointer ${
+                className={`w-full sm:w-auto min-h-[44px] px-2 sm:px-4 py-2 rounded-xl font-bold border cursor-pointer ${
                   catFilter === 'all'
                     ? 'bg-[#14532D] border-[#14532D] text-white'
                     : 'bg-white border-gray-300 text-[#1F2937]'
@@ -219,7 +220,7 @@ export default function GalleryPage() {
                   key={c.value}
                   type="button"
                   onClick={() => setCatFilter(c.value)}
-                  className={`w-full sm:w-auto min-h-[48px] px-2 sm:px-4 py-2 rounded-xl font-bold border-2 cursor-pointer ${
+                  className={`w-full sm:w-auto min-h-[44px] px-2 sm:px-4 py-2 rounded-xl font-bold border cursor-pointer ${
                     catFilter === c.value
                       ? 'bg-[#14532D] border-[#14532D] text-white'
                       : 'bg-white border-gray-300 text-[#1F2937]'
@@ -239,14 +240,14 @@ export default function GalleryPage() {
           ) : (
             photosByYear.map(([yr, items]) => (
               <section key={yr} className="space-y-4">
-                <h2 className="text-xl sm:text-2xl font-bold text-[#14532D] border-b-2 border-[#B8892B]/50 pb-2">
+                <h2 className="text-lg sm:text-xl font-bold text-[#14532D] border-b-2 border-[#B8892B]/50 pb-2">
                   <Bi text={`ஆண்டு ${yr} / Year ${yr} (${items.length})`} />
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {items.map((item) => (
                     <div
                       key={item.id}
-                      className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col"
+                      className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col"
                     >
                       <button
                         type="button"
@@ -260,7 +261,7 @@ export default function GalleryPage() {
                             }`,
                           })
                         }
-                        className="h-52 w-full bg-[#DCEFE0] overflow-hidden cursor-pointer block"
+                        className="h-44 w-full bg-[#DCEFE0] overflow-hidden cursor-pointer block"
                       >
                         <img
                           src={resolveMedia(item.image)}
@@ -273,7 +274,7 @@ export default function GalleryPage() {
                         <span className="self-start text-xs font-bold bg-[#DCEFE0] text-[#14532D] px-2.5 py-0.5 rounded-full">
                           {getPhotoCategoryLabel(item.category)}
                         </span>
-                        <h3 className="text-lg font-bold text-[#1F2937]"><Bi text={item.title} /></h3>
+                        <h3 className="text-base font-bold text-[#1F2937]"><Bi text={item.title} /></h3>
                         {item.event && (
                           <p className="text-sm text-gray-600">{item.event}</p>
                         )}
@@ -286,7 +287,7 @@ export default function GalleryPage() {
                               className="flex-1 min-h-[44px] px-3 py-1.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1 cursor-pointer"
                             >
                               <Pencil className="w-4 h-4" />
-                              <span>திருத்து</span>
+                              <span>திருத்து / Edit</span>
                             </button>
                             <button
                               type="button"
@@ -294,7 +295,7 @@ export default function GalleryPage() {
                               className="flex-1 min-h-[44px] px-3 py-1.5 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1 cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
-                              <span>நீக்கு</span>
+                              <span>நீக்கு / Delete</span>
                             </button>
                           </div>
                         )}
@@ -315,7 +316,7 @@ export default function GalleryPage() {
               {data.places.map((place) => (
                 <div
                   key={place.id}
-                  className="bg-white rounded-2xl shadow-sm border-2 border-[#DCEFE0] overflow-hidden flex flex-col"
+                  className="bg-white rounded-xl shadow-sm border border-[#DCEFE0] overflow-hidden flex flex-col"
                 >
                   <div className="h-48 bg-[#DCEFE0]">
                     <img
@@ -332,18 +333,18 @@ export default function GalleryPage() {
                       }
                     />
                   </div>
-                  <div className="p-5 flex-1 flex flex-col space-y-3">
+                  <div className="p-4 flex-1 flex flex-col space-y-3">
                     <span className="self-start text-xs font-bold bg-[#DCEFE0] text-[#14532D] px-2.5 py-1 rounded-full">
                       {getPlaceTypeLabel(place.type)}
                     </span>
-                    <h2 className="text-xl font-bold text-[#1F2937]"><Bi text={place.name} /></h2>
+                    <h2 className="text-lg font-bold text-[#1F2937]"><Bi text={place.name} /></h2>
 
                     <div className="mt-auto pt-2 space-y-2">
                       <a
                         href={place.mapUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full min-h-[52px] px-4 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2"
+                        className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2"
                       >
                         <ExternalLink className="w-5 h-5" />
                         <span>கூகுள் மேப்பில் திற / Open in Google Maps</span>
@@ -357,7 +358,7 @@ export default function GalleryPage() {
                             className="flex-1 min-h-[44px] px-3 py-1.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1 cursor-pointer"
                           >
                             <Pencil className="w-4 h-4" />
-                            <span>திருத்து</span>
+                            <span>திருத்து / Edit</span>
                           </button>
                           <button
                             type="button"
@@ -365,7 +366,7 @@ export default function GalleryPage() {
                             className="flex-1 min-h-[44px] px-3 py-1.5 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1 cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
-                            <span>நீக்கு</span>
+                            <span>நீக்கு / Delete</span>
                           </button>
                         </div>
                       )}
@@ -493,7 +494,7 @@ export default function GalleryPage() {
       <ConfirmDialog
         open={Boolean(deletePhotoTarget)}
         title="படத்தை நீக்கவா? / Delete Photo?"
-        message={deletePhotoTarget ? `இந்த படத்தை நீக்கவா? "${deletePhotoTarget.title}"` : ''}
+        message={deletePhotoTarget ? `இந்த படத்தை நீக்கவா? "${t(deletePhotoTarget.title)}" || Delete this photo? "${t(deletePhotoTarget.title)}"` : ''}
         onConfirm={() => {
           if (deletePhotoTarget) {
             deleteItem('photos', deletePhotoTarget.id);
@@ -506,7 +507,7 @@ export default function GalleryPage() {
       <ConfirmDialog
         open={Boolean(deletePlaceTarget)}
         title="இடத்தை நீக்கவா? / Delete Place?"
-        message={deletePlaceTarget ? `இந்த இடத்தை நீக்கவா? "${deletePlaceTarget.name}"` : ''}
+        message={deletePlaceTarget ? `இந்த இடத்தை நீக்கவா? "${t(deletePlaceTarget.name)}" || Delete this place? "${t(deletePlaceTarget.name)}"` : ''}
         onConfirm={() => {
           if (deletePlaceTarget) {
             deleteItem('places', deletePlaceTarget.id);

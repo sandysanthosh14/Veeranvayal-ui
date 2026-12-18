@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { t } from '../i18n';
 import FormModal from './FormModal';
 import FormField, { inputClass, textareaClass } from './FormField';
 import ImageUpload from './ImageUpload';
@@ -23,12 +24,12 @@ export default function MeetingFormModal({
   useEffect(() => {
     if (!open) return;
     if (initialMeeting) {
-      setName(initialMeeting.name || '');
+      setName(t(initialMeeting.name || ''));
       setDate(initialMeeting.date || getTodayISO());
-      setPlace(initialMeeting.place || '');
-      setDescription(initialMeeting.description || '');
+      setPlace(t(initialMeeting.place || ''));
+      setDescription(t(initialMeeting.description || ''));
       const decText = Array.isArray(initialMeeting.decisions)
-        ? initialMeeting.decisions.join('\n')
+        ? initialMeeting.decisions.map(t).join('\n')
         : initialMeeting.decisions || '';
       setDecisions(decText);
       setPhoto(initialMeeting.photo || '');
@@ -45,10 +46,10 @@ export default function MeetingFormModal({
   }, [open, initialMeeting]);
 
   const isDirty = initialMeeting
-    ? name !== (initialMeeting.name || '') ||
+    ? name !== (t(initialMeeting.name || '')) ||
       date !== (initialMeeting.date || '') ||
-      place !== (initialMeeting.place || '') ||
-      description !== (initialMeeting.description || '') ||
+      place !== (t(initialMeeting.place || '')) ||
+      description !== (t(initialMeeting.description || '')) ||
       photo !== (initialMeeting.photo || '')
     : Boolean(name || description || decisions || photo);
 

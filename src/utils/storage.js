@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'veeranvayal_data_v1';
+const STORAGE_KEY = 'veeranvayal_data_v2';
 
 export function loadStore(createSeedFn) {
   try {

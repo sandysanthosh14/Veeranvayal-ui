@@ -37,7 +37,7 @@ export default function FormModal({
           noValidate
         >
           {saveError && (
-            <div className="p-4 rounded-xl bg-red-50 border-2 border-[#B91C1C] text-[#B91C1C] font-bold text-lg">
+            <div className="p-4 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold text-base">
               {saveError}
             </div>
           )}
@@ -48,14 +48,14 @@ export default function FormModal({
             <button
               type="button"
               onClick={handleRequestClose}
-              className="flex-1 sm:flex-none min-h-[52px] px-3 sm:px-6 py-3 rounded-xl border-2 border-gray-300 bg-white text-[#1F2937] font-bold flex items-center justify-center gap-2 hover:bg-gray-100 cursor-pointer"
+              className="flex-1 sm:flex-none min-h-[44px] px-3 sm:px-4 py-2 rounded-xl border border-gray-300 bg-white text-[#1F2937] font-bold flex items-center justify-center gap-2 hover:bg-gray-100 cursor-pointer"
             >
               <X className="w-5 h-5" />
               <span>{cancelLabel}</span>
             </button>
             <button
               type="submit"
-              className="flex-1 sm:flex-none min-h-[52px] px-3 sm:px-7 py-3 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 sm:flex-none min-h-[44px] px-3 sm:px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
             >
               <Save className="w-5 h-5" />
               <span>{saveLabel}</span>

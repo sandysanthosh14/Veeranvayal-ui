@@ -14,22 +14,24 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import logoUrl from '../assets/logo.svg';
+import { useLang } from '../i18n/LangContext';
 import { useAuth } from '../context/AuthContext';
 
 export const MODULE_LINKS = [
-  { to: '/app/home', icon: Home, ta: '1. முகப்பு', en: 'Home' },
-  { to: '/app/committee', icon: Users, ta: '2. நிர்வாகிகள்', en: 'Committee' },
-  { to: '/app/accounts', icon: IndianRupee, ta: '3. வரவு செலவு', en: 'Income & Expense' },
-  { to: '/app/lease', icon: FileText, ta: '4. குத்தகை', en: 'Lease' },
-  { to: '/app/temples', icon: Landmark, ta: '5. கோவில் & திருவிழா', en: 'Temple & Festival' },
-  { to: '/app/meetings', icon: CalendarDays, ta: '6. கூட்டங்கள்', en: 'Meetings' },
-  { to: '/app/gallery', icon: Images, ta: '7. படங்கள் & வரைபடம்', en: 'Gallery & Map' },
-  { to: '/app/notices', icon: Megaphone, ta: '8. அறிவிப்புகள்', en: 'Notice Board' },
-  { to: '/app/reports', icon: BarChart3, ta: '9. அறிக்கைகள்', en: 'Reports' },
+  { to: '/app/home', icon: Home, ta: 'முகப்பு', en: 'Home' },
+  { to: '/app/committee', icon: Users, ta: 'நிர்வாகிகள்', en: 'Committee' },
+  { to: '/app/accounts', icon: IndianRupee, ta: 'வரவு செலவு', en: 'Income & Expense' },
+  { to: '/app/lease', icon: FileText, ta: 'குத்தகை', en: 'Lease' },
+  { to: '/app/temples', icon: Landmark, ta: 'கோவில் & திருவிழா', en: 'Temple & Festival' },
+  { to: '/app/meetings', icon: CalendarDays, ta: 'கூட்டங்கள்', en: 'Meetings' },
+  { to: '/app/gallery', icon: Images, ta: 'படங்கள் & வரைபடம்', en: 'Gallery & Map' },
+  { to: '/app/notices', icon: Megaphone, ta: 'அறிவிப்புகள்', en: 'Notice Board' },
+  { to: '/app/reports', icon: BarChart3, ta: 'அறிக்கைகள்', en: 'Reports' },
 ];
 
 export default function Sidebar({ open, onClose }) {
   const { isAdmin, logout } = useAuth();
+  const { lang } = useLang();
 
   const navContent = (
     <div className="flex flex-col h-full bg-[#14532D] text-white">
@@ -41,8 +43,8 @@ export default function Sidebar({ open, onClose }) {
             className="w-10 h-10 rounded-full bg-[#FBF7EC] p-0.5 shrink-0"
           />
           <div className="min-w-0">
-            <div className="font-bold text-lg leading-tight truncate">வீரன் வயல்</div>
-            <div className="text-xs text-[#DCEFE0] truncate">Veeran Vayal</div>
+            <div className="font-bold text-base leading-tight truncate">வீரன் வயல் / Veeran Vayal</div>
+            <div className="text-xs text-[#DCEFE0] truncate">நம்ம ஊர் – நம்ம பெருமை / Our Village – Our Pride</div>
           </div>
         </Link>
 
@@ -51,19 +53,19 @@ export default function Sidebar({ open, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="மூடு / Close"
-            className="lg:hidden w-11 h-11 rounded-xl bg-white/15 text-white flex items-center justify-center shrink-0 cursor-pointer"
+            className="lg:hidden w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5" />
           </button>
         )}
       </div>
 
       <div className="px-3 py-2 bg-black/15 border-b border-white/15 flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className="inline-block bg-amber-100 text-[#1F2937] text-xs font-bold px-2.5 py-0.5 rounded-full">
-          DEMO – மாதிரி
+          DEMO – மாதிரி / Demo
         </span>
         <span className="text-sm text-[#DCEFE0] font-semibold">
-          {isAdmin ? 'தலைவர் – முழு அனுமதி' : 'ஊர் மக்கள் – பார்வை மட்டும்'}
+          {isAdmin ? 'தலைவர் – முழு அனுமதி / Admin – Full access' : 'ஊர் மக்கள் – பார்வை மட்டும் / Villager – View only'}
         </span>
       </div>
 
@@ -76,31 +78,30 @@ export default function Sidebar({ open, onClose }) {
               to={item.to}
               onClick={onClose}
               className={({ isActive }) =>
-                `min-h-[48px] px-3 py-1.5 rounded-xl flex items-center gap-3 transition-colors ${
+                `min-h-[44px] px-3 py-1.5 rounded-xl flex items-center gap-3 transition-colors ${
                   isActive
                     ? 'bg-[#DCEFE0] text-[#14532D] font-bold shadow-sm'
                     : 'text-white hover:bg-white/10'
                 }`
               }
             >
-              <Icon className="w-6 h-6 shrink-0" />
+              <Icon className="w-5 h-5 shrink-0" />
               <div className="leading-snug min-w-0">
-                <div className="text-base font-bold truncate">{item.ta}</div>
-                <div className="text-xs opacity-85 truncate">{item.en}</div>
+                <div className="text-[15px] font-semibold truncate">{lang === 'ta' ? item.ta : item.en}</div>
               </div>
             </NavLink>
           );
         })}
       </nav>
 
-      <div className="p-2.5 border-t border-white/15 grid grid-cols-2 gap-2">
+      <div className="p-2.5 border-t border-white/15 grid grid-cols-1 gap-1.5">
         <Link
           to="/"
           onClick={onClose}
-          className="min-h-[48px] px-2 py-1.5 rounded-xl border border-white/30 text-white font-semibold flex items-center justify-center gap-1.5 hover:bg-white/10 transition-colors text-center leading-tight"
+          className="min-h-[40px] px-2 py-1 rounded-xl border border-white/30 text-white font-semibold flex items-center justify-center gap-1.5 hover:bg-white/10 transition-colors text-center leading-tight"
         >
           <ExternalLink className="w-4 h-4 shrink-0" />
-          <span className="text-sm">பொதுப் பக்கம்</span>
+          <span className="text-sm whitespace-nowrap">பொதுப் பக்கம் / Public page</span>
         </Link>
         <button
           type="button"
@@ -108,10 +109,10 @@ export default function Sidebar({ open, onClose }) {
             if (onClose) onClose();
             logout();
           }}
-          className="min-h-[48px] px-2 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          className="min-h-[40px] px-2 py-1 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
         >
           <LogOut className="w-4 h-4 shrink-0" />
-          <span className="text-sm">வெளியேறு</span>
+          <span className="text-sm whitespace-nowrap">வெளியேறு / Logout</span>
         </button>
       </div>
     </div>
@@ -120,7 +121,7 @@ export default function Sidebar({ open, onClose }) {
   return (
     <>
       {/* Desktop persistent sidebar */}
-      <aside className="no-print hidden lg:block w-72 shrink-0 min-h-screen sticky top-0 h-screen border-r-4 border-[#B8892B]">
+      <aside className="no-print hidden lg:block w-64 shrink-0 min-h-screen sticky top-0 h-screen border-r-4 border-[#B8892B]">
         {navContent}
       </aside>
 

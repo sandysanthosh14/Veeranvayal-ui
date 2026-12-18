@@ -55,8 +55,8 @@ Rules:
 
 ### Sizes
 
-- Body text at least **18px**; labels 18px bold; page titles 30px or more; balance amounts 32px or more.
-- Buttons and inputs at least **52px** high, full width on mobile.
+- Body text 16px; labels 16px bold; page titles 24px; balance amounts 26px. Keep it compact and professional, not oversized.
+- Buttons and inputs about **44px** high; main buttons full width on mobile, Edit/Delete pairs side by side.
 - Buttons always have an icon **and** words, never an icon alone.
 - Income and expense always differ by word and sign as well as colour.
 

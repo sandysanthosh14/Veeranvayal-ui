@@ -69,37 +69,37 @@ export default function LandingPage() {
   }, [data.committee]);
 
   return (
-    <div>
+    <div className="landing">
       {/* 2. Hero photo with village name and tagline */}
-      <section className="relative bg-[#14532D] text-white overflow-hidden min-h-[420px] sm:min-h-[450px] flex items-end">
+      <section className="relative bg-[#14532D] text-white overflow-hidden min-h-[460px] sm:min-h-[540px] flex items-end">
         <img
           src={resolveMedia('hero')}
           alt="வீரன் வயல் பசுமை வயல்வெளி / Paddy fields"
-          className="absolute inset-0 w-full h-full object-cover opacity-50"
+          className="absolute inset-0 w-full h-full object-cover opacity-80"
         />
-        <div className="relative z-10 w-full bg-gradient-to-t from-[#14532D] via-[#14532D]/75 to-transparent">
+        <div className="relative z-10 w-full bg-gradient-to-t from-[#0B3A1E] via-[#0B3A1E]/70 to-transparent">
           <div className="max-w-7xl mx-auto w-full px-4 py-8 sm:py-12 space-y-3">
             <span className="inline-block bg-amber-100 text-[#1F2937] text-sm font-bold px-3 py-1 rounded-full">
               DEMO – மாதிரி தகவல் • Sample Village Portal
             </span>
-            <h1 className="text-3xl sm:text-5xl font-bold text-white leading-tight"><Bi text={data.villageInfo.name} /></h1>
-            <p className="text-xl sm:text-2xl text-[#DCEFE0] font-semibold">
+            <h1 className="font-serif text-4xl sm:text-6xl font-bold text-white leading-tight drop-shadow-lg"><Bi text={data.villageInfo.name} /></h1>
+            <p className="text-lg sm:text-2xl text-[#F3DFA2] font-serif font-semibold">
               {data.villageInfo.tagline}
             </p>
             <div className="pt-2 grid grid-cols-2 sm:flex gap-2.5">
               <Link
                 to="/login/village"
-                className="min-h-[56px] px-3 sm:px-6 py-2.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-2 hover:bg-white"
+                className="min-h-[46px] px-3 sm:px-6 py-2.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-2 hover:bg-white"
               >
                 <Users className="hidden sm:block w-5 h-5" />
-                <Bi text="ஊர் கணக்கு / Village View" size="0.72em" className="text-center sm:text-left" />
+                <Bi text="ஊர் கணக்கு / Village View" className="text-center sm:text-left" />
               </Link>
               <Link
                 to="/login/admin"
-                className="min-h-[56px] px-3 sm:px-6 py-2.5 rounded-xl border-2 border-[#B8892B] bg-[#14532D]/90 text-white font-bold inline-flex items-center justify-center gap-2 hover:bg-[#15803D]"
+                className="min-h-[46px] px-3 sm:px-6 py-2.5 rounded-xl border border-[#B8892B] bg-[#14532D]/90 text-white font-bold inline-flex items-center justify-center gap-2 hover:bg-[#15803D]"
               >
                 <ShieldCheck className="hidden sm:block w-5 h-5" />
-                <Bi text="தலைவர் உள்நுழைவு / Admin Login" size="0.72em" className="text-center sm:text-left" />
+                <Bi text="தலைவர் உள்நுழைவு / Admin Login" className="text-center sm:text-left" />
               </Link>
             </div>
           </div>
@@ -108,13 +108,13 @@ export default function LandingPage() {
 
       <div className="kolam-divider" />
 
-      <div className="max-w-7xl mx-auto px-4 py-10 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 py-8 space-y-10">
         {/* 3. Total Income, Total Expenses, Available Balance */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="ஊர் பொதுக் கணக்கு / Village Accounts Summary" /></h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="ஊர் பொதுக் கணக்கு / Village Accounts Summary" /></h2>
             <span className="text-sm font-bold text-gray-600">
-              (ஆரம்ப இருப்பு {formatMoney(data.villageInfo.openingBalance)} உட்பட)
+              (ஆரம்ப இருப்பு {formatMoney(data.villageInfo.openingBalance)} உட்பட / incl. opening balance {formatMoney(data.villageInfo.openingBalance)})
             </span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -144,15 +144,15 @@ export default function LandingPage() {
 
         {/* 4. Next festival and next meeting */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-2xl p-6 shadow-sm border-2 border-[#B8892B] space-y-2">
+          <div className="bg-white rounded-xl p-5 shadow-sm border border-[#B8892B] space-y-2">
             <div className="flex items-center gap-2 text-[#B8892B] font-bold">
               <Sparkles className="w-5 h-5" />
               <span>அடுத்த திருவிழா / Next Festival</span>
             </div>
             {nextFestival ? (
               <>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text={nextFestival.name} /></h3>
-                <p className="text-lg font-semibold text-gray-700">
+                <h3 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text={nextFestival.name} /></h3>
+                <p className="text-base font-semibold text-gray-700">
                   தேதி / Date: {formatDate(nextFestival.date)}
                 </p>
               </>
@@ -163,15 +163,15 @@ export default function LandingPage() {
             )}
           </div>
 
-          <div className="bg-white rounded-2xl p-6 shadow-sm border-2 border-[#14532D] space-y-2">
+          <div className="bg-white rounded-xl p-5 shadow-sm border border-[#14532D] space-y-2">
             <div className="flex items-center gap-2 text-[#14532D] font-bold">
               <CalendarDays className="w-5 h-5" />
               <span>அடுத்த கூட்டம் / Next Meeting</span>
             </div>
             {nextMeeting ? (
               <>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text={nextMeeting.name} /></h3>
-                <p className="text-lg font-semibold text-gray-700">
+                <h3 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text={nextMeeting.name} /></h3>
+                <p className="text-base font-semibold text-gray-700">
                   {formatDate(nextMeeting.date)} • {nextMeeting.place}
                 </p>
               </>
@@ -185,12 +185,12 @@ export default function LandingPage() {
 
         {/* 5. Latest 3 notices */}
         <section className="space-y-4">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="சமீபத்திய அறிவிப்புகள் / Latest Notices" /></h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="சமீபத்திய அறிவிப்புகள் / Latest Notices" /></h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {latestNotices.map((n) => (
               <article
                 key={n.id}
-                className="bg-white rounded-2xl p-5 shadow-sm border border-gray-200 border-t-4 border-t-[#14532D] space-y-2"
+                className="bg-white rounded-xl p-4 shadow-sm border border-gray-200 border-t-4 border-t-[#14532D] space-y-2"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                   <span className="inline-flex items-center gap-1 bg-[#DCEFE0] text-[#14532D] px-2.5 py-0.5 rounded-full">
@@ -199,7 +199,7 @@ export default function LandingPage() {
                   </span>
                   <span className="text-gray-600">{formatDate(n.date)}</span>
                 </div>
-                <h3 className="text-xl font-bold text-[#1F2937]"><Bi text={n.title} /></h3>
+                <h3 className="text-lg font-bold text-[#1F2937]"><Bi text={n.title} /></h3>
                 <p className="text-base text-gray-700 line-clamp-3">{n.description}</p>
               </article>
             ))}
@@ -207,23 +207,23 @@ export default function LandingPage() {
         </section>
 
         {/* 6. Village introduction and history */}
-        <section className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-2 border-[#DCEFE0] space-y-5">
+        <section className="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-[#DCEFE0] space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="ஊர் அறிமுகம் & வரலாறு / Introduction & History" /></h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="ஊர் அறிமுகம் & வரலாறு / Introduction & History" /></h2>
             <span className="bg-amber-100 text-[#1F2937] text-xs font-bold px-3 py-1 rounded-full">
               மாதிரி தகவல் / Sample text
             </span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <h3 className="text-xl font-bold text-[#1F2937]"><Bi text="அறிமுகம் / Introduction" /></h3>
-              <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
+              <h3 className="text-lg font-bold text-[#1F2937]"><Bi text="அறிமுகம் / Introduction" /></h3>
+              <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
                 {data.villageInfo.introduction}
               </p>
             </div>
             <div className="space-y-2">
-              <h3 className="text-xl font-bold text-[#1F2937]"><Bi text="வரலாறு / History" /></h3>
-              <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
+              <h3 className="text-lg font-bold text-[#1F2937]"><Bi text="வரலாறு / History" /></h3>
+              <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
                 {data.villageInfo.history}
               </p>
             </div>
@@ -233,7 +233,7 @@ export default function LandingPage() {
         {/* 7. Photos (6) */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="படங்கள் / Sample Photos" /></h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="படங்கள் / Sample Photos" /></h2>
             <span className="bg-amber-100 text-[#1F2937] text-xs font-bold px-3 py-1 rounded-full">
               மாதிரி படங்கள் / Sample photos
             </span>
@@ -244,16 +244,16 @@ export default function LandingPage() {
                 key={p.id}
                 type="button"
                 onClick={() => setViewer({ open: true, src: p.image, title: p.title })}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 text-left cursor-pointer group"
+                className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-200 text-left cursor-pointer group"
               >
-                <div className="h-52 overflow-hidden bg-[#DCEFE0]">
+                <div className="h-44 overflow-hidden bg-[#DCEFE0]">
                   <img
                     src={resolveMedia(p.image)}
                     alt={p.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                   />
                 </div>
-                <div className="p-4 font-bold text-lg text-[#1F2937]">{p.title}</div>
+                <div className="p-4 font-bold text-base text-[#1F2937]">{p.title}</div>
               </button>
             ))}
           </div>
@@ -261,12 +261,12 @@ export default function LandingPage() {
 
         {/* 8. Committee */}
         <section className="space-y-4">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="ஊர் நிர்வாகிகள் / Village Committee" /></h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="ஊர் நிர்வாகிகள் / Village Committee" /></h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {committee.map((m) => (
               <div
                 key={m.id}
-                className="bg-white rounded-2xl p-4 shadow-sm border border-gray-200 flex items-center gap-3.5"
+                className="bg-white rounded-xl p-4 shadow-sm border border-gray-200 flex items-center gap-3.5"
               >
                 <img
                   src={resolveMedia(m.photo || 'avatar-1')}
@@ -293,12 +293,12 @@ export default function LandingPage() {
         {/* 9. Important places, with map link */}
         <section className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="ஊர் முக்கிய இடங்கள் / Important Places" /></h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="ஊர் முக்கிய இடங்கள் / Important Places" /></h2>
             <a
               href={data.villageInfo.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[52px] px-5 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold inline-flex items-center justify-center gap-2"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold inline-flex items-center justify-center gap-2"
             >
               <MapPin className="w-5 h-5" />
               <span>கூகுள் மேப்பில் ஊரைப் பார் / View Village Map</span>
@@ -310,7 +310,7 @@ export default function LandingPage() {
             {(data.places || []).map((place) => (
               <div
                 key={place.id}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 flex flex-col"
+                className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-200 flex flex-col"
               >
                 <div className="h-44 bg-[#DCEFE0]">
                   <img
@@ -323,15 +323,15 @@ export default function LandingPage() {
                   <span className="self-start text-xs font-bold bg-[#DCEFE0] text-[#14532D] px-2.5 py-0.5 rounded-full">
                     {getPlaceTypeLabel(place.type)}
                   </span>
-                  <h3 className="text-xl font-bold text-[#1F2937]"><Bi text={place.name} /></h3>
+                  <h3 className="text-lg font-bold text-[#1F2937]"><Bi text={place.name} /></h3>
                   <a
                     href={place.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto min-h-[48px] px-4 py-2 rounded-xl border-2 border-[#14532D] text-[#14532D] hover:bg-[#DCEFE0] font-bold flex items-center justify-center gap-2"
+                    className="mt-auto min-h-[44px] px-4 py-2 rounded-xl border border-[#14532D] text-[#14532D] hover:bg-[#DCEFE0] font-bold flex items-center justify-center gap-2"
                   >
                     <ExternalLink className="w-4 h-4" />
-                    <span>Open in Google Maps</span>
+                    <span>கூகுள் மேப்பில் திற / Open in Google Maps</span>
                   </a>
                 </div>
               </div>
@@ -344,18 +344,18 @@ export default function LandingPage() {
       <footer className="bg-[#14532D] text-white border-t-4 border-[#B8892B] mt-12">
         <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="text-xl font-bold">
-              வீரன் வயல் • நம்ம ஊர் – நம்ம பெருமை
+            <div className="text-lg font-bold">
+              வீரன் வயல் • நம்ம ஊர் – நம்ம பெருமை || Veeran Vayal • Our Village – Our Pride
             </div>
             <p className="text-sm text-[#DCEFE0]">
-              DEMO – மாதிரி தகவல்: இது மாதிரி தகவல்களுடன் இயங்கும் இணையதளம். உண்மையான ஊர் தகவல்கள் அல்ல.
+              DEMO – மாதிரி தகவல்: இது மாதிரி தகவல்களுடன் இயங்கும் இணையதளம். உண்மையான ஊர் தகவல்கள் அல்ல. || DEMO – Sample data: this website runs on sample information. These are not real village details.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => setCreditsOpen(true)}
-            className="min-h-[48px] px-5 py-2.5 rounded-xl bg-[#DCEFE0] text-[#14532D] hover:bg-white font-bold inline-flex items-center gap-2 cursor-pointer shrink-0"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] hover:bg-white font-bold inline-flex items-center gap-2 cursor-pointer shrink-0"
           >
             <Camera className="w-5 h-5" />
             <span>பட உரிமம் / Photo Credits</span>

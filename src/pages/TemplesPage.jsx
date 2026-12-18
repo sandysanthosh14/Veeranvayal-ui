@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { t } from '../i18n';
 import { Link } from 'react-router-dom';
 import { Landmark, Clock, Plus, Pencil, Trash2, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -30,9 +31,9 @@ export default function TemplesPage() {
   useEffect(() => {
     if (!modal.open) return;
     if (modal.item) {
-      setName(modal.item.name || '');
+      setName(t(modal.item.name || ''));
       setPoojaTimings(modal.item.poojaTimings || '');
-      setDescription(modal.item.description || '');
+      setDescription(t(modal.item.description || ''));
       setPhoto(modal.item.photo || '');
     } else {
       setName('');
@@ -45,9 +46,9 @@ export default function TemplesPage() {
   }, [modal]);
 
   const isDirty = modal.item
-    ? name !== (modal.item.name || '') ||
+    ? name !== (t(modal.item.name || '')) ||
       poojaTimings !== (modal.item.poojaTimings || '') ||
-      description !== (modal.item.description || '') ||
+      description !== (t(modal.item.description || '')) ||
       photo !== (modal.item.photo || '')
     : Boolean(name || poojaTimings || description || photo);
 
@@ -82,7 +83,7 @@ export default function TemplesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="கோவில் & திருவிழா / Temple & Festival" /></h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="கோவில் & திருவிழா / Temple & Festival" /></h1>
           <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
             கோவில் கணக்குகள் தனியாகப் பராமரிக்கப்படுகின்றன • Temple & festival accounts are separate from village balance
           </p>
@@ -92,7 +93,7 @@ export default function TemplesPage() {
           <button
             type="button"
             onClick={() => setModal({ open: true, mode: 'add', item: null })}
-            className="w-full sm:w-auto min-h-[52px] px-6 py-3 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
             <Plus className="w-5 h-5" />
             <span>கோவில் சேர் / Add Temple</span>
@@ -111,9 +112,9 @@ export default function TemplesPage() {
             return (
               <div
                 key={temple.id}
-                className="bg-white rounded-2xl shadow-sm border-2 border-[#DCEFE0] overflow-hidden flex flex-col"
+                className="bg-white rounded-xl shadow-sm border border-[#DCEFE0] overflow-hidden flex flex-col"
               >
-                <div className="h-52 bg-[#DCEFE0] overflow-hidden">
+                <div className="h-44 bg-[#DCEFE0] overflow-hidden">
                   <img
                     src={resolveMedia(temple.photo || 'temple-amman')}
                     alt={temple.name}
@@ -121,13 +122,13 @@ export default function TemplesPage() {
                   />
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col space-y-3">
+                <div className="p-4 flex-1 flex flex-col space-y-3">
                   <div className="flex items-center gap-2 text-sm font-bold text-[#B8892B]">
                     <Landmark className="w-4 h-4" />
                     <span>மாதிரி தகவல் / Sample text • {festCount} திருவிழா / Festivals</span>
                   </div>
 
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#14532D] leading-snug"><Bi text={temple.name} /></h2>
+                  <h2 className="text-lg sm:text-xl font-bold text-[#14532D] leading-snug"><Bi text={temple.name} /></h2>
 
                   <p className="text-base text-gray-700 line-clamp-3">{temple.description}</p>
 
@@ -143,7 +144,7 @@ export default function TemplesPage() {
                   <div className="mt-auto pt-3 space-y-2">
                     <Link
                       to={`/app/temples/${temple.id}`}
-                      className="w-full min-h-[52px] px-4 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2"
+                      className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2"
                     >
                       <span>பார் & கணக்குகள் / View Temple & Festivals</span>
                       <ArrowRight className="w-5 h-5" />
@@ -154,7 +155,7 @@ export default function TemplesPage() {
                         <button
                           type="button"
                           onClick={() => setModal({ open: true, mode: 'edit', item: temple })}
-                          className="flex-1 min-h-[48px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
+                          className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
                         >
                           <Pencil className="w-4 h-4" />
                           <span>திருத்து / Edit</span>
@@ -162,7 +163,7 @@ export default function TemplesPage() {
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(temple)}
-                          className="flex-1 min-h-[48px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 hover:bg-[#B91C1C] hover:text-white cursor-pointer"
+                          className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 hover:bg-[#B91C1C] hover:text-white cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                           <span>நீக்கு / Delete</span>
@@ -227,7 +228,7 @@ export default function TemplesPage() {
         title="கோவிலை நீக்கவா? / Delete Temple?"
         message={
           deleteTarget
-            ? `"${deleteTarget.name}" கோவிலை நீக்கினால், அதன் திருவிழாக்கள் மற்றும் அனைத்து கோவில்/திருவிழா கணக்குகளும் நீக்கப்படும். தொடரவா? / Deleting this temple will also delete all its festivals and accounts.`
+            ? `"${t(deleteTarget.name)}" கோவிலை நீக்கினால், அதன் திருவிழாக்கள் மற்றும் அனைத்து கோவில்/திருவிழா கணக்குகளும் நீக்கப்படும். தொடரவா? || Deleting "${t(deleteTarget.name)}" will also delete all its festivals and temple accounts. Continue?`
             : ''
         }
         onConfirm={() => {

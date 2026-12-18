@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { t } from '../i18n';
 import FormModal from './FormModal';
 import FormField, { inputClass, textareaClass } from './FormField';
 import ImageUpload from './ImageUpload';
@@ -32,8 +33,8 @@ export default function EntryFormModal({
       setDate(initialEntry.date || getTodayISO());
       setCategory(initialEntry.category || categories[0].value);
       setAmount(String(initialEntry.amount || ''));
-      setPerson(initialEntry.person || '');
-      setDescription(initialEntry.description || '');
+      setPerson(t(initialEntry.person || ''));
+      setDescription(t(initialEntry.description || ''));
       setPhoto(initialEntry.photo || '');
     } else {
       setDate(getTodayISO());
@@ -51,8 +52,8 @@ export default function EntryFormModal({
     ? date !== (initialEntry.date || '') ||
       category !== (initialEntry.category || '') ||
       String(amount) !== String(initialEntry.amount || '') ||
-      person !== (initialEntry.person || '') ||
-      description !== (initialEntry.description || '') ||
+      person !== (t(initialEntry.person || '')) ||
+      description !== (t(initialEntry.description || '')) ||
       photo !== (initialEntry.photo || '')
     : Boolean(amount || person || description || photo);
 

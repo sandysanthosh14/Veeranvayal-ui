@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
 import { Menu, LogOut } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
+import LangToggle from '../components/LangToggle';
 import logoUrl from '../assets/logo.svg';
 import { useAuth } from '../context/AuthContext';
 
@@ -24,10 +25,10 @@ export default function AppLayout() {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="lg:hidden min-h-[48px] px-3.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center gap-2 shrink-0 cursor-pointer"
+              className="lg:hidden min-h-[44px] px-3.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center gap-2 shrink-0 cursor-pointer"
             >
-              <Menu className="w-6 h-6 shrink-0" />
-              <span>பட்டியல்</span>
+              <Menu className="w-5 h-5 shrink-0" />
+              <span>பட்டியல் / Menu</span>
             </button>
 
             <img
@@ -38,7 +39,7 @@ export default function AppLayout() {
 
             <div className="hidden lg:flex items-center gap-3">
               <span className="bg-amber-100 text-[#1F2937] border border-[#B8892B] text-sm font-bold px-3 py-1 rounded-full">
-                DEMO – மாதிரி தகவல்
+                DEMO – மாதிரி தகவல் / Demo data
               </span>
               <span className="text-base font-bold text-[#14532D]">
                 {isAdmin
@@ -48,21 +49,25 @@ export default function AppLayout() {
             </div>
           </div>
 
+          <div className="flex items-center gap-2 shrink-0">
+          <LangToggle className="hidden lg:inline-flex" />
+          <LangToggle dark className="lg:hidden" />
           <button
             type="button"
             onClick={logout}
-            className="min-h-[48px] px-3.5 sm:px-4 rounded-xl border-2 border-[#B91C1C] bg-white text-[#B91C1C] hover:bg-red-50 font-bold flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            className="min-h-[44px] px-3.5 sm:px-4 rounded-xl border border-[#B91C1C] bg-white text-[#B91C1C] hover:bg-red-50 font-bold flex items-center justify-center gap-2 shrink-0 cursor-pointer"
           >
             <LogOut className="w-5 h-5 shrink-0" />
-            <span>வெளியேறு<span className="hidden sm:inline"> / Logout</span></span>
+            <span className="hidden sm:inline">வெளியேறு / Logout</span>
           </button>
+          </div>
         </header>
 
         <div className="no-print lg:hidden bg-amber-100 text-[#1F2937] text-center text-xs font-bold py-1.5 px-3 border-b border-[#B8892B]/40">
-          DEMO – மாதிரி தகவல் • {isAdmin ? 'Admin' : 'View only'}
+          {isAdmin ? 'DEMO – மாதிரி தகவல் • தலைவர் || Demo data • Admin' : 'DEMO – மாதிரி தகவல் • பார்வை மட்டும் || Demo data • View only'}
         </div>
 
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+        <main className="flex-1 min-w-0 p-4 sm:p-5 lg:p-8 max-w-6xl w-full mx-auto">
           <Outlet />
         </main>
       </div>

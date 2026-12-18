@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from 'react';
+import { t } from '../i18n';
 import { Link } from 'react-router-dom';
 import {
   PlusCircle,
@@ -55,8 +56,8 @@ export default function HomePage() {
   useEffect(() => {
     if (!infoModal) return;
     setOpeningBalance(String(data.villageInfo.openingBalance ?? 0));
-    setIntro(data.villageInfo.introduction || '');
-    setHistory(data.villageInfo.history || '');
+    setIntro(t(data.villageInfo.introduction || ''));
+    setHistory(t(data.villageInfo.history || ''));
     setInfoErrors({});
     setInfoSaveError('');
   }, [infoModal, data.villageInfo]);
@@ -119,9 +120,9 @@ export default function HomePage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]">
+        <h1 className="text-xl sm:text-2xl font-bold text-[#14532D]">
           <Bi text="முகப்பு / Home" />
         </h1>
         <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
@@ -131,51 +132,51 @@ export default function HomePage() {
 
       {/* Admin Section at the top */}
       {isAdmin && (
-        <section className="space-y-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-[#B8892B]">
+        <section className="space-y-5 bg-white rounded-xl p-4 sm:p-5 shadow-sm border border-[#B8892B]">
           <div className="p-3.5 rounded-xl bg-amber-50 border border-[#B8892B] flex items-start gap-3 text-base text-[#1F2937]">
-            <Info className="w-6 h-6 text-[#B8892B] shrink-0 mt-0.5" />
+            <Info className="w-5 h-5 text-[#B8892B] shrink-0 mt-0.5" />
             <div>
               <div className="font-bold">
                 மாதிரி சேமிப்பு குறிப்பு / Demo Storage Note:
               </div>
-              <details><summary className="cursor-pointer text-sm font-semibold text-[#14532D] underline">மேலும் படிக்க / Read more</summary><div className="text-sm mt-1">Demo: information is saved only in this browser on this device. Others cannot see your changes, and clearing the browser erases them. (தகவல்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும்.)</div></details>
+              <details><summary className="cursor-pointer text-sm font-semibold text-[#14532D] underline">மேலும் படிக்க / Read more</summary><div className="text-sm mt-1">தகவல்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். மற்றவர்களுக்குத் தெரியாது; உலாவி தரவை அழித்தால் நீங்கிவிடும். || Information is saved only in this browser on this device. Others cannot see your changes, and clearing the browser erases them.</div></details>
             </div>
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-[#14532D] mb-3"><Bi text="விரைவுச் செயல்கள் / Quick Actions" /></h2>
+            <h2 className="text-lg font-bold text-[#14532D] mb-3"><Bi text="விரைவுச் செயல்கள் / Quick Actions" /></h2>
             <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
               <button
                 type="button"
                 onClick={() => setEntryModal({ open: true, type: 'income' })}
-                className="min-h-[64px] px-3 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[50px] px-3 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <PlusCircle className="hidden sm:block w-6 h-6 shrink-0" />
-                <Bi text="வரவு சேர் / Add Income" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
+                <PlusCircle className="hidden sm:block w-5 h-5 shrink-0" />
+                <Bi text="வரவு சேர் / Add Income" className="text-center sm:text-left sm:whitespace-nowrap" />
               </button>
               <button
                 type="button"
                 onClick={() => setEntryModal({ open: true, type: 'expense' })}
-                className="min-h-[64px] px-3 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[50px] px-3 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <MinusCircle className="hidden sm:block w-6 h-6 shrink-0" />
-                <Bi text="செலவு சேர் / Add Expense" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
+                <MinusCircle className="hidden sm:block w-5 h-5 shrink-0" />
+                <Bi text="செலவு சேர் / Add Expense" className="text-center sm:text-left sm:whitespace-nowrap" />
               </button>
               <button
                 type="button"
                 onClick={() => setNoticeModal(true)}
-                className="min-h-[64px] px-3 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[50px] px-3 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <Megaphone className="hidden sm:block w-6 h-6 shrink-0" />
-                <Bi text="அறிவிப்பு சேர் / Add Notice" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
+                <Megaphone className="hidden sm:block w-5 h-5 shrink-0" />
+                <Bi text="அறிவிப்பு சேர் / Add Notice" className="text-center sm:text-left sm:whitespace-nowrap" />
               </button>
               <button
                 type="button"
                 onClick={() => setMeetingModal(true)}
-                className="min-h-[64px] px-3 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="min-h-[50px] px-3 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <CalendarDays className="hidden sm:block w-6 h-6 shrink-0" />
-                <Bi text="கூட்டம் சேர் / Add Meeting" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
+                <CalendarDays className="hidden sm:block w-5 h-5 shrink-0" />
+                <Bi text="கூட்டம் சேர் / Add Meeting" className="text-center sm:text-left sm:whitespace-nowrap" />
               </button>
             </div>
           </div>
@@ -183,7 +184,7 @@ export default function HomePage() {
           {/* Last 5 entries */}
           <div className="space-y-3 pt-2 border-t border-gray-200">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-xl font-bold text-[#1F2937]"><Bi text="சமீபத்திய 5 பதிவுகள் / Last 5 Entries" /></h3>
+              <h3 className="text-lg font-bold text-[#1F2937]"><Bi text="சமீபத்திய 5 பதிவுகள் / Last 5 Entries" /></h3>
               <Link
                 to="/app/accounts"
                 className="min-h-[44px] px-4 py-1.5 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center gap-1.5 hover:bg-[#14532D] hover:text-white"
@@ -232,11 +233,11 @@ export default function HomePage() {
                         className="min-h-[40px] px-3 py-1 rounded-lg border border-[#14532D] text-[#14532D] font-bold text-sm inline-flex items-center gap-1 cursor-pointer"
                       >
                         <ImageIcon className="w-4 h-4" />
-                        <span>பில்</span>
+                        <span>பில் / Bill</span>
                       </button>
                     )}
                     <span
-                      className={`text-lg font-bold whitespace-nowrap ${
+                      className={`text-base font-bold whitespace-nowrap ${
                         e.type === 'income' ? 'text-[#15803D]' : 'text-[#B91C1C]'
                       }`}
                     >
@@ -252,18 +253,18 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => setInfoModal(true)}
-              className="w-full sm:w-auto min-h-[52px] px-5 py-2.5 rounded-xl border-2 border-[#14532D] bg-[#DCEFE0]/60 hover:bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl border border-[#14532D] bg-[#DCEFE0]/60 hover:bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <Pencil className="w-5 h-5 shrink-0" />
-              <Bi text="அறிமுகம், வரலாறு & ஆரம்ப இருப்பு திருத்து / Edit Intro & Opening Balance" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
+              <Bi text="அறிமுகம், வரலாறு & ஆரம்ப இருப்பு திருத்து / Edit Intro & Opening Balance" className="text-center sm:text-left sm:whitespace-nowrap" />
             </button>
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="w-full sm:w-auto min-h-[52px] px-5 py-2.5 rounded-xl border-2 border-[#B91C1C] bg-red-50 hover:bg-[#B91C1C] hover:text-white text-[#B91C1C] font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl border border-[#B91C1C] bg-red-50 hover:bg-[#B91C1C] hover:text-white text-[#B91C1C] font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <RotateCcw className="w-5 h-5 shrink-0" />
-              <Bi text="மாதிரி தகவல்களை மீட்டமை / Reset Demo Data" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
+              <Bi text="மாதிரி தகவல்களை மீட்டமை / Reset Demo Data" className="text-center sm:text-left sm:whitespace-nowrap" />
             </button>
           </div>
         </section>
@@ -296,9 +297,9 @@ export default function HomePage() {
 
       {/* Upcoming events & Latest notices */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="bg-white rounded-2xl p-5 shadow-sm border border-gray-200 space-y-4">
+        <section className="bg-white rounded-xl p-4 shadow-sm border border-gray-200 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="எதிர்வரும் நிகழ்வுகள் / Upcoming Events" /></h2>
+            <h2 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text="எதிர்வரும் நிகழ்வுகள் / Upcoming Events" /></h2>
           </div>
 
           {upcomingFestivals.length === 0 && upcomingMeetings.length === 0 ? (
@@ -317,7 +318,7 @@ export default function HomePage() {
                     <Sparkles className="w-4 h-4" />
                     <span>திருவிழா / Festival • {formatDate(f.date)}</span>
                   </div>
-                  <div className="text-lg font-bold text-[#14532D] mt-1"><Bi text={f.name} /></div>
+                  <div className="text-base font-bold text-[#14532D] mt-1"><Bi text={f.name} /></div>
                 </Link>
               ))}
               {upcomingMeetings.map((m) => (
@@ -330,7 +331,7 @@ export default function HomePage() {
                     <CalendarDays className="w-4 h-4" />
                     <span>கூட்டம் / Meeting • {formatDate(m.date)}</span>
                   </div>
-                  <div className="text-lg font-bold text-[#1F2937] mt-1"><Bi text={m.name} /></div>
+                  <div className="text-base font-bold text-[#1F2937] mt-1"><Bi text={m.name} /></div>
                   <div className="text-sm text-gray-600">{m.place}</div>
                 </Link>
               ))}
@@ -338,14 +339,14 @@ export default function HomePage() {
           )}
         </section>
 
-        <section className="bg-white rounded-2xl p-5 shadow-sm border border-gray-200 space-y-4">
+        <section className="bg-white rounded-xl p-4 shadow-sm border border-gray-200 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="சமீபத்திய அறிவிப்புகள் / Latest Notices" /></h2>
+            <h2 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text="சமீபத்திய அறிவிப்புகள் / Latest Notices" /></h2>
             <Link
               to="/app/notices"
               className="text-base font-bold text-[#14532D] hover:underline inline-flex items-center gap-1"
             >
-              <span>அனைத்தும்</span>
+              <span>அனைத்தும் / View all</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -361,7 +362,7 @@ export default function HomePage() {
                   </span>
                   <span className="text-gray-600">{formatDate(n.date)}</span>
                 </div>
-                <div className="text-lg font-bold text-[#1F2937]"><Bi text={n.title} /></div>
+                <div className="text-base font-bold text-[#1F2937]"><Bi text={n.title} /></div>
                 <p className="text-base text-gray-700 line-clamp-2">{n.description}</p>
               </div>
             ))}
@@ -370,9 +371,9 @@ export default function HomePage() {
       </div>
 
       {/* Introduction & History */}
-      <section className="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 space-y-5">
+      <section className="bg-white rounded-xl p-5 shadow-sm border border-gray-200 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="ஊர் அறிமுகம் மற்றும் வரலாறு / Introduction & History" /></h2>
+          <h2 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text="ஊர் அறிமுகம் மற்றும் வரலாறு / Introduction & History" /></h2>
           <span className="bg-amber-100 text-[#1F2937] text-xs font-bold px-3 py-1 rounded-full">
             மாதிரி தகவல் / Sample text
           </span>
@@ -380,14 +381,14 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <h3 className="text-xl font-bold text-[#1F2937]"><Bi text="அறிமுகம் / Introduction" /></h3>
-            <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
+            <h3 className="text-lg font-bold text-[#1F2937]"><Bi text="அறிமுகம் / Introduction" /></h3>
+            <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
               {data.villageInfo.introduction}
             </p>
           </div>
           <div className="space-y-2">
-            <h3 className="text-xl font-bold text-[#1F2937]"><Bi text="வரலாறு / History" /></h3>
-            <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
+            <h3 className="text-lg font-bold text-[#1F2937]"><Bi text="வரலாறு / History" /></h3>
+            <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
               {data.villageInfo.history}
             </p>
           </div>
@@ -398,12 +399,12 @@ export default function HomePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="ஊர் படங்கள் / Village Photos" /></h2>
+            <h2 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text="ஊர் படங்கள் / Village Photos" /></h2>
             <p className="text-sm font-bold text-gray-600">மாதிரி படங்கள் / Sample photos</p>
           </div>
           <Link
             to="/app/gallery"
-            className="min-h-[48px] px-4 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center gap-2 hover:bg-[#14532D] hover:text-white"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center gap-2 hover:bg-[#14532D] hover:text-white"
           >
             <span>அனைத்து படங்கள் / View Gallery</span>
             <ArrowRight className="w-4 h-4" />
@@ -416,7 +417,7 @@ export default function HomePage() {
               key={p.id}
               type="button"
               onClick={() => setViewer({ open: true, src: p.image, title: p.title })}
-              className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 text-left cursor-pointer group"
+              className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-200 text-left cursor-pointer group"
             >
               <div className="h-48 overflow-hidden bg-[#DCEFE0]">
                 <img

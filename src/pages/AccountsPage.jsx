@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { t } from '../i18n';
 import {
   PlusCircle,
   MinusCircle,
@@ -128,7 +129,7 @@ export default function AccountsPage() {
       label: 'தொகை / Amount',
       render: (row) => (
         <span
-          className={`whitespace-nowrap font-bold text-lg ${
+          className={`whitespace-nowrap font-bold text-base ${
             row.type === 'income' ? 'text-[#15803D]' : 'text-[#B91C1C]'
           }`}
         >
@@ -150,7 +151,7 @@ export default function AccountsPage() {
                 title: `${row.type === 'income' ? 'ரசீது / Receipt' : 'பில் / Bill'} – ${formatMoney(row.amount)}`,
               })
             }
-            className="min-h-[44px] px-3 py-1.5 rounded-xl border border-[#14532D] bg-[#DCEFE0]/50 hover:bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[40px] px-2.5 py-1 whitespace-nowrap rounded-xl border border-[#14532D] bg-[#DCEFE0]/50 hover:bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <ImageIcon className="w-4 h-4" />
             <span>பார் / View</span>
@@ -163,11 +164,11 @@ export default function AccountsPage() {
       key: 'actions',
       label: 'செயல் / Actions',
       render: (row) => (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-nowrap gap-1.5">
           <button
             type="button"
             onClick={() => setViewEntry(row)}
-            className="min-h-[44px] px-3 py-1.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-[#1F2937] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[40px] px-2.5 py-1 whitespace-nowrap rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-[#1F2937] font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Eye className="w-4 h-4" />
             <span>பார் / View</span>
@@ -179,7 +180,7 @@ export default function AccountsPage() {
                 onClick={() =>
                   setFormModal({ open: true, mode: 'edit', type: row.type, entry: row })
                 }
-                className="min-h-[44px] px-3 py-1.5 rounded-xl border border-[#14532D] bg-[#DCEFE0] hover:bg-[#14532D] hover:text-white text-[#14532D] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[40px] px-2.5 py-1 whitespace-nowrap rounded-xl border border-[#14532D] bg-[#DCEFE0] hover:bg-[#14532D] hover:text-white text-[#14532D] font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Pencil className="w-4 h-4" />
                 <span>திருத்து / Edit</span>
@@ -187,7 +188,7 @@ export default function AccountsPage() {
               <button
                 type="button"
                 onClick={() => setDeleteTarget(row)}
-                className="min-h-[44px] px-3 py-1.5 rounded-xl border border-[#B91C1C] bg-red-50 hover:bg-[#B91C1C] hover:text-white text-[#B91C1C] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[40px] px-2.5 py-1 whitespace-nowrap rounded-xl border border-[#B91C1C] bg-red-50 hover:bg-[#B91C1C] hover:text-white text-[#B91C1C] font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>நீக்கு / Delete</span>
@@ -203,7 +204,7 @@ export default function AccountsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="வரவு செலவு / Income & Expense" /></h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="வரவு செலவு / Income & Expense" /></h1>
           <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
             ஊர் பொது வரவு செலவு கணக்குகள் • Village public accounts
           </p>
@@ -216,20 +217,20 @@ export default function AccountsPage() {
               onClick={() =>
                 setFormModal({ open: true, mode: 'add', type: 'income', entry: null })
               }
-              className="min-h-[60px] px-2 sm:px-6 py-3 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+              className="min-h-[44px] px-2 sm:px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
-              <PlusCircle className="hidden sm:block w-6 h-6 shrink-0" />
-              <Bi text="+ வரவு சேர் / Add Income" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
+              <PlusCircle className="hidden sm:block w-5 h-5 shrink-0" />
+              <Bi text="+ வரவு சேர் / Add Income" className="text-center sm:text-left sm:whitespace-nowrap" />
             </button>
             <button
               type="button"
               onClick={() =>
                 setFormModal({ open: true, mode: 'add', type: 'expense', entry: null })
               }
-              className="min-h-[60px] px-2 sm:px-6 py-3 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+              className="min-h-[44px] px-2 sm:px-4 py-2 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
-              <MinusCircle className="hidden sm:block w-6 h-6 shrink-0" />
-              <Bi text="+ செலவு சேர் / Add Expense" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
+              <MinusCircle className="hidden sm:block w-5 h-5 shrink-0" />
+              <Bi text="+ செலவு சேர் / Add Expense" className="text-center sm:text-left sm:whitespace-nowrap" />
             </button>
           </div>
         )}
@@ -237,8 +238,8 @@ export default function AccountsPage() {
 
       {/* Notice: records only */}
       <div className="p-4 rounded-xl bg-[#DCEFE0]/70 border border-[#14532D]/30 flex items-center gap-3">
-        <Info className="w-6 h-6 text-[#14532D] shrink-0" />
-        <p className="text-[15px] font-semibold text-[#14532D] leading-snug"><Bi text="இந்த இணையதளம் கணக்குகளைப் பதிவு செய்ய மட்டுமே. இதன் வழியாக பணம் வசூலிக்கவோ அனுப்பவோ முடியாது. / This website only records accounts. It does not collect or send money." size="0.9em" /></p>
+        <Info className="w-5 h-5 text-[#14532D] shrink-0" />
+        <p className="text-sm font-semibold text-[#14532D] leading-snug"><Bi text="இந்த இணையதளம் கணக்குகளைப் பதிவு செய்ய மட்டுமே. இதன் வழியாக பணம் வசூலிக்கவோ அனுப்பவோ முடியாது. / This website only records accounts. It does not collect or send money." /></p>
       </div>
 
       {/* Summary Cards */}
@@ -274,7 +275,7 @@ export default function AccountsPage() {
       </div>
 
       {/* Filters (only search, Year, All / Income / Expense) */}
-      <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+      <div className="bg-white rounded-xl p-4 sm:p-4 shadow-sm border border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
         <SearchBar
           value={search}
           onChange={setSearch}
@@ -290,7 +291,7 @@ export default function AccountsPage() {
             id="accounts-year"
             value={yearFilter}
             onChange={(e) => setYearFilter(e.target.value)}
-            className="w-full min-h-[52px] px-4 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-[#1F2937] text-lg font-semibold focus:outline-none focus:border-[#14532D]"
+            className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-[#1F2937] text-base font-semibold focus:outline-none focus:border-[#14532D]"
           >
             <option value="all">அனைத்து ஆண்டுகள் / All Years</option>
             {years.map((y) => (
@@ -315,7 +316,7 @@ export default function AccountsPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setTypeFilter(tab.id)}
-                className={`min-h-[52px] px-3 py-2 rounded-xl font-bold text-base border-2 transition-colors cursor-pointer ${
+                className={`min-h-[44px] px-3 py-2 rounded-xl font-bold text-base border transition-colors cursor-pointer ${
                   typeFilter === tab.id
                     ? 'bg-[#14532D] border-[#14532D] text-white'
                     : 'bg-white border-gray-300 text-[#1F2937] hover:bg-[#DCEFE0]/50'
@@ -351,12 +352,12 @@ export default function AccountsPage() {
                   >
                     {row.type === 'income' ? 'வரவு / Income' : 'செலவு / Expense'}
                   </span>
-                  <div className="text-lg font-bold text-[#1F2937] mt-1">
-                    <Bi text={getCategoryLabel(row.category)} size="0.7em" />
+                  <div className="text-base font-bold text-[#1F2937] mt-1">
+                    <Bi text={getCategoryLabel(row.category)} />
                   </div>
                 </div>
                 <div
-                  className={`text-xl font-bold whitespace-nowrap ${
+                  className={`text-lg font-bold whitespace-nowrap ${
                     row.type === 'income' ? 'text-[#15803D]' : 'text-[#B91C1C]'
                   }`}
                 >
@@ -378,7 +379,7 @@ export default function AccountsPage() {
                 <button
                   type="button"
                   onClick={() => setViewEntry(row)}
-                  className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl border border-gray-300 bg-white font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 basis-[calc(50%-0.25rem)] min-h-[44px] px-3 py-2 rounded-xl border border-gray-300 bg-white font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Eye className="w-4 h-4" />
                   <span>பார் / View</span>
@@ -393,7 +394,7 @@ export default function AccountsPage() {
                         title: `${row.type === 'income' ? 'ரசீது / Receipt' : 'பில் / Bill'} – ${formatMoney(row.amount)}`,
                       })
                     }
-                    className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl border border-[#14532D] bg-[#DCEFE0]/50 text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 basis-[calc(50%-0.25rem)] min-h-[44px] px-3 py-2 rounded-xl border border-[#14532D] bg-[#DCEFE0]/50 text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <ImageIcon className="w-4 h-4" />
                     <span>பில் படம் / Bill</span>
@@ -406,7 +407,7 @@ export default function AccountsPage() {
                       onClick={() =>
                         setFormModal({ open: true, mode: 'edit', type: row.type, entry: row })
                       }
-                      className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 basis-[calc(50%-0.25rem)] min-h-[44px] px-3 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Pencil className="w-4 h-4" />
                       <span>திருத்து / Edit</span>
@@ -414,7 +415,7 @@ export default function AccountsPage() {
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(row)}
-                      className="flex-1 basis-[calc(50%-0.25rem)] min-h-[48px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 basis-[calc(50%-0.25rem)] min-h-[44px] px-3 py-2 rounded-xl bg-red-50 border border-[#B91C1C] text-[#B91C1C] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                       <span>நீக்கு / Delete</span>
@@ -431,7 +432,7 @@ export default function AccountsPage() {
         <button
           type="button"
           onClick={() => setVisible((v) => v + 15)}
-          className="w-full min-h-[56px] px-5 py-3 rounded-xl border-2 border-[#14532D] bg-white hover:bg-[#DCEFE0] text-[#14532D] font-bold cursor-pointer"
+          className="w-full min-h-[46px] px-5 py-3 rounded-xl border border-[#14532D] bg-white hover:bg-[#DCEFE0] text-[#14532D] font-bold cursor-pointer"
         >
           மேலும் காட்டு / Show more ({filteredEntries.length - visible})
         </button>
@@ -460,11 +461,11 @@ export default function AccountsPage() {
         }
       >
         {viewEntry && (
-          <div className="space-y-4 text-lg">
+          <div className="space-y-4 text-base">
             <div className="p-4 rounded-xl bg-[#FBF7EC] border border-[#B8892B]/50 flex items-center justify-between gap-3">
               <span className="font-bold">தொகை / Amount</span>
               <span
-                className={`text-2xl font-bold ${
+                className={`text-xl font-bold ${
                   viewEntry.type === 'income' ? 'text-[#15803D]' : 'text-[#B91C1C]'
                 }`}
               >
@@ -528,7 +529,7 @@ export default function AccountsPage() {
         title="பதிவை நீக்கவா? / Delete Entry?"
         message={
           deleteTarget
-            ? `இந்த பதிவை நீக்கவா? ${formatMoney(deleteTarget.amount)} – ${deleteTarget.category} (${deleteTarget.person})`
+            ? `இந்த பதிவை நீக்கவா? ${formatMoney(deleteTarget.amount)} – ${getCategoryLabel(deleteTarget.category)} (${t(deleteTarget.person)}) || Delete this entry? ${formatMoney(deleteTarget.amount)} – ${getCategoryLabel(deleteTarget.category)} (${t(deleteTarget.person)})`
             : ''
         }
         onConfirm={() => {

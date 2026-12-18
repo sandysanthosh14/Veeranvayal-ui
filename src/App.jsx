@@ -1,6 +1,7 @@
 import { HashRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { DataProvider, useData } from './context/DataContext';
+import { LangProvider } from './i18n/LangContext';
 import Notification from './components/Notification';
 import PublicLayout from './layouts/PublicLayout';
 import AppLayout from './layouts/AppLayout';
@@ -56,9 +57,11 @@ export default function App() {
   return (
     <AuthProvider>
       <DataProvider>
-        <HashRouter>
-          <AppRoutes />
-        </HashRouter>
+        <LangProvider>
+          <HashRouter>
+            <AppRoutes />
+          </HashRouter>
+        </LangProvider>
       </DataProvider>
     </AuthProvider>
   );

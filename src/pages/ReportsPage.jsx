@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Printer, FileDown, Info } from 'lucide-react';
+import { t } from '../i18n';
 import { useData } from '../context/DataContext';
 import {
   getAvailableYears,
@@ -82,13 +83,13 @@ export default function ReportsPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Print-only letterhead */}
       <div className="print-only border-b-2 border-[#14532D] pb-3 mb-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold"><Bi text={data.villageInfo.name} /></h1>
-            <p className="text-sm">{data.villageInfo.tagline} • DEMO – மாதிரி தகவல்</p>
+            <h1 className="text-xl font-bold"><Bi text={data.villageInfo.name} /></h1>
+            <p className="text-sm">{t(data.villageInfo.tagline)} • DEMO – மாதிரி தகவல் / Demo data</p>
           </div>
           <div className="text-right text-sm">
             <div>
@@ -105,7 +106,7 @@ export default function ReportsPage() {
       {/* Screen Header + Controls */}
       <div className="no-print flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="அறிக்கைகள் / Reports" /></h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="அறிக்கைகள் / Reports" /></h1>
           <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
             ஆண்டு வாரியான மற்றும் வகை வாரியான கணக்கு அறிக்கைகள் • Annual & category summaries
           </p>
@@ -115,33 +116,33 @@ export default function ReportsPage() {
           <button
             type="button"
             onClick={handlePrint}
-            className="min-h-[52px] px-3 sm:px-5 py-2.5 rounded-xl border-2 border-[#14532D] bg-white hover:bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-2 cursor-pointer"
+            className="min-h-[44px] px-3 sm:px-4 py-2 rounded-xl border border-[#14532D] bg-white hover:bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
             <Printer className="hidden sm:block w-5 h-5" />
-            <Bi text="அச்சிடு / Print" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
+            <Bi text="அச்சிடு / Print" className="text-center sm:text-left sm:whitespace-nowrap" />
           </button>
           <button
             type="button"
             onClick={handleDownloadPdf}
-            className="min-h-[52px] px-3 sm:px-5 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+            className="min-h-[44px] px-3 sm:px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
             <FileDown className="hidden sm:block w-5 h-5" />
-            <Bi text="PDF பதிவிறக்கு / Download PDF" size="0.72em" className="text-center sm:text-left sm:whitespace-nowrap" />
+            <Bi text="PDF பதிவிறக்கு / Download PDF" className="text-center sm:text-left sm:whitespace-nowrap" />
           </button>
         </div>
       </div>
 
       {pdfHint && (
-        <div className="no-print p-4 rounded-xl bg-amber-50 border-2 border-[#B8892B] flex items-center gap-3">
-          <Info className="w-6 h-6 text-[#B8892B] shrink-0" />
-          <p className="text-lg font-bold text-[#1F2937]">
+        <div className="no-print p-4 rounded-xl bg-amber-50 border border-[#B8892B] flex items-center gap-3">
+          <Info className="w-5 h-5 text-[#B8892B] shrink-0" />
+          <p className="text-base font-bold text-[#1F2937]">
             Printer-ல் &lsquo;Save as PDF&rsquo; தேர்வு செய்யவும் / Choose &ldquo;Save as PDF&rdquo; as the Printer destination.
           </p>
         </div>
       )}
 
       {/* Year selector */}
-      <div className="no-print bg-white rounded-2xl p-4 shadow-sm border border-gray-200 max-w-sm">
+      <div className="no-print bg-white rounded-xl p-4 shadow-sm border border-gray-200 max-w-sm">
         <label htmlFor="report-year" className="block text-base font-bold text-[#1F2937] mb-1.5">
           ஆண்டு தேர்வு / Select Year
         </label>
@@ -149,7 +150,7 @@ export default function ReportsPage() {
           id="report-year"
           value={selectedYear}
           onChange={(e) => setSelectedYear(e.target.value)}
-          className="w-full min-h-[52px] px-4 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-[#1F2937] text-lg font-bold focus:outline-none focus:border-[#14532D]"
+          className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-[#1F2937] text-base font-bold focus:outline-none focus:border-[#14532D]"
         >
           <option value="all">அனைத்து ஆண்டுகள் / All Years</option>
           {years.map((y) => (
@@ -162,35 +163,35 @@ export default function ReportsPage() {
 
       {/* Selected Period Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="print-card bg-white rounded-2xl p-4 border-2 border-[#B8892B]/50">
+        <div className="print-card bg-white rounded-xl p-4 border border-[#B8892B]/50">
           <div className="text-sm font-bold text-gray-600">ஆரம்ப இருப்பு / Opening Balance</div>
-          <div className="text-2xl font-bold text-[#1F2937] mt-1">
+          <div className="text-xl font-bold text-[#1F2937] mt-1">
             {formatMoney(summary.openingBalance)}
           </div>
         </div>
-        <div className="print-card bg-white rounded-2xl p-4 border-2 border-[#15803D]/30">
+        <div className="print-card bg-white rounded-xl p-4 border border-[#15803D]/30">
           <div className="text-sm font-bold text-gray-600">மொத்த வரவு / Total Income</div>
-          <div className="text-2xl font-bold text-[#15803D] mt-1">
+          <div className="text-xl font-bold text-[#15803D] mt-1">
             + {formatMoney(summary.totalIncome)}
           </div>
         </div>
-        <div className="print-card bg-white rounded-2xl p-4 border-2 border-[#B91C1C]/30">
+        <div className="print-card bg-white rounded-xl p-4 border border-[#B91C1C]/30">
           <div className="text-sm font-bold text-gray-600">மொத்த செலவு / Total Expense</div>
-          <div className="text-2xl font-bold text-[#B91C1C] mt-1">
+          <div className="text-xl font-bold text-[#B91C1C] mt-1">
             − {formatMoney(summary.totalExpense)}
           </div>
         </div>
-        <div className="print-card bg-[#DCEFE0] rounded-2xl p-4 border-2 border-[#14532D]">
+        <div className="print-card bg-[#DCEFE0] rounded-xl p-4 border border-[#14532D]">
           <div className="text-sm font-bold text-[#14532D]">இறுதி கையிருப்பு / Closing Balance</div>
-          <div className="text-2xl font-bold text-[#14532D] mt-1">
+          <div className="text-xl font-bold text-[#14532D] mt-1">
             {formatMoney(summary.closingBalance)}
           </div>
         </div>
       </div>
 
       {/* 1. Year-wise Income and Expense */}
-      <section className="print-card bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-200 space-y-4">
-        <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="1. ஆண்டு வாரியான வரவு செலவு / Year-wise Income & Expense" /></h2>
+      <section className="print-card bg-white rounded-xl p-4 sm:p-4 shadow-sm border border-gray-200 space-y-4">
+        <h2 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text="1. ஆண்டு வாரியான வரவு செலவு / Year-wise Income & Expense" /></h2>
         <div className="hidden md:block print-show overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -225,24 +226,24 @@ export default function ReportsPage() {
           {yearlyRows.map((row) => (
             <div key={row.year} className="p-4 rounded-xl bg-[#FBF7EC] border border-[#B8892B]/50 space-y-2">
               <div className="flex items-center justify-between border-b border-gray-200 pb-2">
-                <span className="text-xl font-bold text-[#14532D]"><Bi text={`ஆண்டு ${row.year} / Year ${row.year}`} /></span>
-                <span className="text-lg font-bold text-[#14532D]">{formatMoney(row.closingBalance)}</span>
+                <span className="text-lg font-bold text-[#14532D]"><Bi text={`ஆண்டு ${row.year} / Year ${row.year}`} /></span>
+                <span className="text-base font-bold text-[#14532D]">{formatMoney(row.closingBalance)}</span>
               </div>
               <div className="grid grid-cols-1 gap-1.5 text-base">
                 <div className="flex justify-between items-start gap-3">
-                  <span className="text-gray-600 font-semibold"><Bi text="ஆரம்ப இருப்பு / Opening" size="0.75em" /></span>
+                  <span className="text-gray-600 font-semibold"><Bi text="ஆரம்ப இருப்பு / Opening" /></span>
                   <span className="font-bold">{formatMoney(row.openingBalance)}</span>
                 </div>
                 <div className="flex justify-between items-start gap-3">
-                  <span className="text-gray-600 font-semibold"><Bi text="வரவு / Income" size="0.75em" /></span>
+                  <span className="text-gray-600 font-semibold"><Bi text="வரவு / Income" /></span>
                   <span className="font-bold text-[#15803D]">+ {formatMoney(row.totalIncome)}</span>
                 </div>
                 <div className="flex justify-between items-start gap-3">
-                  <span className="text-gray-600 font-semibold"><Bi text="செலவு / Expense" size="0.75em" /></span>
+                  <span className="text-gray-600 font-semibold"><Bi text="செலவு / Expense" /></span>
                   <span className="font-bold text-[#B91C1C]">− {formatMoney(row.totalExpense)}</span>
                 </div>
                 <div className="flex justify-between items-start gap-3 pt-1 border-t border-gray-200">
-                  <span className="text-[#14532D] font-bold"><Bi text="இறுதி இருப்பு / Closing" size="0.75em" /></span>
+                  <span className="text-[#14532D] font-bold"><Bi text="இறுதி இருப்பு / Closing" /></span>
                   <span className="font-bold text-[#14532D]">{formatMoney(row.closingBalance)}</span>
                 </div>
               </div>
@@ -252,15 +253,15 @@ export default function ReportsPage() {
       </section>
 
       {/* 2. Category-wise Expenses (with plain CSS bars) */}
-      <section className="print-card bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-200 space-y-4">
-        <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="2. வகை வாரியான செலவுகள் / Category-wise Expenses" /></h2>
+      <section className="print-card bg-white rounded-xl p-4 sm:p-4 shadow-sm border border-gray-200 space-y-4">
+        <h2 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text="2. வகை வாரியான செலவுகள் / Category-wise Expenses" /></h2>
         <BarList items={expenseCategories} />
       </section>
 
       {/* 3. Temple-wise Summary (temple own vs festival columns separated) */}
-      <section className="print-card bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-200 space-y-4">
+      <section className="print-card bg-white rounded-xl p-4 sm:p-4 shadow-sm border border-gray-200 space-y-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="3. கோவில் வாரியான சுருக்கம் / Temple-wise Summary" /></h2>
+          <h2 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text="3. கோவில் வாரியான சுருக்கம் / Temple-wise Summary" /></h2>
           <p className="text-sm text-gray-600 mt-0.5">
             கோவில் கணக்கும் திருவிழா கணக்கும் தனித்தனியாகக் காட்டப்பட்டுள்ளன (இருமுறை கணக்கிடப்படவில்லை) • Temple own accounts and festival accounts are in separate columns.
           </p>
@@ -308,7 +309,7 @@ export default function ReportsPage() {
         <div className="md:hidden no-print space-y-3">
           {templeRows.map((r) => (
             <div key={r.temple.id} className="p-4 rounded-xl bg-[#FBF7EC] border border-[#B8892B]/50 space-y-3">
-              <div className="text-lg font-bold text-[#14532D] border-b border-gray-200 pb-2">
+              <div className="text-base font-bold text-[#14532D] border-b border-gray-200 pb-2">
                 {r.temple.name}
               </div>
               <div className="p-3 rounded-xl bg-white border border-gray-200 space-y-1 text-base">
@@ -347,8 +348,8 @@ export default function ReportsPage() {
       </section>
 
       {/* 4. Festival-wise Summary */}
-      <section className="print-card bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-200 space-y-4">
-        <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="4. திருவிழா வாரியான சுருக்கம் / Festival-wise Summary" /></h2>
+      <section className="print-card bg-white rounded-xl p-4 sm:p-4 shadow-sm border border-gray-200 space-y-4">
+        <h2 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text="4. திருவிழா வாரியான சுருக்கம் / Festival-wise Summary" /></h2>
         {festivalRows.length === 0 ? (
           <p className="text-base text-gray-600">
             தேர்ந்தெடுத்த ஆண்டில் திருவிழாக்கள் இல்லை / No festivals for this period.
@@ -392,7 +393,7 @@ export default function ReportsPage() {
             <div className="md:hidden no-print space-y-3">
               {festivalRows.map((r) => (
                 <div key={r.festival.id} className="p-4 rounded-xl bg-[#FBF7EC] border border-[#B8892B]/50 space-y-2 text-base">
-                  <div className="font-bold text-lg text-[#14532D]">{r.festival.name}</div>
+                  <div className="font-bold text-base text-[#14532D]">{r.festival.name}</div>
                   <div className="text-sm text-gray-700 font-semibold">
                     {r.templeName} • {formatDate(r.festival.date)}
                   </div>

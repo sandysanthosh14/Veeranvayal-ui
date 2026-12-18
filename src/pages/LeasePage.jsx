@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from 'react';
+import { t } from '../i18n';
 import {
   FileText,
   Plus,
@@ -49,8 +50,8 @@ export default function LeasePage() {
   useEffect(() => {
     if (!modal.open) return;
     if (modal.item) {
-      setPropertyName(modal.item.propertyName || '');
-      setPerson(modal.item.person || '');
+      setPropertyName(t(modal.item.propertyName || ''));
+      setPerson(t(modal.item.person || ''));
       setLeaseAmount(String(modal.item.leaseAmount || ''));
       setPaidAmount(String(modal.item.paidAmount ?? '0'));
       setStartDate(modal.item.startDate || today);
@@ -95,8 +96,8 @@ export default function LeasePage() {
   }, [propertyGroups, selectedProperty]);
 
   const isDirty = modal.item
-    ? propertyName !== (modal.item.propertyName || '') ||
-      person !== (modal.item.person || '') ||
+    ? propertyName !== (t(modal.item.propertyName || '')) ||
+      person !== (t(modal.item.person || '')) ||
       String(leaseAmount) !== String(modal.item.leaseAmount || '') ||
       String(paidAmount) !== String(modal.item.paidAmount ?? '') ||
       startDate !== (modal.item.startDate || '') ||
@@ -165,7 +166,7 @@ export default function LeasePage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#14532D]"><Bi text="குத்தகை / Village Leases" /></h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text="குத்தகை / Village Leases" /></h1>
           <p className="text-sm sm:text-base text-gray-600 mt-1 leading-snug">
             குளம், கடைகள் மற்றும் பொது நில குத்தகை விவரங்கள் • Property lease records
           </p>
@@ -175,7 +176,7 @@ export default function LeasePage() {
           <button
             type="button"
             onClick={() => setModal({ open: true, mode: 'add', item: null })}
-            className="w-full sm:w-auto min-h-[52px] px-6 py-3 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
           >
             <Plus className="w-5 h-5" />
             <span>புதிதாக சேர் / Add Lease</span>
@@ -195,7 +196,7 @@ export default function LeasePage() {
             return (
               <div
                 key={group.propertyName}
-                className="bg-white rounded-2xl shadow-sm border-2 border-[#DCEFE0] p-5 flex flex-col justify-between space-y-4"
+                className="bg-white rounded-xl shadow-sm border border-[#DCEFE0] p-4 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -214,7 +215,7 @@ export default function LeasePage() {
                     </span>
                   </div>
 
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#14532D]"><Bi text={group.propertyName} /></h2>
+                  <h2 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text={group.propertyName} /></h2>
 
                   <div className="space-y-1 text-base text-gray-700">
                     <div className="flex items-center gap-2">
@@ -234,19 +235,19 @@ export default function LeasePage() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
                     <div className="p-3 rounded-xl bg-[#FBF7EC] border border-[#B8892B]/40 flex sm:block items-center justify-between">
                       <div className="text-sm sm:text-xs font-bold text-gray-600">மொத்தம் / Total</div>
-                      <div className="text-lg font-bold text-[#1F2937]">
+                      <div className="text-base font-bold text-[#1F2937]">
                         {formatMoney(lease.leaseAmount)}
                       </div>
                     </div>
                     <div className="p-3 rounded-xl bg-[#DCEFE0]/60 border border-[#15803D]/30 flex sm:block items-center justify-between">
                       <div className="text-sm sm:text-xs font-bold text-[#15803D]">செலுத்தியது / Paid</div>
-                      <div className="text-lg font-bold text-[#15803D]">
+                      <div className="text-base font-bold text-[#15803D]">
                         {formatMoney(lease.paidAmount)}
                       </div>
                     </div>
                     <div className="p-3 rounded-xl bg-red-50 border border-[#B91C1C]/30 flex sm:block items-center justify-between">
                       <div className="text-sm sm:text-xs font-bold text-[#B91C1C]">பாக்கி / Pending</div>
-                      <div className="text-lg font-bold text-[#B91C1C]">
+                      <div className="text-base font-bold text-[#B91C1C]">
                         {formatMoney(pending)}
                       </div>
                     </div>
@@ -257,7 +258,7 @@ export default function LeasePage() {
                   <button
                     type="button"
                     onClick={() => setSelectedProperty(group.propertyName)}
-                    className="w-full sm:flex-1 min-h-[52px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full sm:flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Eye className="w-5 h-5" />
                     <span>
@@ -268,7 +269,7 @@ export default function LeasePage() {
                     <button
                       type="button"
                       onClick={() => setModal({ open: true, mode: 'edit', item: lease })}
-                      className="w-full sm:w-auto min-h-[52px] px-4 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#DCEFE0] text-[#14532D] font-bold flex items-center justify-center gap-1.5 hover:bg-[#14532D] hover:text-white cursor-pointer"
                     >
                       <Pencil className="w-4 h-4" />
                       <span>திருத்து / Edit</span>
@@ -285,12 +286,12 @@ export default function LeasePage() {
       <Modal
         open={Boolean(activeGroup)}
         onClose={() => setSelectedProperty(null)}
-        title={activeGroup ? `${activeGroup.propertyName} – குத்தகை விவரம் / Lease History` : ''}
+        title={activeGroup ? `${t(activeGroup.propertyName)} – குத்தகை விவரம் / Lease History` : ''}
         maxWidth="max-w-3xl"
       >
         {activeGroup && (
           <div className="space-y-5">
-            <div className="flex items-center gap-2 text-lg font-bold text-[#14532D]">
+            <div className="flex items-center gap-2 text-base font-bold text-[#14532D]">
               <History className="w-5 h-5" />
               <span>அனைத்து குத்தகை பதிவுகள் / All Leases ({activeGroup.history.length})</span>
             </div>
@@ -301,14 +302,14 @@ export default function LeasePage() {
               return (
                 <div
                   key={item.id}
-                  className={`p-4 rounded-xl border-2 space-y-3 ${
+                  className={`p-4 rounded-xl border space-y-3 ${
                     idx === 0
                       ? 'bg-[#FBF7EC] border-[#14532D]'
                       : 'bg-white border-gray-200'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-bold text-lg text-[#1F2937]">
+                    <span className="font-bold text-base text-[#1F2937]">
                       {item.person}
                     </span>
                     <span
@@ -340,7 +341,7 @@ export default function LeasePage() {
                           setViewer({
                             open: true,
                             src: item.photo,
-                            title: `${item.propertyName} – ஒப்பந்தம் / Agreement`,
+                            title: `${t(item.propertyName)} – ஒப்பந்தம் / Agreement`,
                           })
                         }
                         className="min-h-[44px] px-4 py-1.5 rounded-xl border border-[#14532D] bg-white hover:bg-[#DCEFE0] text-[#14532D] font-bold inline-flex items-center gap-2 cursor-pointer"
@@ -355,7 +356,7 @@ export default function LeasePage() {
                           setViewer({
                             open: true,
                             src: item.photo,
-                            title: `${item.propertyName} – ஒப்பந்தம் / Agreement`,
+                            title: `${t(item.propertyName)} – ஒப்பந்தம் / Agreement`,
                           })
                         }
                         className="mt-2 max-h-48 rounded-lg border border-gray-200 object-contain cursor-pointer bg-white"
@@ -480,7 +481,7 @@ export default function LeasePage() {
           <span className="font-bold text-[#14532D]">
             பாக்கித் தொகை (தானாக கணக்கிடப்படும்) / Pending Amount:
           </span>
-          <span className="text-xl font-bold text-[#B91C1C]">
+          <span className="text-lg font-bold text-[#B91C1C]">
             {formatMoney(computedPreviewPending)}
           </span>
         </div>
@@ -523,7 +524,7 @@ export default function LeasePage() {
         title="குத்தகை பதிவை நீக்கவா? / Delete Lease?"
         message={
           deleteTarget
-            ? `இந்த குத்தகை பதிவை நீக்கவா? ${deleteTarget.propertyName} – ${deleteTarget.person} (${formatMoney(deleteTarget.leaseAmount)})`
+            ? `இந்த குத்தகை பதிவை நீக்கவா? ${t(deleteTarget.propertyName)} – ${t(deleteTarget.person)} (${formatMoney(deleteTarget.leaseAmount)}) || Delete this lease? ${t(deleteTarget.propertyName)} – ${t(deleteTarget.person)} (${formatMoney(deleteTarget.leaseAmount)})`
             : ''
         }
         onConfirm={() => {

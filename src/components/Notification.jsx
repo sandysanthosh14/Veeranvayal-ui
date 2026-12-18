@@ -11,7 +11,7 @@ export default function Notification({ notice, onDismiss }) {
       className="no-print fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-md z-50"
     >
       <div
-        className={`rounded-2xl shadow-xl border-2 px-5 py-4 flex items-center justify-between gap-3 ${
+        className={`rounded-xl shadow-xl border px-5 py-4 flex items-center justify-between gap-3 ${
           isError
             ? 'bg-red-50 border-[#B91C1C] text-[#B91C1C]'
             : 'bg-[#DCEFE0] border-[#14532D] text-[#14532D]'
@@ -19,11 +19,11 @@ export default function Notification({ notice, onDismiss }) {
       >
         <div className="flex items-center gap-3 min-w-0">
           {isError ? (
-            <AlertCircle className="w-6 h-6 shrink-0" />
+            <AlertCircle className="w-5 h-5 shrink-0" />
           ) : (
-            <CheckCircle2 className="w-6 h-6 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 shrink-0" />
           )}
-          <span className="text-lg font-bold leading-snug">{notice.message}</span>
+          <span className="text-base font-bold leading-snug">{notice.message}</span>
         </div>
         <button
           type="button"

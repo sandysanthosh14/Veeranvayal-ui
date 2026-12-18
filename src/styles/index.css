@@ -20,8 +20,8 @@
     background-color: #FBF7EC;
     color: #1F2937;
     font-family: "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
-    font-size: 18px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.5;
     overflow-x: clip;
     max-width: 100%;
   }
@@ -52,7 +52,7 @@
   input,
   select,
   textarea {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   @media (max-width: 639px) {
@@ -61,7 +61,7 @@
     input,
     select,
     textarea {
-      font-size: 17px;
+      font-size: 16px;
     }
   }
 }
@@ -86,3 +86,9 @@
 .kolam-top-border {
   border-top: 3px solid #B8892B;
 }
+
+/* Landing page section headings: gold rule accent */
+.landing h2 { font-family: var(--font-serif); position: relative; padding-bottom: 0.5rem; }
+.landing h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 3px; border-radius: 2px; background: #B8892B; }
+.landing section > .grid > *, .landing section a, .landing article { transition: box-shadow .2s, transform .2s; }
+.landing article:hover { box-shadow: 0 8px 20px rgba(20,83,45,.15); transform: translateY(-2px); }

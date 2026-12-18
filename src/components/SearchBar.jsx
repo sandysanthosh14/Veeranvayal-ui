@@ -16,7 +16,7 @@ export default function SearchBar({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full min-h-[52px] pl-11 pr-12 py-2.5 rounded-xl border-2 border-gray-300 bg-white text-[#1F2937] text-lg focus:outline-none focus:border-[#14532D]"
+          className="w-full min-h-[44px] pl-11 pr-12 py-2.5 rounded-xl border border-gray-300 bg-white text-[#1F2937] text-base focus:outline-none focus:border-[#14532D]"
         />
         {value && (
           <button
