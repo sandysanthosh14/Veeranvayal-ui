@@ -15,6 +15,12 @@ import {
   Info,
   Sparkles,
   Image as ImageIcon,
+  Users,
+  IndianRupee,
+  FileText,
+  Landmark,
+  Images,
+  BarChart3,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
@@ -233,7 +239,7 @@ export default function HomePage() {
                       </span>
                     </div>
                     <div className="font-bold text-[#1F2937]">
-                      {getCategoryLabel(e.category)} – {e.person}
+                      <Bi text={getCategoryLabel(e.category)} /> – <Bi text={e.person} />
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -326,7 +332,7 @@ export default function HomePage() {
                     <span>கூட்டம் / Meeting • {formatDate(m.date)}</span>
                   </div>
                   <div className="text-base font-bold text-[#1F2937] mt-1"><Bi text={m.name} /></div>
-                  <div className="text-sm text-gray-600">{m.place}</div>
+                  <div className="text-sm text-gray-600"><Bi text={m.place} /></div>
                 </Link>
               ))}
             </div>
@@ -357,12 +363,43 @@ export default function HomePage() {
                   <span className="text-gray-600">{formatDate(n.date)}</span>
                 </div>
                 <div className="text-base font-bold text-[#1F2937]"><Bi text={n.title} /></div>
-                <p className="text-base text-gray-700 line-clamp-2">{n.description}</p>
+                <p className="text-base text-gray-700 line-clamp-2"><Bi text={n.description} /></p>
               </div>
             ))}
           </div>
         </section>
       </div>
+
+      {/* Quick Access to all Village Modules (1-tap from Home) */}
+      <section className="space-y-3">
+        <h2 className="text-lg sm:text-xl font-bold text-[#14532D]">
+          <Bi text="அனைத்து ஊர் பகுதிகள் / All Village Sections" />
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          {[
+            { to: '/app/accounts', icon: IndianRupee, label: 'வரவு செலவு / Accounts' },
+            { to: '/app/lease', icon: FileText, label: 'குத்தகை / Lease' },
+            { to: '/app/temples', icon: Landmark, label: 'கோவில் / Temples' },
+            { to: '/app/meetings', icon: CalendarDays, label: 'கூட்டங்கள் / Meetings' },
+            { to: '/app/notices', icon: Megaphone, label: 'அறிவிப்புகள் / Notices' },
+            { to: '/app/gallery', icon: Images, label: 'படங்கள் & மேப் / Gallery' },
+            { to: '/app/committee', icon: Users, label: 'நிர்வாகிகள் / Committee' },
+            { to: '/app/reports', icon: BarChart3, label: 'அறிக்கைகள் / Reports' },
+          ].map((tile) => {
+            const Icon = tile.icon;
+            return (
+              <Link
+                key={tile.to}
+                to={tile.to}
+                className="min-h-[76px] p-3 rounded-xl bg-white border border-[#14532D]/25 hover:bg-[#DCEFE0] text-[#14532D] font-bold flex flex-col items-center justify-center gap-1.5 text-center shadow-sm transition-colors"
+              >
+                <Icon className="w-6 h-6 shrink-0" />
+                <span className="text-sm leading-tight"><Bi text={tile.label} /></span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Introduction & History */}
       <section className="bg-white rounded-xl p-5 shadow-sm border border-gray-200 space-y-5">
@@ -377,13 +414,13 @@ export default function HomePage() {
           <div className="space-y-2">
             <h3 className="text-lg font-bold text-[#1F2937]"><Bi text="அறிமுகம் / Introduction" /></h3>
             <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
-              {data.villageInfo.introduction}
+              <Bi text={data.villageInfo.introduction} />
             </p>
           </div>
           <div className="space-y-2">
             <h3 className="text-lg font-bold text-[#1F2937]"><Bi text="வரலாறு / History" /></h3>
             <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
-              {data.villageInfo.history}
+              <Bi text={data.villageInfo.history} />
             </p>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link, Navigate } from 'react-router-dom';
-import { ShieldCheck, Users, LogIn, Sparkles, ArrowLeft, AlertTriangle } from 'lucide-react';
+import { ShieldCheck, Users, LogIn, Sparkles, ArrowLeft, AlertTriangle, Eye, EyeOff, Zap } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { inputClass } from '../components/FormField';
 import Bi from '../components/Bi';
@@ -12,11 +12,13 @@ export default function LoginPage({ mode = 'village' }) {
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
     setUsername('');
     setPassword('');
+    setShowPass(false);
     setError('');
   }, [mode]);
 
@@ -31,6 +33,13 @@ export default function LoginPage({ mode = 'village' }) {
     setUsername(demoUser);
     setPassword(demoPass);
     setError('');
+  };
+
+  const handleOneTapDemo = () => {
+    const res = login(demoUser, demoPass);
+    if (res.ok) {
+      navigate('/app/home', { replace: true });
+    }
   };
 
   const handleSubmit = (e) => {
@@ -84,6 +93,16 @@ export default function LoginPage({ mode = 'village' }) {
             </div>
           </div>
 
+          {/* 1-Tap Quick Entry for Elderly / Demo Users */}
+          <button
+            type="button"
+            onClick={handleOneTapDemo}
+            className="w-full min-h-[56px] px-5 py-3 rounded-xl bg-[#15803D] hover:bg-[#14532D] text-white text-lg font-bold flex items-center justify-center gap-2.5 shadow-md cursor-pointer"
+          >
+            <Zap className="w-6 h-6 shrink-0" />
+            <span>உடனே உள்ளே செல் || Instant 1-Tap Login</span>
+          </button>
+
           {/* Demo credentials box + Fill for me */}
           <div className="p-4 rounded-xl bg-[#DCEFE0]/60 border border-[#14532D]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1 text-base">
@@ -100,7 +119,7 @@ export default function LoginPage({ mode = 'village' }) {
             <button
               type="button"
               onClick={handleFill}
-              className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+              className="w-full sm:w-auto min-h-[48px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white font-bold flex items-center justify-center gap-2 shrink-0 cursor-pointer"
             >
               <Sparkles className="w-5 h-5" />
               <span>எனக்காக நிரப்பு / Fill for me</span>
@@ -133,20 +152,30 @@ export default function LoginPage({ mode = 'village' }) {
               <label htmlFor="login-password" className="block text-base font-bold text-[#1F2937]">
                 கடவுச்சொல் / Password
               </label>
-              <input
-                id="login-password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                autoComplete="current-password"
-                className={inputClass}
-              />
+              <div className="relative">
+                <input
+                  id="login-password"
+                  type={showPass ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  autoComplete="current-password"
+                  className={`${inputClass} pr-14`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass((v) => !v)}
+                  aria-label={showPass ? 'Hide password' : 'Show password'}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[42px] px-2.5 rounded-lg text-[#14532D] hover:bg-[#DCEFE0] flex items-center justify-center cursor-pointer"
+                >
+                  {showPass ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
             </div>
 
             <button
               type="submit"
-              className="w-full min-h-[46px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white text-lg font-bold flex items-center justify-center gap-2.5 cursor-pointer"
+              className="w-full min-h-[52px] px-4 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#15803D] text-white text-lg font-bold flex items-center justify-center gap-2.5 cursor-pointer"
             >
               <LogIn className="w-5 h-5" />
               <span>உள்ளே செல் / Login</span>

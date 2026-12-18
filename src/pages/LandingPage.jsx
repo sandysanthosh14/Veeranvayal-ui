@@ -174,7 +174,7 @@ export default function LandingPage() {
               <>
                 <h3 className="text-lg sm:text-xl font-bold text-[#14532D]"><Bi text={nextMeeting.name} /></h3>
                 <p className="text-base font-semibold text-gray-700">
-                  {formatDate(nextMeeting.date)} • {nextMeeting.place}
+                  {formatDate(nextMeeting.date)} • <Bi text={nextMeeting.place} />
                 </p>
               </>
             ) : (
@@ -202,7 +202,7 @@ export default function LandingPage() {
                   <span className="text-gray-600">{formatDate(n.date)}</span>
                 </div>
                 <h3 className="text-lg font-bold text-[#1F2937]"><Bi text={n.title} /></h3>
-                <p className="text-base text-gray-700 line-clamp-3">{n.description}</p>
+                <p className="text-base text-gray-700 line-clamp-3"><Bi text={n.description} /></p>
               </article>
             ))}
           </div>
@@ -220,13 +220,13 @@ export default function LandingPage() {
             <div className="space-y-2">
               <h3 className="text-lg font-bold text-[#1F2937]"><Bi text="அறிமுகம் / Introduction" /></h3>
               <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
-                {data.villageInfo.introduction}
+                <Bi text={data.villageInfo.introduction} />
               </p>
             </div>
             <div className="space-y-2">
               <h3 className="text-lg font-bold text-[#1F2937]"><Bi text="வரலாறு / History" /></h3>
               <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
-                {data.villageInfo.history}
+                <Bi text={data.villageInfo.history} />
               </p>
             </div>
           </div>

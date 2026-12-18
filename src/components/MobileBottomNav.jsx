@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { Home, IndianRupee, FileText, Megaphone, Menu } from 'lucide-react';
 import { useLang } from '../i18n/LangContext';
 
@@ -6,11 +6,13 @@ const BOTTOM_ITEMS = [
   { to: '/app/home', icon: Home, ta: 'முகப்பு', en: 'Home' },
   { to: '/app/accounts', icon: IndianRupee, ta: 'கணக்கு', en: 'Accounts' },
   { to: '/app/lease', icon: FileText, ta: 'குத்தகை', en: 'Lease' },
-  { to: '/app/notices', icon: Megaphone, ta: 'அறிவிப்பு', en: 'Notices' },
+  { to: '/app/notices', icon: Megaphone, ta: 'செய்தி', en: 'Notices' },
 ];
 
 export default function MobileBottomNav({ onOpenMenu }) {
   const { lang } = useLang();
+  const { pathname } = useLocation();
+  const isMoreRoute = !BOTTOM_ITEMS.some((item) => pathname.startsWith(item.to));
 
   return (
     <nav
@@ -32,8 +34,8 @@ export default function MobileBottomNav({ onOpenMenu }) {
                 }`
               }
             >
-              <Icon className="w-5 h-5 shrink-0" />
-              <span className="text-[12px] leading-tight text-center truncate max-w-full">
+              <Icon className="w-6 h-6 shrink-0" />
+              <span className="text-[12px] leading-tight text-center break-words max-w-full">
                 {lang === 'ta' ? item.ta : item.en}
               </span>
             </NavLink>
@@ -43,10 +45,14 @@ export default function MobileBottomNav({ onOpenMenu }) {
         <button
           type="button"
           onClick={onOpenMenu}
-          className="min-h-[58px] px-1 py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[#14532D] hover:bg-[#DCEFE0]/50 font-bold cursor-pointer"
+          className={`min-h-[58px] px-1 py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 font-bold cursor-pointer ${
+            isMoreRoute
+              ? 'bg-[#DCEFE0] text-[#14532D]'
+              : 'text-[#14532D] hover:bg-[#DCEFE0]/50'
+          }`}
         >
-          <Menu className="w-5 h-5 shrink-0" />
-          <span className="text-[12px] leading-tight text-center">
+          <Menu className="w-6 h-6 shrink-0" />
+          <span className="text-[13px] leading-tight text-center">
             {lang === 'ta' ? 'பட்டியல்' : 'Menu'}
           </span>
         </button>

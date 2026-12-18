@@ -4,6 +4,7 @@ import { LogOut } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import MobileBottomNav from '../components/MobileBottomNav';
 import LangToggle from '../components/LangToggle';
+import HelpButton from '../components/HelpButton';
 import Bi from '../components/Bi';
 import logoUrl from '../assets/logo.svg';
 import { useAuth } from '../context/AuthContext';
@@ -28,7 +29,7 @@ export default function AppLayout() {
               <img
                 src={logoUrl}
                 alt="வீரன் வயல்"
-                className="w-9 h-9 rounded-full bg-[#FBF7EC] p-0.5 shrink-0"
+                className="w-10 h-10 rounded-full bg-[#FBF7EC] p-0.5 shrink-0"
               />
               <span className="font-bold text-base text-white truncate">
                 <Bi text="வீரன் வயல் / Veeran Vayal" />
@@ -48,12 +49,14 @@ export default function AppLayout() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden lg:block"><HelpButton /></div>
             <div className="hidden lg:block"><LangToggle /></div>
             <div className="lg:hidden"><LangToggle dark /></div>
             <button
               type="button"
               onClick={logout}
-              className="min-h-[44px] sm:min-h-[48px] px-3 sm:px-4 rounded-xl border border-[#B91C1C] bg-white text-[#B91C1C] hover:bg-red-50 font-bold flex items-center justify-center gap-1.5 shrink-0 cursor-pointer text-sm sm:text-base"
+              aria-label="வெளியேறு / Logout"
+              className="hidden lg:flex min-h-[48px] px-4 rounded-xl border border-[#B91C1C] bg-white text-[#B91C1C] hover:bg-red-50 font-bold items-center justify-center gap-1.5 shrink-0 cursor-pointer text-base"
             >
               <LogOut className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
               <span>வெளியேறு / Logout</span>
@@ -61,8 +64,9 @@ export default function AppLayout() {
           </div>
         </header>
 
-        <div className="no-print lg:hidden bg-amber-100 text-[#1F2937] text-center text-xs font-bold py-1.5 px-3 border-b border-[#B8892B]/40">
-          {isAdmin ? 'DEMO – மாதிரி தகவல் • தலைவர் || Demo data • Admin' : 'DEMO – மாதிரி தகவல் • பார்வை மட்டும் || Demo data • View only'}
+        <div className="no-print lg:hidden bg-amber-50 text-[#1F2937] text-xs font-bold py-1.5 px-3 border-b border-[#B8892B]/40 flex items-center justify-between gap-2">
+          <span>{isAdmin ? 'DEMO – மாதிரி தகவல் • தலைவர் || Demo data • Admin' : 'DEMO – மாதிரி தகவல் • பார்வை மட்டும் || Demo data • View only'}</span>
+          <HelpButton />
         </div>
 
         <main className="flex-1 min-w-0 p-3.5 sm:p-5 lg:p-8 pb-24 lg:pb-8 max-w-6xl w-full mx-auto">

@@ -329,6 +329,26 @@ export default function AccountsPage() {
         </div>
       </div>
 
+      {/* Entries List Header + Clear Filters */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="text-base font-bold text-[#14532D]">
+          <span>மொத்தம் {filteredEntries.length} பதிவுகள் || Showing {filteredEntries.length} entries</span>
+        </div>
+        {(search || yearFilter !== 'all' || typeFilter !== 'all') && (
+          <button
+            type="button"
+            onClick={() => {
+              setSearch('');
+              setYearFilter('all');
+              setTypeFilter('all');
+            }}
+            className="min-h-[42px] px-3.5 py-1.5 rounded-xl border border-[#14532D] bg-[#DCEFE0] text-[#14532D] font-bold text-sm cursor-pointer hover:bg-[#14532D] hover:text-white"
+          >
+            வடிகட்டிகளை அழி / Clear filters
+          </button>
+        )}
+      </div>
+
       {/* Entries List */}
       {filteredEntries.length === 0 ? (
         <EmptyState
@@ -340,7 +360,7 @@ export default function AccountsPage() {
           columns={columns}
           rows={filteredEntries.slice(0, visible)}
           renderMobileCard={(row) => (
-            <div className="space-y-3">
+            <div className="space-y-3" onClick={() => setViewEntry(row)}>
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <span
@@ -366,16 +386,16 @@ export default function AccountsPage() {
               </div>
 
               <div className="space-y-0.5">
-                <div className="text-base font-bold text-[#1F2937]">{row.person}</div>
+                <div className="text-base font-bold text-[#1F2937]"><Bi text={row.person} /></div>
                 <div className="text-sm text-gray-600">
-                  {row.type === 'income' ? 'பெற்றது' : 'கொடுத்தது'} • {formatDate(row.date)}
+                  <Bi text={row.type === 'income' ? 'பெற்றது / Received' : 'கொடுத்தது / Paid'} /> • {formatDate(row.date)}
                 </div>
                 {row.description && (
-                  <div className="text-sm text-gray-600 line-clamp-2">{row.description}</div>
+                  <div className="text-sm text-gray-600 line-clamp-2"><Bi text={row.description} /></div>
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-100">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-100" onClick={(e) => e.stopPropagation()}>
                 <button
                   type="button"
                   onClick={() => setViewEntry(row)}

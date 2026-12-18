@@ -14,6 +14,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import logoUrl from '../assets/logo.svg';
+import TextSizeToggle from './TextSizeToggle';
 import { useLang } from '../i18n/LangContext';
 import { useAuth } from '../context/AuthContext';
 
@@ -67,6 +68,7 @@ export default function Sidebar({ open, onClose }) {
         <span className="text-sm text-[#DCEFE0] font-semibold">
           {isAdmin ? 'தலைவர் – முழு அனுமதி / Admin – Full access' : 'ஊர் மக்கள் – பார்வை மட்டும் / Villager – View only'}
         </span>
+        <TextSizeToggle className="w-full justify-between pt-1" />
       </div>
 
       <nav className="flex-1 overflow-y-auto p-2.5 space-y-1" aria-label="Module Navigation">
@@ -78,7 +80,7 @@ export default function Sidebar({ open, onClose }) {
               to={item.to}
               onClick={onClose}
               className={({ isActive }) =>
-                `min-h-[44px] px-3 py-1.5 rounded-xl flex items-center gap-3 transition-colors ${
+                `min-h-[50px] px-3.5 py-2 rounded-xl flex items-center gap-3 transition-colors ${
                   isActive
                     ? 'bg-[#DCEFE0] text-[#14532D] font-bold shadow-sm'
                     : 'text-white hover:bg-white/10'
@@ -87,18 +89,20 @@ export default function Sidebar({ open, onClose }) {
             >
               <Icon className="w-5 h-5 shrink-0" />
               <div className="leading-snug min-w-0">
-                <div className="text-[15px] font-semibold truncate">{lang === 'ta' ? item.ta : item.en}</div>
+                <div className="text-base font-semibold truncate">{lang === 'ta' ? item.ta : item.en}</div>
               </div>
             </NavLink>
           );
         })}
       </nav>
 
-      <div className="p-2.5 border-t border-white/15 grid grid-cols-1 gap-1.5">
+      <div className="p-3 border-t border-white/15 space-y-2">
+        <TextSizeToggle className="justify-between px-1 pb-1" />
+        <div className="grid grid-cols-1 gap-1.5">
         <Link
           to="/"
           onClick={onClose}
-          className="min-h-[40px] px-2 py-1 rounded-xl border border-white/30 text-white font-semibold flex items-center justify-center gap-1.5 hover:bg-white/10 transition-colors text-center leading-tight"
+          className="min-h-[46px] px-3 py-1.5 rounded-xl border border-white/30 text-white font-semibold flex items-center justify-center gap-2 hover:bg-white/10 transition-colors text-center leading-tight"
         >
           <ExternalLink className="w-4 h-4 shrink-0" />
           <span className="text-sm whitespace-nowrap">பொதுப் பக்கம் / Public page</span>
@@ -109,11 +113,12 @@ export default function Sidebar({ open, onClose }) {
             if (onClose) onClose();
             logout();
           }}
-          className="min-h-[40px] px-2 py-1 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          className="min-h-[46px] px-3 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
           <LogOut className="w-4 h-4 shrink-0" />
           <span className="text-sm whitespace-nowrap">வெளியேறு / Logout</span>
         </button>
+        </div>
       </div>
     </div>
   );

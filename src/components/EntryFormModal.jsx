@@ -1,10 +1,30 @@
 import { useState, useEffect } from 'react';
+import {
+  Home, HandHeart, FileText, Landmark, CircleDollarSign, Droplets, Lightbulb,
+  Construction, Flame, Hammer, MoreHorizontal, CheckCircle2,
+} from 'lucide-react';
+import ConfirmDialog from './ConfirmDialog';
 import { t } from '../i18n';
 import FormModal from './FormModal';
 import FormField, { inputClass, textareaClass } from './FormField';
 import ImageUpload from './ImageUpload';
 import { INCOME_CATEGORIES, EXPENSE_CATEGORIES } from '../data/options';
-import { getTodayISO } from '../utils/format';
+import { addDaysISO, getTodayISO, formatMoney, formatDate } from '../utils/format';
+
+const CAT_ICONS = {
+  'Family Tax': Home,
+  Donations: HandHeart,
+  'Lease Income': FileText,
+  'Temple Income': Landmark,
+  'Other Income': CircleDollarSign,
+  'Drinking Water': Droplets,
+  'Street Lights': Lightbulb,
+  'Road Maintenance': Construction,
+  'Temple Expenses': Landmark,
+  'Festival Expenses': Flame,
+  'Public Works': Hammer,
+  'Other Expenses': MoreHorizontal,
+};
 
 export default function EntryFormModal({
   open,
@@ -26,6 +46,7 @@ export default function EntryFormModal({
   const [photo, setPhoto] = useState('');
   const [errors, setErrors] = useState({});
   const [saveError, setSaveError] = useState('');
+  const [confirming, setConfirming] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -46,6 +67,7 @@ export default function EntryFormModal({
     }
     setErrors({});
     setSaveError('');
+    setConfirming(false);
   }, [open, initialEntry, entryType]);
 
   const isDirty = initialEntry
@@ -77,6 +99,11 @@ export default function EntryFormModal({
   const handleSubmit = () => {
     setSaveError('');
     if (!validate()) return;
+    setConfirming(true);
+  };
+
+  const doSave = () => {
+    setConfirming(false);
 
     const payload = {
       type: entryType,
@@ -104,6 +131,7 @@ export default function EntryFormModal({
         : 'புதிய செலவு சேர் / Add Expense';
 
   return (
+    <>
     <FormModal
       open={open}
       title={title}
@@ -112,29 +140,34 @@ export default function EntryFormModal({
       onSubmit={handleSubmit}
       onClose={onClose}
     >
-      <FormField label="தேதி / Date" required error={errors.date} htmlFor="entry-date">
-        <input
-          id="entry-date"
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          className={inputClass}
-        />
-      </FormField>
 
-      <FormField label="வகை / Category" required error={errors.category} htmlFor="entry-cat">
-        <select
-          id="entry-cat"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          className={inputClass}
-        >
-          {categories.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.ta} / {c.en}
-            </option>
-          ))}
-        </select>
+      <FormField label={isIncome ? 'பணம் எதற்காக வந்தது? / What is this income for?' : 'பணம் எதற்காக செலவானது? / What was this spent on?'} required error={errors.category}>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" role="radiogroup">
+          {categories.map((c) => {
+            const Icon = CAT_ICONS[c.value] || MoreHorizontal;
+            const on = category === c.value;
+            return (
+              <button
+                key={c.value}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => setCategory(c.value)}
+                className={`relative min-h-[68px] px-2 py-2 rounded-xl border-2 flex flex-col items-center justify-center gap-1 font-bold text-center cursor-pointer transition-colors ${
+                  on
+                    ? isIncome
+                      ? 'border-[#15803D] bg-[#DCEFE0] text-[#14532D]'
+                      : 'border-[#B91C1C] bg-red-50 text-[#B91C1C]'
+                    : 'border-gray-200 bg-white text-[#1F2937] hover:border-gray-400'
+                }`}
+              >
+                {on && <CheckCircle2 className="absolute top-1 right-1 w-4 h-4" />}
+                <Icon className="w-6 h-6 shrink-0" />
+                <span className="text-sm leading-tight">{c.ta} / {c.en}</span>
+              </button>
+            );
+          })}
+        </div>
       </FormField>
 
       <FormField
@@ -152,8 +185,34 @@ export default function EntryFormModal({
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
           placeholder="உதா: 5000 || e.g. 5000"
-          className={inputClass}
+          className={`${inputClass} text-2xl font-bold tracking-wide`}
         />
+        <div className="flex flex-wrap gap-2 pt-1">
+          {[500, 1000, 2000, 5000].map((chip) => (
+            <button
+              key={chip}
+              type="button"
+              onClick={() => setAmount(String((Number(amount) || 0) + chip))}
+              className="min-h-[42px] px-3 py-1.5 rounded-xl border border-[#14532D]/40 bg-[#DCEFE0]/60 hover:bg-[#DCEFE0] text-[#14532D] font-bold text-sm cursor-pointer"
+            >
+              + {formatMoney(chip)}
+            </button>
+          ))}
+          {amount && (
+            <button
+              type="button"
+              onClick={() => setAmount('')}
+              className="min-h-[42px] px-3 py-1.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-gray-700 font-bold text-sm cursor-pointer"
+            >
+              அழி / Clear
+            </button>
+          )}
+        </div>
+        {Number(amount) > 0 && (
+          <p className={`text-lg font-bold ${isIncome ? 'text-[#15803D]' : 'text-[#B91C1C]'}`}>
+            {formatMoney(Number(amount))}
+          </p>
+        )}
       </FormField>
 
       <FormField
@@ -172,6 +231,35 @@ export default function EntryFormModal({
           value={person}
           onChange={(e) => setPerson(e.target.value)}
           placeholder={isIncome ? 'பெயர் / Name' : 'கடை அல்லது நபர் பெயர் / Shop or Person'}
+          className={inputClass}
+        />
+      </FormField>
+
+      <FormField label="தேதி / Date" required error={errors.date} htmlFor="entry-date" hint={date === getTodayISO() ? 'இன்றைய தேதி தானாக வந்துள்ளது / Today is filled in automatically' : ''}>
+        <div className="flex gap-2 pb-1">
+          {[
+            { label: 'இன்று / Today', val: getTodayISO() },
+            { label: 'நேற்று / Yesterday', val: addDaysISO(new Date(), -1) },
+          ].map((d) => (
+            <button
+              key={d.val}
+              type="button"
+              onClick={() => setDate(d.val)}
+              className={`min-h-[42px] px-3.5 py-1.5 rounded-xl border font-bold text-sm cursor-pointer ${
+                date === d.val
+                  ? 'bg-[#14532D] border-[#14532D] text-white'
+                  : 'bg-white border-gray-300 text-[#1F2937] hover:bg-[#DCEFE0]/50'
+              }`}
+            >
+              {d.label}
+            </button>
+          ))}
+        </div>
+        <input
+          id="entry-date"
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
           className={inputClass}
         />
       </FormField>
@@ -200,5 +288,21 @@ export default function EntryFormModal({
         />
       </FormField>
     </FormModal>
+    <ConfirmDialog
+      open={confirming}
+      title="சரியாக உள்ளதா? / Is this correct?"
+      message={`${isIncome ? 'வரவு' : 'செலவு'}: ${formatMoney(Number(amount) || 0)} • ${getCategoryText(categories, category)} • ${person.trim()} • ${formatDate(date)} || ${isIncome ? 'Income' : 'Expense'}: ${formatMoney(Number(amount) || 0)} • ${getCategoryText(categories, category, 'en')} • ${person.trim()} • ${formatDate(date)}`}
+      confirmLabel="ஆம், சேமி / Yes, Save"
+      cancelLabel="திருத்து / Change"
+      danger={false}
+      onConfirm={doSave}
+      onCancel={() => setConfirming(false)}
+    />
+    </>
   );
+}
+
+function getCategoryText(list, value, lang = 'ta') {
+  const c = list.find((x) => x.value === value);
+  return c ? c[lang] : value;
 }

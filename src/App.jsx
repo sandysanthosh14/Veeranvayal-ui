@@ -1,7 +1,7 @@
 import { HashRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { DataProvider, useData } from './context/DataContext';
-import { LangProvider } from './i18n/LangContext';
+import { LangProvider, useLang } from './i18n/LangContext';
 import Notification from './components/Notification';
 import PublicLayout from './layouts/PublicLayout';
 import AppLayout from './layouts/AppLayout';
@@ -22,9 +22,10 @@ import NotFoundPage from './pages/NotFoundPage';
 
 function AppRoutes() {
   const { notice, dismissNotice } = useData();
+  const { lang } = useLang();
 
   return (
-    <>
+    <div key={lang} className="contents">
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<LandingPage />} />
@@ -49,7 +50,7 @@ function AppRoutes() {
         </Route>
       </Routes>
       <Notification notice={notice} onDismiss={dismissNotice} />
-    </>
+    </div>
   );
 }
 
